@@ -3,10 +3,11 @@ acli = "latest"
 java = "25"
 lefthook = "latest"
 trivy = "latest"
-zizmor = "latest"
 pnpm = "12.14.0"
 node = "26"
 "npm:@playwright/cli" = "latest"
+sonarqube-cli = "latest"
+jactionlint = { version = "latest", workflow = "release.yaml" }
 
 [env]
 DOCKER_HOST = "unix:///Users/andreas/.config/colima/default/docker.sock"
