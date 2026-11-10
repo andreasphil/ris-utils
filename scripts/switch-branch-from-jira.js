@@ -4,8 +4,7 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { argv, exit } from "node:process";
 import { promisify, styleText } from "node:util";
-import prompts from "prompts";
-import spinner from "yocto-spinner";
+import * as p from "@clack/prompts";
 
 /**
  * @typedef {object} WorkItem
@@ -23,6 +22,22 @@ import spinner from "yocto-spinner";
  */
 
 const exec = promisify(execCb);
+
+/**
+ * Exits if the user cancelled the prompt, otherwise returns the value.
+ *
+ * @template T
+ * @param {T} value
+ * @returns {T}
+ */
+function unlessCancelled(value) {
+  if (p.isCancel(value)) {
+    p.cancel("cancelled");
+    exit(1);
+  }
+
+  return value;
+}
 
 /**
  * @param {object} options
@@ -55,50 +70,58 @@ async function getWorkItems({ includeWatched = false }) {
  * @param {WorkItem} item
  * @returns {string}
  */
-function formatWorkItem(item) {
-  // Priority
-  let prio = styleText("yellow", "-");
+function formatPriority(item) {
   switch (item.fields.priority.name) {
     case "Highest":
-      prio = styleText("red", ">>");
-      break;
+      return styleText("red", ">>");
     case "High":
-      prio = styleText("red", ">");
-      break;
+      return styleText("red", "> ");
     case "Low":
-      prio = styleText("blue", "<");
-      break;
+      return styleText("blue", "< ");
     case "Lowest":
-      prio = styleText("blue", "<<");
-      break;
+      return styleText("blue", "<<");
+    default:
+      return styleText("yellow", "- ");
   }
-
-  return `${prio} ${item.key} [${item.fields.status.name.toLowerCase()}]: ${item.fields.summary}`;
 }
 
 /**
- * @param {WorkItem[]} options
+ * @param {WorkItem} item
+ * @returns {string}
+ */
+function formatWorkItem(item) {
+  return `${formatPriority(item)} ${item.key}: ${item.fields.summary}`;
+}
+
+/**
+ * @param {WorkItem[]} workItems
  * @returns {Promise<WorkItem>}
  */
-async function chooseFromWorkItems(options) {
-  const selection = await prompts({
-    type: "autocomplete",
-    name: "value",
-    message: "pick a work item",
+async function chooseFromWorkItems(workItems) {
+  const key = unlessCancelled(
+    await p.autocomplete({
+      message: "Pick a work item",
+      placeholder: "Type to search…",
+      maxItems: 15,
+      options: workItems.map((item) => ({
+        value: item.key,
+        label: formatWorkItem(item),
+        hint: item.fields.status.name.toLowerCase(),
+      })),
+      filter: (search, option) => {
+        const item = workItems.find((i) => i.key === option.value);
+        if (!item) return false;
+        const haystack = [item.key, item.fields.summary, item.fields.status.name]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(search.toLowerCase());
+      },
+    }),
+  );
 
-    suggest: async (input, choices) => {
-      if (!input) return choices;
-      input = input.toLowerCase();
-      return choices.filter((choice) => choice.title.toLowerCase().includes(input));
-    },
-
-    choices: options.map((i) => ({
-      title: formatWorkItem(i),
-      value: i,
-    })),
-  });
-
-  return selection.value;
+  const workItem = workItems.find((i) => i.key === key);
+  if (!workItem) throw new Error(`unknown work item ${key}`);
+  return workItem;
 }
 
 /**
@@ -127,36 +150,57 @@ async function branchExists(name) {
 async function createOrSwitchBranch(name) {
   if (await branchExists(name)) {
     await exec(`git switch ${name}`);
-  } else {
-    const { value: shouldCreate } = await prompts({
-      type: "confirm",
-      name: "value",
-      message: `create branch ${name}?`,
-      initial: true,
-    });
-
-    if (shouldCreate) await exec(`git switch -c ${name}`);
-    else exit(1);
+    p.outro(`Switched to ${styleText("cyan", name)}`);
+    return;
   }
+
+  const shouldCreate = unlessCancelled(
+    await p.confirm({
+      message: `Create branch ${styleText("cyan", name)}?`,
+      initialValue: true,
+    }),
+  );
+
+  if (!shouldCreate) {
+    p.cancel("no branch created");
+    exit(1);
+  }
+
+  await exec(`git switch -c ${name}`);
+  p.outro(`Created and switched to ${styleText("cyan", name)}`);
 }
 
 const args = argv.slice(2);
 
-const status = spinner({ text: "loading work items" }).start();
+p.intro("switch branch from jira");
 
+const status = p.spinner();
+status.start("Loading work items");
+
+/** @type {WorkItem[]} */
 let workItems;
 
 try {
   workItems = await getWorkItems({
     includeWatched: args.includes("--watched"),
   });
-  status.stop();
+  status.stop(`Loaded ${workItems.length} work items`);
 } catch (e) {
-  status.error("failed to load work items");
+  status.error("Failed to load work items");
+  p.log.error(e instanceof Error ? e.message : String(e));
   exit(1);
 }
 
-const workItem = await chooseFromWorkItems(workItems);
-if (!workItem) exit(1);
+if (workItems.length === 0) {
+  p.outro("Nothing to do: no open work items");
+  exit(0);
+}
 
-await createOrSwitchBranch(formatBranchName(workItem));
+const workItem = await chooseFromWorkItems(workItems);
+
+try {
+  await createOrSwitchBranch(formatBranchName(workItem));
+} catch (e) {
+  p.cancel(e instanceof Error ? e.message : String(e));
+  exit(1);
+}
