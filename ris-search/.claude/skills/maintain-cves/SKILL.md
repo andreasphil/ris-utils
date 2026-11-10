@@ -26,11 +26,12 @@ This lists every candidate across all six locations (backend `libs.versions.toml
 For each candidate `audit.sh` lists, run `scripts/verify-pin.sh` with the mode matching its location. It handles the whole remove → rebuild/rescan → compare → restore-or-drop cycle and leaves the tree in the correct state on exit (removed if no longer needed, restored if still needed). It's slow (real gradle/pnpm/docker/trivy runs), so expect each candidate to take a while.
 
 ```bash
-# backend/gradle/libs.versions.toml pins
+# backend/gradle/libs.versions.toml pins — both [libraries] pins and [versions]
+# aliases used by an extra["...-bom.version"] override (the script detects which).
+# One CVE comment can cover several aliases: check each alias separately.
 bash .claude/skills/maintain-cves/scripts/verify-pin.sh backend <alias>
 
-# frontend or api-docs pnpm overrides (api-docs has no fs scan — use `ignore` mode
-# against the built image instead, see below)
+# frontend or api-docs pnpm overrides
 bash .claude/skills/maintain-cves/scripts/verify-pin.sh pnpm <frontend|api-docs> <package>
 
 # any of the three .trivyignore files
@@ -56,22 +57,34 @@ It prints `DROP — ...` or `KEEP — ...` with the resolved version/scan result
 
 That still exits `BUILD SUCCESSFUL` — a naive read sees the old pinned version and wrongly concludes the pin is still needed. The script passes `--write-locks` and retries once if it still sees `FAILED`/`{strictly...}`; if that persists it restores the pin and asks for a manual check rather than guessing. The script finishes with a full `./gradlew :dependencies --write-locks` regeneration (a single `--configuration` run only rewrites that one configuration and leaves the lockfile internally inconsistent) — check `git diff --stat backend/gradle.lockfile` afterward. If you abandon the audit partway, `git checkout -- backend/gradle.lockfile backend/gradle/libs.versions.toml backend/build.gradle.kts` restores everything.
 
-**`pnpm <project> <package>`**: removes the override (via `remove-pin.js`), runs `pnpm install`, then reproduces CI's source scan:
+**`backend <alias>` for a BOM property override**: some families are pinned through a Spring dependency-management property instead of a dependency, e.g.
 
-```bash
-trivy fs . --skip-dirs node_modules --ignorefile .trivyignore --format table
+```kotlin
+extra["jackson-2-bom.version"] = libs.versions.jackson2.get()
 ```
 
-(a bare `trivy fs .` would scan `node_modules` and bury the real findings in noise). Greps the scan output for the override's CVE ID (or the package name if the entry had no CVE comment). `api-docs/pnpm-workspace.yaml` has no `overrides:` block today — CI also runs no `fs` scan for api-docs, so if one gets added, verify it with `ignore` mode against the built image instead.
+with `jackson2 = "2.22.3"` in `[versions]`. There is no module coordinate to grep for, and the managed group (`com.fasterxml.jackson` here, `tools.jackson` for `jackson3`) isn't written down anywhere. So the script records every resolved artifact on `productionRuntimeClasspath`, removes the `extra[...]` line (and the toml version line if nothing else uses it), resolves again, and reports KEEP if **any** artifact resolves lower. The shared comments in both files are removed only together with the last line they cover.
+
+**`pnpm <project> <package>`**: backs up `pnpm-workspace.yaml` and `pnpm-lock.yaml`, removes the override (via `remove-pin.js`), runs `pnpm install`, then scans the lockfile:
+
+```bash
+trivy fs . --skip-dirs node_modules --ignorefile .trivyignore --include-dev-deps --format table
+```
+
+A bare `trivy fs .` would scan `node_modules` and bury the real findings in noise. **`--include-dev-deps` is required**: without it trivy drops every dev-only package from the lockfile, so a CVE in build tooling never shows up and every override for it looks unnecessary. (In api-docs, glob and minimatch come in only through vitepress as dev dependencies.) CI's frontend source scan doesn't include dev dependencies, but the "no CVE of any severity" rule applies anyway. The script greps the scan output for the override's CVE ID, or for the bare package name if the entry has no CVE comment. On KEEP it restores both files exactly and runs `pnpm install --frozen-lockfile`.
+
+This mode works for api-docs too. CI runs no `fs` scan for api-docs, and its image ships only the built static site on nginx (no `node_modules`), so `ignore` mode can't see these packages. The lockfile scan is the only check that can.
 
 **`ignore <app> <cve-id>`**: removes the entry from `<app>/.trivyignore`, builds the image, and scans it:
 
 ```bash
 docker build -t ris-<app>-check ./<app>
-trivy image ris-<app>-check --format table
+trivy image ris-<app>-check --ignorefile <app>/.trivyignore --format table
 ```
 
-`frontend/.trivyignore` feeds **both** the frontend source scan and the frontend image scan — an entry that looks unnecessary in the image scan may still be suppressing a source-scan finding, so if this mode says DROP for a frontend entry, also re-check it against `pnpm` mode's `trivy fs` scan before removing it for good.
+`frontend/.trivyignore` feeds **both** the frontend source scan and the frontend image scan. For a frontend entry the script therefore also runs the `trivy fs` scan above (with dev dependencies) and says KEEP if either scan still shows the CVE.
+
+In every mode, a failed `trivy` run aborts and restores the entry. An empty scan result always means "no findings", never "the scan didn't run".
 
 ## Step 3: Report what changed
 
@@ -102,5 +115,5 @@ State the resolved version/scan result `verify-pin.sh` actually observed for any
 ## scripts/
 
 - `audit.sh` — Step 1: lists every existing CVE mitigation across all six locations, and flags non-CVE pnpm overrides.
-- `remove-pin.js backend --alias <alias>` / `remove-pin.js pnpm --project <frontend|api-docs> --package <name>` — structural removal of one entry (used internally by `verify-pin.sh`); prints the removed entry's CVE/version as JSON.
+- `remove-pin.js backend --alias <alias>` / `remove-pin.js backend-property --alias <version alias>` / `remove-pin.js pnpm --project <frontend|api-docs> --package <name>` — structural removal of one entry (used internally by `verify-pin.sh`); prints the removed entry's CVE/version as JSON.
 - `verify-pin.sh <backend|pnpm|ignore> ...` — Step 2: the full remove → rebuild/rescan → compare → restore-or-drop loop for one candidate.

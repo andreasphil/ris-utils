@@ -4,8 +4,14 @@
 set -euo pipefail
 
 echo "## 1. backend/gradle/libs.versions.toml pins"
+echo "(one comment can cover several consecutive lines — each alias below is a separate candidate)"
 if grep -qE '^# (CVE-|GHSA-)' backend/gradle/libs.versions.toml; then
-  grep -n -A1 -E '^# (CVE-|GHSA-)' backend/gradle/libs.versions.toml
+  # Prints each CVE comment plus every entry line directly below it.
+  awk '
+    /^# (CVE-|GHSA-)/ { in_group = 1; print NR ": " $0; next }
+    in_group && /^[A-Za-z0-9_-]+ *=/ { print NR "- " $0; next }
+    in_group { in_group = 0; print "--" }
+  ' backend/gradle/libs.versions.toml
 else
   echo "(none)"
 fi
@@ -35,7 +41,7 @@ else
 fi
 
 echo
-echo "## 5. api-docs/pnpm-workspace.yaml overrides"
+echo "## 5. api-docs/pnpm-workspace.yaml overrides (verify with 'pnpm api-docs' mode)"
 if grep -q '^overrides:' api-docs/pnpm-workspace.yaml 2>/dev/null && sed -n '/^overrides:/,/^[^ ]/p' api-docs/pnpm-workspace.yaml | grep -qE '^\s+\S'; then
   sed -n '/^overrides:/,/^[^ ]/p' api-docs/pnpm-workspace.yaml
 else
@@ -54,6 +60,11 @@ echo
 echo "## Backend pins: matching build.gradle.kts implementation(...) lines"
 echo "(cross-check — each toml pin above must have a matching entry here, removed together)"
 grep -n -A1 -E '^\s*// (CVE-|GHSA-)' backend/build.gradle.kts || echo "(none)"
+
+echo
+echo "## Backend BOM property overrides: extra[\"...\"] = libs.versions.<alias>.get()"
+echo "(verify each alias with 'verify-pin.sh backend <alias>' — it detects this kind and compares the whole classpath)"
+grep -nE '^\s*extra\["[^"]+"\]\s*=\s*libs\.versions\.' backend/build.gradle.kts || echo "(none)"
 
 echo
 echo "## Non-CVE pnpm overrides (flagged — do not remove without asking, see maintain-cves SKILL.md)"
