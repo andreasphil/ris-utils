@@ -70,6 +70,15 @@ RUN curl -fsSL https://mise.run | sh
 RUN mise use --global java@25
 ENV JAVA_HOME="/home/developer/.local/share/mise/installs/java/25"
 
+# the sandbox has no swap, and a JVM without -Xmx may grow to 25% of its
+# memory. that's too much with the Gradle daemon, the backend (bootRun),
+# OpenSearch, the dev servers and Playwright all running at once. this caps
+# every JVM that doesn't set -Xmx itself at 10%, about 1.2 GB with 12 GB. JVMs
+# that do set it keep their value, e.g. Gradle's test workers with 512 MB. the
+# java launcher reads this variable, so the host and CI aren't affected. every
+# JVM prints "NOTE: Picked up JDK_JAVA_OPTIONS" to stderr because of it.
+ENV JDK_JAVA_OPTIONS="-XX:MaxRAMPercentage=10"
+
 # trivy to scan dependencies for vulnerabilities, like CI does
 RUN mise use --global trivy@latest
 
@@ -97,7 +106,8 @@ ENV PNPM_CONFIG_STORE_DIR="/home/developer/.local/share/pnpm/store"
 ARG PLAYWRIGHT_VERSION
 RUN test -n "$PLAYWRIGHT_VERSION" \
   && pnpx "playwright@$PLAYWRIGHT_VERSION" install chromium \
-  && playwright-cli install-browser chromium
+  && playwright-cli install-browser chromium \
+  && echo "$PLAYWRIGHT_VERSION" > "$PLAYWRIGHT_BROWSERS_PATH/playwright-version"
 
 # system libraries for chromium need root. root runs the developer's tools
 # through mise, with a throwaway pnpm store so no root-owned files end up in
