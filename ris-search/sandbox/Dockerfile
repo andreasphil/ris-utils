@@ -110,8 +110,9 @@ ENV PNPM_CONFIG_STORE_DIR="/home/developer/.local/share/pnpm/store"
 # added PNPM_HOME to PATH in ~/.bashrc, which non-interactive shells don't
 # read. setting both here does the same for every shell. packages the agent
 # installs later are lost on recreate, so permanent ones go in this layer.
+# since pnpm 11, global binaries go in $PNPM_HOME/bin, not in PNPM_HOME itself.
 ENV PNPM_HOME="/home/developer/.local/share/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
+ENV PATH="$PNPM_HOME/bin:$PATH"
 RUN pnpm add --global openwiki
 
 # playwright browsers, in the image so they survive recreating the container:
