@@ -89,6 +89,12 @@ ENV SENTRY_CLI_NO_TELEMETRY=1
 RUN curl -fsS https://cli.sentry.dev/install \
   | bash -s -- --no-modify-path --no-completions --no-agent-skills
 
+# sonarqube cli. it keeps its token in the system keychain, which doesn't exist
+# here, so it uses a plain JSON file instead. that's on the ~/.sonar volume, next
+# to the cli's state, so the login survives recreate. see `mise run create`.
+ENV SONARQUBE_CLI_KEYCHAIN_FILE="/home/developer/.sonar/keychain.json"
+RUN mise use --global sonarqube-cli@latest
+
 # node and pnpm with the versions from frontend/package.json. playwright-cli
 # needs node, so it comes after.
 ARG NODE_VERSION
@@ -99,6 +105,14 @@ RUN test -n "$NODE_VERSION" && test -n "$PNPM_VERSION" \
 # otherwise pnpm uses the host's .pnpm-store in the repo, which has macOS
 # binaries in it
 ENV PNPM_CONFIG_STORE_DIR="/home/developer/.local/share/pnpm/store"
+
+# global pnpm packages. `pnpm add -g` refuses to run until `pnpm setup` has
+# added PNPM_HOME to PATH in ~/.bashrc, which non-interactive shells don't
+# read. setting both here does the same for every shell. packages the agent
+# installs later are lost on recreate, so permanent ones go in this layer.
+ENV PNPM_HOME="/home/developer/.local/share/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN pnpm add --global openwiki
 
 # playwright browsers, in the image so they survive recreating the container:
 # chromium for E2E tests, pinned to the version in frontend/package.json, and

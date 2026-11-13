@@ -12,6 +12,8 @@ You are running inside a sandbox container (see `sandbox/README.md` in the repo)
 - The backend downloads two packages from GitHub Packages. The token for them is in `~/.gradle/gradle.properties`. If Gradle fails with 401 on `maven.pkg.github.com`, the token is missing: ask the user to run `mise run backend-token` on the host.
 - Trivy is installed for vulnerability scans.
 - The Sentry CLI (`sentry`) is installed.
+- The SonarQube CLI (`sonar`) is installed. If it says you aren't logged in, ask the user to log in (see `sandbox/README.md`). Don't log in yourself.
+- openwiki is installed. `pnpm add -g` works, but global packages are lost when the sandbox is recreated. If you need one permanently, tell the user so they can add it to `sandbox/Dockerfile`.
 - `build/` folders are shared with the host, so Gradle may skip tests the host already ran. Use `--rerun-tasks` when you need a real run.
 - `.git` is mounted read-only. You can inspect history, diffs and branches, but you can't commit, switch branches, or stash. Leave committing to the user.
 - Don't push, pull, or fetch. The sandbox has no Git credentials, so these fail.

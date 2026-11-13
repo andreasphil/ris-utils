@@ -34,6 +34,13 @@ mise run backend-token   # reads the token from 1Password, writes it to the Grad
 
 `SANDBOX_GH_PACKAGES_TOKEN_REF` in [mise.toml](./mise.toml) holds the 1Password reference.
 
+The SonarQube CLI can't use a system keychain in the sandbox, so it keeps its token in plain text in `~/.sonar/keychain.json`, on its own volume. The agent can read it. Log in once with a token from SonarQube Cloud (My Account → Security), pasted from 1Password. The login survives `recreate`, but not `destroy`:
+
+```sh
+mise run shell
+sonar auth login --org digitalservicebund --with-token   # paste the token, then ctrl+d
+```
+
 The agent starts services and dev servers itself, with the same commands you'd use on the host. [CLAUDE.sandbox.md](./CLAUDE.sandbox.md) lists them. On the host, open the frontend at <http://localhost:3000> and the backend at <http://localhost:8080>. The ports only listen on 127.0.0.1. They clash with the same services running on the host, so stop those first.
 
 ### Staging backend
@@ -69,6 +76,8 @@ The [Dockerfile](./Dockerfile) installs:
 - Python 3 from the Ubuntu packages
 - Trivy via mise
 - The Sentry CLI, without its skill
+- The SonarQube CLI (`sonar`)
+- openwiki, installed globally with pnpm. `pnpm add -g` works for the agent too, but those packages are lost on `recreate`
 - Claude Code, and `playwright-cli` with its skill
 - The [RIS CLI](https://github.com/andreasphil/ris-cli) from the latest commit on `main`, with its skill
 
@@ -86,6 +95,7 @@ The sandbox ignores the repo's `mise.local.toml` because it's host-specific. The
 | `~/.claude`                           | host folder         | Claude login and memory, shared by all sandboxes, set in `SANDBOX_CLAUDE_DIR`              |
 | `~/.gradle`                           | volume              | Gradle cache and the GitHub Packages token                                                 |
 | `~/.config/sentry`                    | volume              | Sentry CLI login                                                                           |
+| `~/.sonar`                            | volume              | SonarQube CLI state and token, the token in plain text                                     |
 | Rest of the host                      | none                | `create` copies in your global gitignore, nothing else                                     |
 | Network                               | unrestricted egress |                                                                                            |
 
@@ -101,7 +111,7 @@ Some things to keep in mind:
 | What                                                                                  | `stop`/`start` | `recreate` | `destroy` |
 | ------------------------------------------------------------------------------------- | -------------- | ---------- | --------- |
 | Container filesystem: installed packages, shell history, Docker images and containers | kept           | lost       | lost      |
-| Volumes: Gradle cache and token, Sentry login, `node_modules`                         | kept           | kept       | lost      |
+| Volumes: Gradle cache and token, Sentry and SonarQube logins, `node_modules`          | kept           | kept       | lost      |
 | Shared Claude folder: login and memory                                                | kept           | kept       | kept      |
 | Repo                                                                                  | kept           | kept       | kept      |
 
@@ -116,7 +126,7 @@ Anything you'll always need goes in the Dockerfile.
 - **Playwright:** the browsers are in the image instead of a volume, so E2E tests and `playwright-cli` work without an install step.
 - **node_modules:** two volumes, for `frontend/` and `api-docs/`. The repo root has no `node_modules`.
 - **mise:** the repo's `mise.local.toml` is ignored. `mise.sandbox.toml` copies the environment variables the sandbox needs from it and goes to `conf.d`, because the Dockerfile installs the tools with `mise use`.
-- **Extra tools:** Python 3, Trivy, the Sentry CLI, and the RIS CLI from git with its skill.
+- **Extra tools:** Python 3, Trivy, the Sentry CLI, the SonarQube CLI, openwiki, and the RIS CLI from git with its skill.
 - **Staging:** the `staging` task and `socat` point the backend port at staging, see [Staging backend](#staging-backend).
 - **Ports and resources:** frontend, backend, Storybook, OpenSearch and OpenSearch Dashboards. 8 CPUs and 12 GB of memory.
 
