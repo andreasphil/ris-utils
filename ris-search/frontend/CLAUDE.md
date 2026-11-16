@@ -25,7 +25,6 @@ Fetching inside a component needs a reason. Current exceptions: the court filter
 - Add a describe block with the name of the file they're testing: `describe("<filename without extension>" ...`
 - Do not stub components if it can be avoided.
 - Use `userEvent` for firing events.
-- PrimeVue is configured globally, you can assume it's available in tests.
 - Component unit tests should cover at least the following (if applicable):
   - The component renders without error with reasonable defaults
   - Props are reflected correctly in the UI
