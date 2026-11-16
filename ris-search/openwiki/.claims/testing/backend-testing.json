@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:de4bc3778070c6ad258a313cce78ce2a6d731e4db4b43071f702d12d305beaec",
+  "claims": [
+    {
+      "id": "claim_8c4e5dd1f883417485ffda90457d42be",
+      "statement": "The backend defines three JVM test suites: test (with ArchUnit), integrationTest (Testcontainers, OpenSearch Testcontainers, REST-assured; finalized by the JaCoCo report) and dataTest (REST-assured), all run after the test task.",
+      "evidence": [
+        {
+          "resource": "repo://backend/build.gradle.kts#L140-L203",
+          "version": "repo-lines-v1:sha256:6619933258f9dd22b3407dfdc957cddddfb999e05fcd613226202b09a7b52b58:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZGExY2ViZWJlMTMxYmM2NmI2MDcxOTBiNGY3ZGZmMTAzYjgwZGY3ZGUyYzk1YmVjYzQ1NDU3NzI1ZjlkODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkM2VkMmY0NWQ3ZTZmNTFjNjU2NzI1MzgxODY3MmQ1MTgxNTQ1NzNjMTRlNWJkNmFkYzkzMjg5YzE2ODE0ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzMGM5NTM2YzZiYzQwYzIwMzIzYjVhYjRmNTIyZjhmNWM1N2Q0ZjAxZDcyZjgyNWRjZWU1YmI1MzQ3ZTYyNTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48b16d7d95564de086f542a94daf8140",
+      "statement": "Integration tests share a base class that starts a reusable OpenSearch Testcontainer and an S3 mock container, wires their endpoints via dynamic properties, and clears buckets and repositories after each class.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/integrationTest/java/de/bund/digitalservice/ris/search/config/ContainersIntegrationBase.java#L63-L138",
+          "version": "repo-lines-v1:sha256:a08efdd2dd6e17644079e3d3188f30ca517ea1255aed2c8ab20cf3b57cd97a48:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMGRkYzNiYTViOWQ5OGQwNzFjOGRhMDY1ZDRlNTI3NjJhZDVmZjJhZDdkYzBmMDBkYjdkZjgxZTljZDhiMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZTQxYzAxMjc2NGJiZmI3NTNkNzYzZTlmZmE4YzJhODVkNTU0N2VhOTQxN2M5MzBjZDY5NGI5NGVmY2M0YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkYTQ5YmZjODI2MGNjMDFlMzcxMjI2Y2RiMTZhNDk3ODAyMGQ1MjMwMDgwNDU3YzBlMGNiYmQxMjIwN2Y1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4OWFhMWQwNjBhMGE3ODdiZDRhZTkyZGY1ODlkMGY2YjJmYTRhNjQwMDM2NjEwZGRhYmY1ZWRhMjc0ZGQyZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2f926c76a1148e1bfeee20ec68ebfed",
+      "statement": "Test suites run with the test profile from testFixtures, which raises the default rate limit for the suite and configures a test API key.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/testFixtures/resources/application.properties",
+          "version": "repo-file-v1:sha256:b9a23f45f77439fdcdef76236fff53756ff284a125f652b367e2be65844f2ff4"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca0fe986622a4674bc53081bd884e81d",
+      "statement": "NormTestDataBuilder is the standard way to create norm LDML test data, generating GUIDs and eIds and validating output against the XSDs.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/testFixtures/java/de/bund/digitalservice/ris/builder/NormTestDataBuilder.java",
+          "version": "repo-file-v1:sha256:94e8851156b8c7bfc776ab043c84cbe6ae42d80fd58fe3c74f61c14d4be8dcc3"
+        },
+        {
+          "resource": "repo://doc/adr/0023-norm-test-data-builder.md",
+          "version": "repo-file-v1:sha256:6cecbd6eab4ddd1ef1e701a81ebcb5a58e1b91869e28c0c627aa32c90e70190a"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba1d95d7e33f4ee79ba8d66b1ec88911",
+      "statement": "Data tests start the app on the defined port and assert that more than 95% of norm abbreviations sampled from up to 1000 documents return the matching norm as the first search hit.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/dataTest/java/de/bund/digitalservice/ris/search/miscellaneous/BaseApiSearchDataTest.java",
+          "version": "repo-file-v1:sha256:50594cca7811ef4d31e728455ecff3d9c55bd7c0d12a89b732d6e7afc54d52a0"
+        },
+        {
+          "resource": "repo://backend/src/dataTest/java/de/bund/digitalservice/ris/search/miscellaneous/NormsApiSearchDataTest.java#L1-L70",
+          "version": "repo-lines-v1:sha256:ca9b9e29b5d65f882990a6c80c7a549406f7f4fb9f407828114c310a2a8a4ce7:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MGUzZmJmODFhY2MyYTFkYTNjZjFmZGQxMjczMGU5MTFmYjYzZTJlYWM2NWMwMWM4NGJlNzIwZmRhNGY3MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0NzFjOTUwZDlmOTc3NWJiOWMwYmJkMTg3ZjE1NThhN2Y4NDBiZjFiMGIzMjBlYzNkYTE0Nzg3YzViOWU5YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0NzBkOTE4YTY2MzljZDg1MDM4YjU0NWMzNzE2YjBlNWU5YjY3MDQ4ODNlMjNmNGRlZWQwNTM1ZTYzMjQzYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e39af37bb6b9452195d0fa5bb3a09f89",
+      "statement": "Work-level metadaten.xml test fixtures are built with NormWorkMetadataTestDataBuilder, which marshals the content with JAXB and validates it against the work metadata XSD.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/testFixtures/java/de/bund/digitalservice/ris/builder/NormWorkMetadataTestDataBuilder.java",
+          "version": "repo-file-v1:sha256:7ab78ca5e8ab21b78e6aff6a26cb8bfa02bfc596a8c559613008ddd4b7beb440"
+        },
+        {
+          "resource": "repo://backend/src/testFixtures/resources/Grammatiken/Norms/norm-work-metadata.xsd",
+          "version": "repo-file-v1:sha256:56161489f1138a7714377ea170b77e20517b03936f1e733f56cc401c4e6d6a43"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-16T12:00:25.961Z"
+  }
+}

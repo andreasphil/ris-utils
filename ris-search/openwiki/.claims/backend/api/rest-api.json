@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a465cb041d6113da0a170af51960336085e7ca44374c0561975e55910ff9623d",
+  "claims": [
+    {
+      "id": "claim_e58f33a8bfee4cc8ab5474ae51bb0a1f",
+      "statement": "All public API paths are defined as constants under the /v1 base in ApiConfig.Paths, including per-kind resources, changelog, lucene-search, sitemaps, statistics, bulk zip links and the JSON-LD context.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ApiConfig.java#L18-L66",
+          "version": "repo-lines-v1:sha256:8eac65b76a2c0f5b647280093219c2ab6cd1cac67b4721a2434fea93530299e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODJmYjZlNjllZTRlZDBjZGQyY2YyZjMyYzU0MTBhZTYwY2NmMTYwMjRjMzliYzE0NjBlOTU3ZWVmMmQ0NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNjQ5MTU3YmFkZmFlZWE2YzQ3ZDE2OGFmYTc2NmU1NzJmODI5NDBhOTEyZTJkOGJiMzY4YTVmNjc3NTg2MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYWU0YThmNmE1OWRhMmYzNTg3ZDI4OGQ4M2Q0NTIxNjQxYzU3M2IxMzEyYjhjNzJiNmYzYzUxZjBlMDlkMWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_745169d24dd541b1b23842cc764d2eb3",
+      "statement": "A case law decision is served as JSON-LD metadata from OpenSearch, as XSLT-rendered HTML and raw XML from object storage, as a streamed ZIP of all its files, and image attachments fall back to a placeholder PNG when missing.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/RechtsprechungController.java#L168-L350",
+          "version": "repo-lines-v1:sha256:804671c878133f19fbfe4b0d1d34b0f7e5ba8197b4f130e25e48eb9b5ae3215e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyY2MxYjAyZGI4M2M1NGIyYTBkMDNlZDkyZDM3MzM1NGMyZGQ4N2I5YTJlMDVjZDBmYTU5MWQ0NjQyYzE2NDZkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0YWYyMzBhYTAzMWQzOTAxMjFjNDViZjQ2ZTdiZmQxOGYxYTg5Mjk2ZWM5MjRmYzhmMDVjODZiN2MwNDc4ZWJhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YjQ5YTI1OGZjN2I2MDViMDk5NDk4ZGRhMWM4NTRiZWU0Zjg3ODM4ZDIzMmNmNGEzMmNmNjg2ZDA1ZWJhMGQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NjUyMGNkODU3YTAyMDNkZDQ3MzRmYjk0NjE0YjcxYTk0Mjk3ODljZTM1Y2Y0N2FkNDJkODdkOTgxMTM3MWNiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_d77b3cbb5d4f48e18563bece172f4f46",
+      "statement": "Norm and administrative directive HTML is rendered by in-repo XSLT transformer services, while case law and literature HTML uses transformers from the external ris-html-transformation package.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/AdministrativeDirectiveController.java#L27-L27",
+          "version": "repo-lines-v1:sha256:697f6505ccd2a376c858079bc89f60faddbfbe1638aecfcb7288680b846ebfd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk3ZjY1MDVjY2QyYTM3NmM4NTgwNzliYzg5ZjYwZmFkZGJmYmUxNjM4YWVjZmNiNzI4ODY4MGI4NDZlYmZkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk3ZjY1MDVjY2QyYTM3NmM4NTgwNzliYzg5ZjYwZmFkZGJmYmUxNjM4YWVjZmNiNzI4ODY4MGI4NDZlYmZkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQ5ZmM3YzlmZjY3OTEwOTYyNjUxNDgwM2EzZmRiNGVmMDE0NzU5ZDZkZTkwNTBkODEwMDVjYWQ4MWUxZWRmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I0ODJlZDk5YmI5OWFiZDk3MDgyZmZmZjZmZjE0NDljZDA4ZjkxOGNkYzk3MzI4MmVmZmY4MzRlYTIxNWNlYyJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/LiteratureController.java#L5-L6",
+          "version": "repo-lines-v1:sha256:1a9dad4f4d39f8d21ff9e1a4d37df647b67fa4a3bf8bc00dafcb8a51e00ef50b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY5OWI4ODk2ZDhlMDIyNTRjZDgzODlmNmUzNjU2MDE2Njc1M2Y5NDFhZjQxZGI1NzJhYjBkYmYxODcxMTI1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzMmM5NWM1ZjI1ZDFkM2I1ZWU2MmU0ODQxOWI2Y2E0NWYyYzIxYmNmZjExOWE2ZDFkYzNhYjU1ODBjMTEzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJhYTA4N2FjOGRkNWFmZGEyOTkzY2MzZTJkZTVjY2FlOWRmZGFjMWMzODg4MzgyNmVjMzRhMTU0M2VkYjIzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzBkNThjNjAxZjE0MmEwNWQ1ZTE3ZjVlYzYyYjJjZjQ4YmE3YTc3ZTdjMmZhYjU2NDhjODc0Zjc3OWI1MzQ5YiJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/NormsController.java#L29-L29",
+          "version": "repo-lines-v1:sha256:55af034013f3cb35a74f6fdb4370228f998ec8ca6471d2a9cfa5fb4f6481ec9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVhZjAzNDAxM2YzY2IzNWE3NGY2ZmRiNDM3MDIyOGY5OThlYzhjYTY0NzFkMmE5Y2ZhNWZiNGY2NDgxZWM5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVhZjAzNDAxM2YzY2IzNWE3NGY2ZmRiNDM3MDIyOGY5OThlYzhjYTY0NzFkMmE5Y2ZhNWZiNGY2NDgxZWM5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRmNWFlODkyNjI5Y2E5MTA2NTgxMzc4ZDU3MmVjYWQ5OTFiMjU5NDNhYmFiMGFkZDI2YzNmZTNlNTk1NTc5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg4N2Y2M2QxODEwYzg5ODhiZDg1MmVkYzg2N2I5OGIzZmYzMGEyZWUyMDg1N2JjYTUwOGExM2E5NTY2YTZjYyJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/RechtsprechungController.java#L5-L5",
+          "version": "repo-lines-v1:sha256:3c0972aebc3213008eac0dafa5d9fcf9d1da407047441dbbbf8c76adf98131fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MwOTcyYWViYzMyMTMwMDhlYWMwZGFmYTVkOWZjZjlkMWRhNDA3MDQ3NDQxZGJiYmY4Yzc2YWRmOTgxMzFmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2MwOTcyYWViYzMyMTMwMDhlYWMwZGFmYTVkOWZjZjlkMWRhNDA3MDQ3NDQxZGJiYmY4Yzc2YWRmOTgxMzFmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJhYTA4N2FjOGRkNWFmZGEyOTkzY2MzZTJkZTVjY2FlOWRmZGFjMWMzODg4MzgyNmVjMzRhMTU0M2VkYjIzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzBkNThjNjAxZjE0MmEwNWQ1ZTE3ZjVlYzYyYjJjZjQ4YmE3YTc3ZTdjMmZhYjU2NDhjODc0Zjc3OWI1MzQ5YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_85b6f426d1794ff6983e260995ff8031",
+      "statement": "XSLT termination messages are captured and surfaced as FileTransformationException, which the global handler maps to a 500 response.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/ControllerExceptionHandler.java#L215-L235",
+          "version": "repo-lines-v1:sha256:934629bcf608edbde78d4bf8d6c9375ef06d3fbd808b548c1e4057fbe62f864f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNTY1YjE3ODExMmFiZWE3NjE3ODg5ZGFhNzg3NjI1Zjk2NjdmNmQ2MjM1ZTQwNGEwMWU4OGI2YTdmNDFkYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNzExMjdmN2Y1ZjE3MTdiOTZlN2U5NzY5MGE3ZDE4MWE1MDcyMzdmY2FkMTg4NDBiYmIwOTM0MDIyYTkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZTRkODVmODY3OGU1NGMzMzJiMGI4YzUxODU2NzUxNzkwMmI1NTVhM2Y4NzBlN2IxZjJiYmMzMTdhMTRhMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1MzUwZDY3NzA5ZGE3ZWI5ZGYyOWJkNjI1OWM5NjY0OTQ1Nzk5ZmI2NmQ4ODA1ZTgzZmExZGMwYmNiYWFlODEifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/xslt/XsltTransformer.java#L55-L112",
+          "version": "repo-lines-v1:sha256:28165e93805a47c2e176999e6b75ebbce71fc1e0609b5935e038b79b6d46c298:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4MjVlN2IwMmMwZjZiZjRkMmI2OGJjZDQxMmJlZTIyZDY1YTU1YzE5MTY5Nzc3ZWY5NjIwZTM4YzFmMjA4MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2ea151719934340a836bda888e0c467",
+      "statement": "Exceeding the OpenSearch search term limit is reported to clients as a 400 with an invalid_parameter error rather than a server error.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/ControllerExceptionHandler.java#L441-L455",
+          "version": "repo-lines-v1:sha256:c8099573c07801de3123c726ae8174774c62c36179591735aa54656de4cccda1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3N2U2MWQzNGY0OTVlNDkyZmFjYmE5NjU2NWY4ZjIyZjg3ZTlhMjQ5MWRmZWVhODNjMjZhMDJmNDAxMmE2NWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1YzYxYzEwNTMzZjgzNmZkOTY0Y2ZiNzNhZTBlMzY0OWFiYTU3ZjE4NDRhYzRiMGQ0OWMwZWIwZDAxZTY1NDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_716cad71b3eb46808f06704a8c693d84",
+      "statement": "The literature and administrative directive controllers are not active in the production profile, and the Rechtsprechung controller is also excluded from production.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/AdministrativeDirectiveController.java#L58-L58",
+          "version": "repo-lines-v1:sha256:24bd1ba5feb7afe26473f06667092f830d03a99c23afb263199ba5301ec00b8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiZDFiYTVmZWI3YWZlMjY0NzNmMDY2NjcwOTJmODMwZDAzYTk5YzIzYWZiMjYzMTk5YmE1MzAxZWMwMGI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiZDFiYTVmZWI3YWZlMjY0NzNmMDY2NjcwOTJmODMwZDAzYTk5YzIzYWZiMjYzMTk5YmE1MzAxZWMwMGI4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJlNDJjYmVmZGJlMzc1YmJiNDNiNzZlZDdhYWZmNDI3NmMxMmM4OWFhOGYwNWI2NmNlNWIwMWQzMmRiMWVkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGVkZjIxMGU5Y2JmYThkZWMzMzFlNjVkNTdiOGQxNzQ1Njk4MjVhMzE3ZDQwNTk5ZWE3MjExODBlYjMzYzViNyJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/LiteratureController.java#L58-L58",
+          "version": "repo-lines-v1:sha256:24bd1ba5feb7afe26473f06667092f830d03a99c23afb263199ba5301ec00b8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiZDFiYTVmZWI3YWZlMjY0NzNmMDY2NjcwOTJmODMwZDAzYTk5YzIzYWZiMjYzMTk5YmE1MzAxZWMwMGI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiZDFiYTVmZWI3YWZlMjY0NzNmMDY2NjcwOTJmODMwZDAzYTk5YzIzYWZiMjYzMTk5YmE1MzAxZWMwMGI4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI4NzU0NDZmZWY2OTBhZTc1MTRiNzFjMDcxNmY2M2IxOWEwNGVmMGIxYjQxY2VmNmVhOGFhYmIyZWRkOTYwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmUzYjFhMzIzMTA5YzczNjM1OGVlMDU4MjM1MzBmODViMTQyOGE1YzgxMWQxM2YxODQ2MzQxMDYyNTkyYWU4NSJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/RechtsprechungController.java#L71-L71",
+          "version": "repo-lines-v1:sha256:eac6d1b968f745f8b9813ed0d46bb9935475d10900286b671e197e7b38edf7c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFjNmQxYjk2OGY3NDVmOGI5ODEzZWQwZDQ2YmI5OTM1NDc1ZDEwOTAwMjg2YjY3MWUxOTdlN2IzOGVkZjdjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFjNmQxYjk2OGY3NDVmOGI5ODEzZWQwZDQ2YmI5OTM1NDc1ZDEwOTAwMjg2YjY3MWUxOTdlN2IzOGVkZjdjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg0ZGRmYzM4Njg1YTE0MTc4Y2ZmNGUzYmUyYzViNGU3NGRmNmNhZWRkNDU4YzBjYmFlOTgyY2VmOWUzMWJmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE0M2UwNDliMjNkZmFmMjQyNjIyYjRiMmU3ZTVmYzg2ZGY5ZTJmZmQwMTFmZDg3ZGQ4OWIwZGZhYTJlNGVlZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_03ffce3a87644cb09f6d477344a865b4",
+      "statement": "Requests to the removed /v1/case-law endpoints receive 410 Gone with a JSON error naming the equivalent /v1/rechtsprechung path; the content type is preset to avoid a 406 for HTML-accepting clients.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/CaseLawGoneController.java",
+          "version": "repo-file-v1:sha256:8b8876fdbbfe31df17e82a3c66b11e80adfb2948e3d7766fbb3da0531811108e"
+        }
+      ]
+    },
+    {
+      "id": "claim_08142a3582a241e29934f6f036e01c29",
+      "statement": "The OpenAPI spec is produced by an integration test that queries /v3/api-docs and writes openapi.json; the frontend generates TypeScript API types from its committed copy with openapi-typescript.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/integrationTest/java/de/bund/digitalservice/ris/search/miscellaneous/SwaggerIntegrationTest.java#L20-L55",
+          "version": "repo-lines-v1:sha256:82b8eed9afffd03ec422402b97dee8f8191c5dc0ab825d49f3be2f3f1de06cbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YjE5ODJlOGRkNzQ4MTE4MTQ2YjM5YTJkMDA2MmY0MDgxZTM0Nzc5Yjg2NzVjMjM0YzRmYjEyNGRjMzkzOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMzlhYTYxNDUxYWMwMTRlNWRhZGJkOTBhMzFkNDAyMzRiYmNkMGQ1NjAwZDZkYmU5YWI5MmM2NTRjYzRlMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNDZhNzY5ZWMxOWQ0YjRhY2I2YmQxMDI5OTM4OGUzOTMwMzE0YmM3NzZjYmE0YzVhN2VjYjVmYTA3N2E0ZjgifQ"
+        },
+        {
+          "resource": "repo://frontend/package.json#L11-L11",
+          "version": "repo-lines-v1:sha256:e2d66e211da2e4508a22ffb7daad742ac375147c6c1e78c4224702ceb84e9886:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJkNjZlMjExZGEyZTQ1MDhhMjJmZmI3ZGFhZDc0MmFjMzc1MTQ3YzZjMWU3OGM0MjI0NzAyY2ViODRlOTg4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJkNjZlMjExZGEyZTQ1MDhhMjJmZmI3ZGFhZDc0MmFjMzc1MTQ3YzZjMWU3OGM0MjI0NzAyY2ViODRlOTg4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZkYzAwZjA0YTJjZTQ1OTYxZGY4Y2JiMWNmODFiMzY1Yzg0M2I0Y2Q1NTdjYmZjNjQyMTdjM2U4NzgyMmNkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWYzOTExODEwNWZkZGU5MjY0M2RmNmExZDc0MDY1NDQwOWUyYjg4OGZhYWI1OTFjMmVhZTE3OTE5MzAwODk3NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_353431a557d747af92d584f1ba1a4b71",
+      "statement": "Legislation expression responses include a fullCitation field mapped from the indexed norm.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormSchemaMapper.java#L60-L63",
+          "version": "repo-lines-v1:sha256:f5780afbd45b0c75915c9c6b6325ceea7a56c0b74297bcb977d9b4fb7b5dc2f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVjMWY2Y2JmNjgyMTY1ZDQ3MWEyN2VhODM5YzZiNmRkMmRmMTFjNzZiMDIwOGVkNWQ2MDUzNGJhYmIyYmZjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxZGI3N2NjZTJjYTg4YmE2ZGIxOWMyNDUzMmFmN2EzNzNlMTVlYzUyYmMzMzg3MTUwYzQ4NmE3MDVjMjA3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTlmYThiZGY2MGUzM2EwNDIwOWMyYTVkOWJkNTdhMjQ0Y2M2OWY1ZmEzYjA0YzNkNzQ4YTNkZGY4MjI5ZjFjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJiMTFlYWY1YzBkYWNhMjZiZmY5ZGE4Zjc5ZGQ0ZjgxZjhlYjMxOTYzOGMyMjUzMjM5Mzg1MTI3MjRiMmZkYSJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/schema/LegislationExpressionSchema.java#L45-L52",
+          "version": "repo-lines-v1:sha256:6205020629d5ddee0a95fdac3c7a7e8d5188ca2fb7424957bf2ba7e01c66b232:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJiYTIwNjZkNTA2M2FiN2ExNzM2MTJmNjllNTEzNWI5ODhlYzhmMmEzMzE1MGFiNWVlOTU0YTU0YWQ5MjVjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA0ZDkxYTFlYTFhMTRlYmYyOTc2MjA3ZGJjOTA3YTc1ZDEzODYyZmRhNzg4NjY1M2NlYWM4NzFlNDM1YmFhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVlZjUzOTkzMDIzNDkzZTM1ZTM4ODk1M2Y3ZDUyOWMyNDkwNGMwN2ZlZjcxNzU2ZjVhNjllYmIxOGE2YTZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY4Yzc5MzI5MTBkNTU0YjU1MzM4ZTZlZjI5ZTM4MDgxZDhlYzYzZTdkYzliYWIzNWM0OTdmMGMzODA0ZGY5MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_097bc94c382e4474a12f7576d81c239b",
+      "statement": "Case law responses expose citations as separate lists for case law, independent and dependent literature, and administrative directives; a citation Fundstelle's periodikum is an object with abkuerzung and titel built from separately indexed periodikum and periodikum_titel fields.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/ZitierungenSchemaMapper.java#L83-L97",
+          "version": "repo-lines-v1:sha256:48c241bb1e48e6c7061beb0dc5cabc49f65035561bdd25deda4559f5ee753ea2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMGM4YTA2NGQxOTU3NzQwNWUzZjNiMDczMzRmNTk5YTViNTE0N2E3ZWMxYTI2Y2RjY2I0NTMwODc1ODZhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2MTkzNjliZGQ4NDVkYWExY2Q4OTYwN2U3ZGIzNDJjNTY5YzMzNGU4NjQ4OGM5MGYxZDM0ZDJlOTllZDkyMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/zitierungen/Fundstelle.java#L9-L14",
+          "version": "repo-lines-v1:sha256:62d6c043169053cdfac393276c8f9acb549d65948861315bd1772d37010602a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIwMTExYjMxMWM4ZTVjOTU5YzZlZTQ4NjFmZjIxYzBlZTY4ZTBiOGMxMTUxN2M0YzJhYjdiOTE3MmFkNmI1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJjMTQ1MWNiZjA1NDIwNTA4OWRmM2ZmYmQ3ODExMDRkYzY3OGQ3NmE1OTRhOTRkMWFkZTA4NGE2MTdhYWQ5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzRjM2ZiYzc3MzI4YjkyZjg0NGYwZmZlZjA0ZjBmYzFiMDJjYWRjMjg0MDVhMjYyZmQ5ZTM5NDMyZGU1M2Q3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThhNDc0Yzk4YzAwNzllZDUzNDM2ZjI0MmQ5NDE1ODEyMWQyZTczYTI3MDc5OTE1NDk0YjYxZDg4NDQ1MTc1YyJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/schema/RechtsprechungSchema.java#L64-L71",
+          "version": "repo-lines-v1:sha256:fe467877e329d29fad7e539e4d366cafea467fe8e89807d784d100fa36cac3c7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1NWU3NDdhZTI3NjViZDJkY2JlZjNkZGQ3OWFmMDgzYjQxOWIxMmVjN2EwZTRmZTBjMTQxMTRjYTViNTA2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNlZTBkYjVkNDVmMGY2OWM4N2MxNWZkNzdhOTY3ODFkNzVjMTczZjRjNTVjNjZjZDE4MjJhZWY1OGY4MjJjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI2MWM5NzBjNDUyOWZhN2YyZjczOWM5YjA4OWU4ODA4NzFmN2NiMjkzOGQyMDA4Njg3MTM0MmFlMTE4OGEzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI1YWIyMzA1M2JiNTk2Zjk4Yzc5ODY4NzRhZWEzMmRmNzc3ODhhNjAxNGQ2NzY4YmZhOTZhNjBkMWJmN2MwMiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-16T12:00:25.961Z"
+  }
+}

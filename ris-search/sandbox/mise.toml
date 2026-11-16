@@ -14,8 +14,8 @@ SANDBOX_REPO = "{{config_root | dirname}}"
 SANDBOX_READONLY = ".git .claude sandbox"
 
 # ports published to 127.0.0.1 on the host, space-separated: frontend,
-# backend, storybook, opensearch, opensearch dashboards
-SANDBOX_PORTS = "3000 8080 6006 9200 5601"
+# backend, storybook, opensearch, opensearch dashboards, openwiki
+SANDBOX_PORTS = "3000 8080 6006 9200 5601 4321"
 
 # volumes owned by this sandbox as name:path pairs, space-separated. the name
 # gets the sandbox name as a prefix. paths can't contain spaces. sentry keeps
@@ -147,6 +147,29 @@ run = """
   echo "Port 8080 in the sandbox now points at staging. Press ctrl+c to stop."
   container exec --interactive --tty --user developer "$SANDBOX_NAME" \
     socat TCP-LISTEN:8080,fork,reuseaddr "TCP:$ip:8080"
+"""
+
+[tasks.wiki]
+description = "Serve the OpenWiki on port 4321 until you press ctrl+c"
+run = """
+  # openwiki visualize only listens on 127.0.0.1 and has no --host option, but
+  # published ports reach the container's network interface, not its
+  # loopback. so openwiki runs on 4322, and socat bridges 4321 to it.
+  # openwiki moves to the next port if 4322 is taken, so check first.
+  if container exec "$SANDBOX_NAME" ss -Htln 'sport = :4321 or sport = :4322' | grep -q .; then
+    echo "Port 4321 or 4322 is in use in the sandbox. Stop what runs there first." >&2
+    exit 1
+  fi
+
+  echo "Serving the OpenWiki at http://127.0.0.1:4321. Press ctrl+c to stop."
+  # background jobs in a non-interactive shell ignore ctrl+c, so the trap
+  # stops openwiki when socat exits. the tty passes ctrl+c on to socat.
+  container exec --interactive --tty --user developer "$SANDBOX_NAME" bash --login -c '
+    cd "$1"
+    openwiki visualize --no-open --port 4322 &
+    trap "kill $! 2>/dev/null" EXIT
+    socat TCP-LISTEN:4321,fork,reuseaddr TCP:127.0.0.1:4322
+  ' bash "$SANDBOX_REPO"
 """
 
 [tasks.start]

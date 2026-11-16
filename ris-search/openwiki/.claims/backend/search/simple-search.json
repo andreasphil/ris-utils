@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8b3138497f726eaeacb9106d6b15d1311d859475cf9ea96ef84a12ba42cabdbe",
+  "claims": [
+    {
+      "id": "claim_df89313b2c354759a10e2e53c616b94c",
+      "statement": "The search term parser removes the last quote when quotes are unbalanced, separates quoted phrases from unquoted text, and tokenizes unquoted text by calling OpenSearch's _analyze API with custom_german_analyzer on the norms index.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/SearchTermParser.java#L41-L97",
+          "version": "repo-lines-v1:sha256:d464ab59616ac176da7efa6e9497f0b7305915b773d41d465b604a9d8e007df2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZGY4N2E0YjAxNjY2YWY0Njg2OTkyOTllZDc4OGQ0NzcyMTRmNDY2ZTEyM2YyODZlNDVlNmQ4YWRmNTIyOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNTUxZTJlYzk0NWE0NmIxNmFjNGNlODdiZjEwNmRiYzhiZTExZTk4ZDQ1NzlhN2E1YTlkNGE0YjAzMzIxMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a59573c5d31f47ac865899b459eb15d6",
+      "statement": "Simple search requires every unquoted token and every quoted phrase to match in at least one field, using best_fields multi_match with operator AND and zero_terms_query ALL, and phrase multi_match for quoted phrases.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/SimpleSearchQueryBuilder.java#L108-L151",
+          "version": "repo-lines-v1:sha256:ee8d979ee5a8ef6076bb4d2ee088913ad3288b9a38e86f56589cb38e486d3c44:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMzk1YWY0N2ZjNmQ1Mzg0NjBkY2NhYzVmYTVjY2U2NDA5MDM3MWVkMjY0NWM4ZTU0ZjUyMzFhZjRiNTI2OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjZjNlNzEzNGM1ZWM3ZTZiNzU2NmVmZjExMWM0YTYxMDllYWQ4MWZlOTdhNzNiNTBiZTJjMGEwZjg4NGY5NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NDE4NmRkNGFhZTU3YTlhNTAxNWIwODgxMjVhMWUyM2E0ZTk1ZGYzYWZkOGFmNmYxYzdmZTViMjcwNjcyYTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dacd44f7dd16443884106eecd3963766",
+      "statement": "Field boosts are expressed as ranks mapped to weights (rank 1 = 5.0, rank 2 = 1.8 down to rank 9 = 1.1); unranked fields default to 1.0.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/CaseLawSimpleSearchType.java#L24-L64",
+          "version": "repo-lines-v1:sha256:6684fc8a9c376ea7d5aac64c478e2152dda5125c2c6baa8664eeb3e6dfb1a3c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMzcwY2VhODcyMDUxMDI3ZjNmZGRlNmU1MDE5MmM5YmFjZWYwNmRjMjdmMDg0NmQ0YTk2OTg0MDgwOTVlNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NTgwNmJmMzA2YmE2Nzk0MTQ4OGM3MmFkNTMzYjYwNDUzZDA5MTUwNTc0ZjFmMmM3MjhhNzVkNjgzNGRlNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMDQ4M2MxMWFiMTZlODk3NWU0YmZkNjViYmY5MDIyMjM2MGIyOWFkZGE0M2JlZTRkMTM3NmVkNDM3NjZmNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYzAxOWJjOWNlYmVhNDYxNmJlN2U5NWFiNzk5ZDk2ZDQ0ZDVjMzJmYTM1M2M1ZTNlMDBmZTU2MzdlYTdjYTMifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/SimpleSearchQueryBuilder.java#L153-L166",
+          "version": "repo-lines-v1:sha256:7bfd6ead6f01d15bcfb7bfa66809407228b37d7f4146db1ea684b6f9ae8a045a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZjBmYTEzODYxMWVjMTM3MWJiODU3NjliOTkwNGQ4YzA4YWIwZjdkOGUyYTY4MTljNTA3ZDZiYzA0MzcwZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjZjNlNzEzNGM1ZWM3ZTZiNzU2NmVmZjExMWM0YTYxMDllYWQ4MWZlOTdhNzNiNTBiZTJjMGEwZjg4NGY5NWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_804107d725264bf1ae990259694e20e0",
+      "statement": "Each search type contributes should-clauses that boost exact keyword matches of identifiers (case law: CELEX, document number, ECLI, file numbers at 10; norms: ELIs, titles, abbreviation and article fingerprints at 10).",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/CaseLawSimpleSearchType.java#L158-L171",
+          "version": "repo-lines-v1:sha256:db353684bd72622ebfac3ad9545bcb8b57dc40718ef024cdb751bcaf2b58f222:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NTYzZTVkMWRlY2Q5MmFhYzEyYzk4MWNmMWY1ZTI3NmE4MDIwMDMxNmRlZDcwNWYwMTg5MDI2NTk2YTZkMjEifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/NormSimpleSearchType.java#L117-L127",
+          "version": "repo-lines-v1:sha256:c38df8628b98a21b72e35e844ba29281e52644f664df56492b5e245a7ddd445d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4Y2QyMWMzYTg2ZTVkNzZjYTlkOWEzNzIwZjM0NDk5ZmJjYTBmMzJlNjAzYTFhNGM1MGE1OGU2YTc4N2NmMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYTMxNTUyNmQxMmE1MWExZWQ1OTU3OGVkNmZlMDUxOTAwNzUwMWY4YmRjZThhZTgyMzFiMGI5MjFlZDIzYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f1917cf9cdd42bfa209a343203f631d",
+      "statement": "The mostRelevantOn norm filter keeps only the norm expression whose time relevance window contains the date, while letting all non-norm documents pass.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/NormSimpleSearchType.java#L94-L110",
+          "version": "repo-lines-v1:sha256:1e251c5b9fb19078385f2ecf38475dbf188b6ba10651d8914ccbe7ce5f6e743c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMWEyOTE0YTgxYjhmNDU3Y2RkYWExNzk2NzY1ODVhMTAzMWIwNWMyNGRmMjI1Yjg1NGQzYzYxNmU5YWJmODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1YTc0ZWIzMTQzNTQwYmRiODc5Nzc4MmVhZGY4YTIxN2Y3YTY5MTAwOGM3OTFmNDI3ZGEwNjdjNTA0YzExZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZjQ1OGI2MjAzMjViN2E0NDhiNDNhZTBlODA3ZTk2MmJlOTY0YTFkNmRkYTk3NGMzYWE5MDMxMjdlNmMxZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4eabea46755a439fa81167f538c8b3c9",
+      "statement": "All simple search services (all documents, norms, case law, literature, administrative directives) build their queries with SimpleSearchQueryBuilder; the all-documents variant queries the documents alias with all four search types.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/AllDocumentsService.java#L52-L75",
+          "version": "repo-lines-v1:sha256:c70c6867b40bda800834aa799e83ef0d8eede797a4459adfa2814341642580c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZjRmNWUxNzE5NTNhOGM3N2YwNWE2ZmM4NTkyZmY4Njk0ZjhjNmY2NzE1YTE2OTg0NDYwMzk5YmZjNzJkODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2NWE2ZmUzNDgwNzIyODI5NzM0NzdmYWNkNTY2NzExNjdjYjhiZGQxOWJhNjA1MDM3ZDc5OTUzMTI3M2M5ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/SimpleSearchQueryBuilder.java#L48-L106",
+          "version": "repo-lines-v1:sha256:3a5a766db800526e3c55782f5392388831c7bb76ae3c9111d017c889d898673d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZWRkY2I1NTUyYjQxZTIwZTVjNjdmMGZlNzBhMDIzZGM4ZGUxOTRjNDZmMTczMWNjMTIzZWIxYjI5NTIwOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NGFlNjEzOWY3N2NiZmQzNGY0NTNjMGY5ODBmYTRiMzA1OWU2ZjU0NWIzYzdjNTJmMzU0ZTE2OTBiODE0N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1YWVlNmVlYzE5ZWI3ODlmMWQ4MzkxZjI5MDY1OWY2OTc1MzUyNjZjNDBjZGMxZWU1NjRlMDA1MmI2M2M1ZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2235d2a91dc54a87a99ce32564ce7e29",
+      "statement": "Highlights use one fragment of up to 320 characters wrapped in <mark> tags.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/utils/RisHighlightBuilder.java#L12-L33",
+          "version": "repo-lines-v1:sha256:3f2cc6fe30d1224e9df955847689f4436dff0e2e36d6f092b592f32edd86e70d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZTM2NjI0ZTI0ZjEyYWY4ZGZmMzgxYzJlNjgwMGYyMzY0NDc5ZjQyNDcyODI0MmM5ZDQ4MzkzZGY0YTA5MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NTA5NjgyZGNlMmM5YTE0ZjI0ZWZlYTVhNTRkYmFkNDc5NWM2YWIxOTkwM2Y4OGY0MDIxMzMzZWY5ODllYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MjAyNDU1YWU5NjA2ODc4ODQ5ZmE3MTE4ODg2OTE1MTY2ODEwNjc0MTUzYzRhZWRmNzkwOTFjZWJlYzcyYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3822bc891dcd4323b5779fefe4339b50",
+      "statement": "After a search, norm hits are enriched with the top three matching articles from the articles index as inner hits.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/NormsService.java#L192-L216",
+          "version": "repo-lines-v1:sha256:431dddc5fb36d699c0e9ccea360466aad3394596b04cdfedbcfdc4dce5410815:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNmJiNjNiNDFlMTA4M2IyZDE4NTdiYmQzNTkyNDdiMTk1MDdhZmZlNmY2ZDcwZDViNTY1NzcwZTgwNjBiNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMmJmOTZhNGYxMmRmYTZmMWJjN2E4NjI3YzE4NjViYzkyNzNhNDI1N2Q2YzEwYTVmNGQ1ZGE0ZjUxNGZiYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e2c2e0d9dea4cfeb6bf5d122c1198a2",
+      "statement": "Default sorting is by _score descending then DATUM descending; an explicit sort field (prefix '-' for descending) is mapped through MappingDefinitions and followed by _score.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/SortParamsConverter.java#L28-L56",
+          "version": "repo-lines-v1:sha256:e1ec275149e28bb9b9dca1850e219fd5dedb1b0a71bed86151280a43c9b3b986:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNWIwZmVkOThhNWY3ODgzNjBkNmVhZDc1MTY1ZGIxYTA0MzhkMTVjMDA1OWM4MmE4NDQ0MjY1MmJjNThmZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4N2MxOTBiOTM5ODAyODQ1NjdjMzM2MWI5NzJhZjQyM2QxZDdhM2Y5ZWUzMmMwZDIyMjU5YjBiMmQxNGQxZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9313a10ecb540f58693f04da50dafcc",
+      "statement": "The court list endpoint aggregates courts in the case law index and labels each key with expanded court names via CourtNameAbbreviationExpander.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/CaseLawService.java#L125-L146",
+          "version": "repo-lines-v1:sha256:be309f3f237885ac5dbaebb334f1b394ac1dc84aaf70077e4b414585e24f0289:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YjE0MGU2OGM5NjdjYmI2ZmZiMTY0ZmRhY2Q4MjcxMzViYzAzOThlOWUzOTFkYmI4NjhmNWQzNmViOTVmMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZDNmNzQ3NzhjMTZhOTRjNjM5MTUxNWQyNjFlZGFiMmE1YzM1MWViZmYzOGRhMjRjMTRkMmEyODZkZjVkMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkY2MzODJmNmYxN2QxNDVhYzkzMzAxM2FmNDc4NTZhZjBiOWVmOTYzMGNhZjZkYWZjYThlYWVhNDRkYTYyNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3MzBlNDM4MjliMjI5OGY3N2Y1ZWQyYmI2OTZiZjM0YjA3MGU4NDQzNGU2MjA4MWE3ZDBjZTQxZmRmODdjMjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-13T13:58:05.755Z"
+  }
+}

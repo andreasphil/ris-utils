@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6732c51f325cd9ae608616d2fc3c49d4728bc45e4ca44458c2953e868db17bbe",
+  "claims": [
+    {
+      "id": "claim_49777257dbab4730bc600409fffc9aac",
+      "statement": "The Nuxt app uses src/ as source directory and src/server as Nitro server directory, and composes its config from modules in frontend/config.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/nuxt.config.ts#L1-L50",
+          "version": "repo-lines-v1:sha256:490e1b977c701274dbf0f20e8356541d31527b7fccf55c6ce76f1247ea303927:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYTI5OGEwMmFjODdhYjllYTdlMjRkY2MzMDhiYzcwNzc0MDUzNmUyYjBiYjg1ODBlOWVhY2QyMTQ1YjhhMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNzA0YTk0YzE0MTVjZDExY2U4NjNhMTE3NDg1ZjlhNzRkYThiMTdlMjNhYmUzODE4MTZmZjVjNzA3OThiNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1Y2I5MjM4NzllNjJkNmI1ZjUwMjlhN2Q0YmU1ZGY1MDljNzNiNDg0NzdkY2RjZTA1OTEwOGRmM2JmOTY4YjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f3e370c82d384fe292e8bed5078298e2",
+      "statement": "useRisBackend is a createUseFetch wrapper bound to the risBackend $fetch instance, so page fetches behave like useFetch but always target the API base URL.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/composables/useRisBackend.ts",
+          "version": "repo-file-v1:sha256:1c8d29239ce08f23edf5d44fd50515175dea8733be9dbeb0a0d5b462f0b9aec3"
+        },
+        {
+          "resource": "repo://frontend/src/plugins/risBackend.ts#L38-L54",
+          "version": "repo-lines-v1:sha256:f58ea128301356ae6adacc12466fab126da4894686d635f9a018ad2c98e4436b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxOWRmZTQ5NDQ4NzQ4MmU1ZjQxYTIxYjAwYTJiZWJlM2UzZGJiMTExOGMyYjk1NTZiZjBkMjU5Yjg2ZWJiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01eb306e1f5b4354b9064494e0ff44a2",
+      "statement": "Detail pages load data with top-level await, fetching independent resources in parallel with Promise.all and throwing createError as soon as a fetch fails.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/pages/gerichtsentscheidungen/%5BdocumentNumber%5D.vue#L18-L34",
+          "version": "repo-lines-v1:sha256:8e37b9e3e494a00ef1452616e37a3efb01ef9481689dc3a231c8f27429b6800d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YmQ5YWE2YjY2MTU4NGI0ZWQ4ODExNWM2OTljYWU2MTYyMzY5MzFmMTFhODcyN2VlYWI4ZDQ5ODlhYmRmNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMmYwZTdiZDE4YjRiNTY2NmQzNzkwZThiZTc5MDUyOGU2NjY0MjYzM2MwNDNiYTk2ZDdhNjQ4Nzc4YWM5YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMWEwZGQyNGRlYTQwYTgxZjM1Njg0MTJjZjVjNjhhODRiNTQyNmNlZTkwMjAxZDk3NzI5YTA5NmI0MWY1OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ZjM2YjJkYzBiYWQ4MTI1MGExOTQ5YTZiZWQ5MTg5M2ZmYmE1NWRlYzNlODljNDFmZDA2MGNlNmNmNDQyNDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a8f6edc7e594516a4950ac8237204d7",
+      "statement": "Static content pages import a sibling content.md as raw text and render it through the markdown-page layout.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/pages/impressum/index.vue",
+          "version": "repo-file-v1:sha256:9dcc09fae044e767de144386da9d3e3ab3a2cf0b44e1de2ae0b73a7852565ef5"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a884c9bd83b47f7b4aabda4a5eccb40",
+      "statement": "The robots.txt route serves a staging or public robots file depending on the private features flag, and proxies the backend's ECLI crawler robots.txt for the DG_JUSTICE_CRAWLER user agent.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/server/routes/robots.txt.get.ts",
+          "version": "repo-file-v1:sha256:7e7a1c6274e852067a95ea3d9a34fd420f6635a845573e7d2b200e236f0dcc4c"
+        }
+      ]
+    },
+    {
+      "id": "claim_905646fbe6d84bc69844cae1c4b7184d",
+      "statement": "Runtime configuration exposes risBackendUrl, privateFeaturesEnabled and Sentry settings publicly while basicAuth stays server-only; values are overridden by NUXT_* environment variables.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/config/runtimeConfig.ts",
+          "version": "repo-file-v1:sha256:c89fa20e4a46218cd392137948c9447504f5c96332f9f3920d7768698fca1503"
+        },
+        {
+          "resource": "repo://frontend/src/composables/usePrivateFeaturesFlag.ts",
+          "version": "repo-file-v1:sha256:ba38177e7f183a11c112a42cb869700e8437ec9d2128da9dccb09b0b3bf5856f"
+        }
+      ]
+    },
+    {
+      "id": "claim_62a88eef20904a6aba224c9b43f7e001",
+      "statement": "The consent endpoint is a no-JavaScript fallback that sets the same consent cookie as PostHog and only redirects to same-origin paths.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/server/api/consent.post.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:794feb6241310744a08f0e4f2255de967efee62b4b6d8edd5fd372093a759ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNTYyZDE2ZmEzZjcwOTFiODIyZGJlMzIzN2Y3NWQ2NmE2MDhkNzhjZGQ2MDlhOTRjYmJjZmRlNThmODhiNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyOTU1MjUxNjU3ZWRiYjFiNGRhMmEwYTMxZGFiNjIzZDFjY2EwMDQ0YTRkOGQzZTJkOTRmNDgxODE2Y2ViZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3cded3501034760bb62597aa3cec86f",
+      "statement": "The production container reads NUXT_BASIC_AUTH from a mounted secret when unset and starts the Nitro server with the Sentry server config preloaded via --import.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/Dockerfile#L20-L34",
+          "version": "repo-lines-v1:sha256:5da3366542ea5b10583674ce86b897eb70be3227452526bc17df37b303a385e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2YWY4ZWNiMzVjZGFmZGM1MjllY2Y5ZDY2ZTFjMmJlZTBjYzJjZDk2YTVhZmRmYzYyY2EzY2JmMjhiYzExZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMDUwMmNlMjJiNTVmOTUzM2EyNDAzY2I0NjM5N2VlMmJlNDM2ODA3YjI2MGY5NTY3YThjYzFhMjI0M2U3ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzNTRkOTZkZmVmOGU4YzRjNWIzZDdmNDgzZTAwNDAwNGQyMTM2ZjMwZjkzMGE0OGQxNzM5OTUwMDE5N2RkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://frontend/start.sh",
+          "version": "repo-file-v1:sha256:1cabc301e90624f604ab2fbe2fd23f489d33ab2ce94b8acd85605047ee26f1ff"
+        }
+      ]
+    },
+    {
+      "id": "claim_23e1b2dba28f440e804ede2df8660a9d",
+      "statement": "Frontend API types are generated from the committed openapi.json into api-generated.d.ts, and types/api.ts re-exports aliases and generic wrappers on top.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/package.json#L11-L11",
+          "version": "repo-lines-v1:sha256:e2d66e211da2e4508a22ffb7daad742ac375147c6c1e78c4224702ceb84e9886:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJkNjZlMjExZGEyZTQ1MDhhMjJmZmI3ZGFhZDc0MmFjMzc1MTQ3YzZjMWU3OGM0MjI0NzAyY2ViODRlOTg4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJkNjZlMjExZGEyZTQ1MDhhMjJmZmI3ZGFhZDc0MmFjMzc1MTQ3YzZjMWU3OGM0MjI0NzAyY2ViODRlOTg4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZkYzAwZjA0YTJjZTQ1OTYxZGY4Y2JiMWNmODFiMzY1Yzg0M2I0Y2Q1NTdjYmZjNjQyMTdjM2U4NzgyMmNkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWYzOTExODEwNWZkZGU5MjY0M2RmNmExZDc0MDY1NDQwOWUyYjg4OGZhYWI1OTFjMmVhZTE3OTE5MzAwODk3NCJ9"
+        },
+        {
+          "resource": "repo://frontend/src/types/api.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:5f696e9ddfd47ba4495011acfa582f864f2df502e6dd5a70fa9bc30848b461c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MzQ5MGY0NjIyNDRmNTYwYWVmNDk2MDY3NjQ3OGM5ZjNjNDBkZmJiYmI1M2Y3YWU1NGNjMGY2MDEwNmRlNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NjhmODE4MmY3NjY3NGU0MTZmNGYzYWU3ZGJlYzViMWExYWRkNmFkODUxNjg2NGQ3ODliNGUzMWMxZjIyZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwYzc1NTE1ODQyY2U5MGNmYzhmYmNiZjI3MTc1YWUyZmUwMTUzNjNjNTc0NDhlOWNhMGUzMWFkYzNkNTQ5YjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b692564d237418fb96b1021f141d370",
+      "statement": "The frontend has no third-party component library dependency such as PrimeVue; UI components are implemented in the project.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/package.json#L22-L36",
+          "version": "repo-lines-v1:sha256:6536d0e6b2e763fb539b09b1d05c2be4577bea677724ef4e0fb121d33560d6db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZGY5YzNmN2YxMjcwYjFkMzg4OTNiZDllMGMyOWZiMjkxMTNlN2M2ZjZhMjJlZTAyMDQ4NmM2MmZlZWE4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZGI4NDBmNjBmYTJlM2FmYmQwMzU5YmMxYWU3Zjc0NzM1NDNlMmEwMzBmZjI3YWU1NDcxMTZiNDRjZTFlYzQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-16T12:00:25.961Z"
+  }
+}

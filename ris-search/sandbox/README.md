@@ -55,6 +55,16 @@ It starts the [staging proxy](../frontend/staging-proxy) in its own container wi
 
 The auth header stays out of the sandbox, but while the task runs, anything in the sandbox can send authenticated requests to staging.
 
+### OpenWiki
+
+To browse the [OpenWiki](../openwiki) on the host, run this and open <http://localhost:4321>:
+
+```sh
+mise run wiki   # until you press ctrl+c
+```
+
+`openwiki visualize` only listens on 127.0.0.1 inside the sandbox, and published ports don't reach that. The task runs it on port 4322 and forwards port 4321 to it with `socat`. Ctrl+c stops both.
+
 ## What changes need what
 
 | You changed…                                                            | Run                  |
@@ -127,8 +137,9 @@ Anything you'll always need goes in the Dockerfile.
 - **node_modules:** two volumes, for `frontend/` and `api-docs/`. The repo root has no `node_modules`.
 - **mise:** the repo's `mise.local.toml` is ignored. `mise.sandbox.toml` copies the environment variables the sandbox needs from it and goes to `conf.d`, because the Dockerfile installs the tools with `mise use`.
 - **Extra tools:** Python 3, Trivy, the Sentry CLI, the SonarQube CLI, openwiki, and the RIS CLI from git with its skill.
+- **OpenWiki:** the `wiki` task bridges the published port to `openwiki visualize` with `socat`, see [OpenWiki](#openwiki).
 - **Staging:** the `staging` task and `socat` point the backend port at staging, see [Staging backend](#staging-backend).
-- **Ports and resources:** frontend, backend, Storybook, OpenSearch and OpenSearch Dashboards. 8 CPUs and 12 GB of memory.
+- **Ports and resources:** frontend, backend, Storybook, OpenSearch, OpenSearch Dashboards and OpenWiki. 8 CPUs and 12 GB of memory.
 
 ## Quirks of Apple container
 

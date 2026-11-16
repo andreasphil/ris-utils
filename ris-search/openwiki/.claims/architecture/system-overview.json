@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3ba7b7410a6361b393a6b22c008107473f11f62763a37e9b1dd43b180b4ee7e2",
+  "claims": [
+    {
+      "id": "claim_16dafc6fa1194293aa07888f81c155e9",
+      "statement": "The backend runs in task mode when started with --task arguments: a CommandLineRunner executes the tasks through ImportTaskProcessor and then exits the JVM with the resulting status code.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/Application.java#L35-L44",
+          "version": "repo-lines-v1:sha256:b6b7499f54b5761b04c8458fa7739354806389bd3e33942ba64cc3803ace8648:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NTYxOTNlNWI4NGQ1ZGJmZDIwNDQ4ZWM2N2JlMDJmYjM4NDI2MmY1M2Y3ZDViZjNkNWY1NzRjYzRiODJiZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyOWM2NWRlMzcwZGRlZTZiNTU3ZWFjNjk4YzM0YWY0ZjEzYzYwZGYwZTBhYmUxZmY1NTAwYTM3NDViY2RlNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/importer/ImportTaskProcessor.java#L150-L164",
+          "version": "repo-lines-v1:sha256:c0b2689bc91a0ff72578ad85bd68debdbc7571df1837193dc559be7934437f14:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNzExMjdmN2Y1ZjE3MTdiOTZlN2U5NzY5MGE3ZDE4MWE1MDcyMzdmY2FkMTg4NDBiYmIwOTM0MDIyYTkyMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljZTM0MTU1NDg4NWMwN2E2ZTNmY2ViMGMwOWI3OTU5MzdlMDg0MTI2ODNjYjM4Mzk0ZWU3ZDNkYmMyNmIwMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_365ab6874a9147b18b58bf706f79c93a",
+      "statement": "Import status (last processed changelog per document kind) is persisted as a JSON file in the portal S3 bucket, not in OpenSearch.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexStatusService.java#L44-L76",
+          "version": "repo-lines-v1:sha256:3280b94329beb9f1885462fe6a1f95a020478bdb819774e7c9a1b5a662d7ea53:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MmZmMDFmZTM5YmE1YzZkMDg2MGNhODE2Y2Q0MGNlZTRjMmMzYzVlMjc3OTlmYmFlYTRhOGIwNmExOWQxODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5YTE3M2Q5MTlhOTRjYzU5NmQ3YjM2NGVhY2FmNDE1M2NjMjgyMWVmNzk0OTZmODliM2I4YTQ2NjEwMzEzMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_392fa822bb994612a1b1c46e6736d850",
+      "statement": "The frontend calls the backend through a single $fetch instance whose base URL is the public risBackendUrl runtime config; every request carries the X-RIS-PORTAL header and server-side requests add basic auth when configured.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/plugins/risBackend.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:6ac049fd55799b9c89c5307512b43a82a478f3f19f8a72db691b686a651dbf16:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNjJjYzE5NjZjNDg5Y2MwOGFkOGZiOTQ3YzgxMTljZTQ4OGI0MTE2YmYyN2JiMDRjNTIzMjFjYzg1M2IyOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae7239ecfd0247a9bb8d37d844e0042d",
+      "statement": "Bulk export archives are written to the public files bucket from the per-kind source buckets, while the bulk export job's last-success state is kept in the portal bucket.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/BulkExportConfig.java#L1-L40",
+          "version": "repo-lines-v1:sha256:2ae945a9320234561d83b33a584909466aa11db8e84dd8e0ba66d804474b74ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YTMzNGI5Mjk4NGU5OGYzNjNjMzNmYmY2MWIyNmZiOGVjNGM0YWViMDRjZjUwYjA5ODBjYWQ4ZmFiZmI1NTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4OWFhYzQ2NjA2ZmQzYzk1NDdkNWZmMWFkOWIzZjE1MGZmM2NjYzY3MDlmYWY2MWNiNmQ4NzExMjkxOWMwMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYjE3ZjBhYzhkMjdlMmViY2I3YmFhMjVlYjNhZmMzYWQ1ZjFjODdlOTMxNDVkZDhjNmM1MWU4OWEyMDI5MDMifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/BulkExportJob.java#L44-L90",
+          "version": "repo-lines-v1:sha256:983c6bb23aa2323b47335210c07287fae8072f2b972ca7efad5a24a8c7cd465e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMTVlMTliYjIxZTYwMDQ1MDZmZDgzYTViOGE3ODA2NGNlMGU1YjYxMjdkMmFlZjJjNmY2Mjc4MmIzOWRkOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYTMxNTUyNmQxMmE1MWExZWQ1OTU3OGVkNmZlMDUxOTAwNzUwMWY4YmRjZThhZTgyMzFiMGI5MjFlZDIzYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3de36683d2c34226bafaeecd2a894c10",
+      "statement": "The backend is configured with one OpenSearch index per document kind plus a documents alias spanning them.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/resources/application.yaml#L42-L53",
+          "version": "repo-lines-v1:sha256:2fe4805a52254c6bb04ba39a632162ba5b074ccca51ec7f2ae4cbb7e00c86883:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NDQ4NWE2ZGI2YTkyN2NhYjIwOTEzNzIxNGY3ZWVjMDIzNjg3YTNjMjc3MTRlZjk2ZmE4M2Q5MDBjOTM4MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzMTQyMjAzMDVmN2RlYzNkZDQxZmM2YTUxZmIzM2Q0MzRiYWYyNzIzN2U0NDE4NDM1ZGQyMmI3OTA4MmJjOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWY0NmYzZjVlZTgyNDVmOGZhZTY3MTExNGI0OWE4M2JlMTk3MzBkMTJmZGQwMjgwOWI0MmJjZTA1NDMwMGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a0a538148eb472a957a26fba69e76c4",
+      "statement": "The portal frontend uses no third-party component library; its dependencies include nuxt and reka-ui but not PrimeVue.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/package.json#L22-L36",
+          "version": "repo-lines-v1:sha256:6536d0e6b2e763fb539b09b1d05c2be4577bea677724ef4e0fb121d33560d6db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZGY5YzNmN2YxMjcwYjFkMzg4OTNiZDllMGMyOWZiMjkxMTNlN2M2ZjZhMjJlZTAyMDQ4NmM2MmZlZWE4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZGI4NDBmNjBmYTJlM2FmYmQwMzU5YmMxYWU3Zjc0NzM1NDNlMmEwMzBmZjI3YWU1NDcxMTZiNDRjZTFlYzQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-16T12:00:25.961Z"
+  }
+}

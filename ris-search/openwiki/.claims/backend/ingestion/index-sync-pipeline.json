@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c7d4bb358ecfdec984aea6bd453c0fb9a83cd65c03ebfb170ae5bc92459393db",
+  "claims": [
+    {
+      "id": "claim_2c3cbae7dafd408a81486070a189b002",
+      "statement": "ImportTaskProcessor runs every --task target in order, maps targets like import_norms or import_caselaw to sync jobs, and stops at the first non-zero return code; unknown targets fail with an error code.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/importer/ImportTaskProcessor.java#L81-L164",
+          "version": "repo-lines-v1:sha256:bf44082c98eabaf8471d28266a82ebe14b6538232956c0b2579f96b6b2d57866:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjZWYyN2E0ZDY4YTMxZTcyNGYxZjBlY2EwMTU0N2I1MGJlZjMxMjA1OWQ1YjViYjkzMGRhZjlhMWNmOGUzZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZDdmNThlMDQ0OWM2ZjI5ZTczNzdiYzRmZDUwZGM2Y2M3ZGY3NGNiMTA5NmE3NTFlMmU1N2M3NjIwOWViYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8417fae82784b0abbb40e9475d35faf",
+      "statement": "A sync run with no recorded last processed changelog performs a full reindex and records changelogs/<startTime> as processed; otherwise it processes newer changelogs in sorted order and saves the status after each one.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexSyncJob.java#L65-L150",
+          "version": "repo-lines-v1:sha256:c0356158b6599d67c63a05bbd4522d484cd844af2a1704798dd681d0b937d1f1:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZjdkNDc2NTBjMjIyODI0ZTc1OWRiNzA4ZTMwNzgzNDNmYzVmYWQxNjg5OGEwMTg5NGU4MjRjYTFlZjY3NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYzRmM2NlMjgxN2IwNDc0YzVhMDE4MzUxMjU3NTlkMDc2MzYzYmVlNTQ0MGI1NzUzYWIxMWMxMTRlZTZkMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMDMzNTU2N2VhZWIwNTc1MzI5YzIzZDE4OTc5YWJhODU2ZjA0Y2YxYjEzMzllNjg1NTE5ZDgzMjBlOGFhOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NWYyYTVjOWJiYmM2MzIyMzVjMWEwMjU3MjYxODY3NThiM2U3NjZmOTk4NDczMDU5NzlhMmVjZWFkNzk1MTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d852100a2994bccba9ac8b3f027bfb6",
+      "statement": "Object store failures make the sync job return ERROR so the same changelog is retried on the next run, while a changelog listing the same file as changed and deleted raises IllegalArgumentException.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexSyncJob.java#L166-L180",
+          "version": "repo-lines-v1:sha256:55fa234ee1a58a5c3d63ca857ffe468ad0a6304869688e96f11125800fdd3d5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1N2FkYTNiMDAzNDU5ZTYxZTBjZjYxOWI1Mzg4ZmZiNjBhMDNiYjIzYmJmNGNiZjU3NWNiODg4MWNkN2E0MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4ZjA5ZGU4N2QwMWQyZTllYTQ0NzlmMTI3YTAxNjVjMGUxY2ZlNjg4MGZkNmViOTI3YWNhZWMyZjFiZjQzYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlOWYzMmNjNWU1OGY4YTA2YWE3NWZkYWE3MGUxMTllZTg0YzE1ZjcyNmVkNTNmNDQ1MDgxNTRkNzU3YWM4MWMifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexSyncJob.java#L65-L80",
+          "version": "repo-lines-v1:sha256:405b3e1a16a120894c1ad4ca6df91f31a2475f0241f124817736299a1ee5ecd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZjdkNDc2NTBjMjIyODI0ZTc1OWRiNzA4ZTMwNzgzNDNmYzVmYWQxNjg5OGEwMTg5NGU4MjRjYTFlZjY3NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMDMzNTU2N2VhZWIwNTc1MzI5YzIzZDE4OTc5YWJhODU2ZjA0Y2YxYjEzMzllNjg1NTE5ZDgzMjBlOGFhOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxYjExODg2MjZjYTJhMWJkOGU0ZGVmYzE5NTk0ZTkyZmQ2NzQyYmU3NTM1MDE5NDFkYjU5OGQ4YzFjN2EzMWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_21d4bc97c4c640c09b8962ea5c3ef4c3",
+      "statement": "New changelogs are found by lexicographically comparing keys under changelogs/ with the last processed key; unreadable or unparsable changelogs are logged and skipped, and the bucket version prefix is stripped from listed paths.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/ChangelogService.java#L54-L105",
+          "version": "repo-lines-v1:sha256:85379575ebd9411297b122cc38407aa7827f6a1889269bcc8dda4af3a2ef1ed3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZWVlNzViZjhmNmFjZDVlMjMyZDg2YmUxNDAwMzEwNTUzMWQ1NGEyYjRhNDY5MzEyMTQyOTU4NGFhMjVlNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0OTc3ZmVjZTQ4ZWRkY2YzOGY4OGMzM2FiZjI1MTk4NmI2MmYxOTRiYTYyZGE5YjJmN2NjYzFiMWRmN2VjNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMDA4MDQ0Njk4MzljZTBiODlhYWEyZjkwNjM2MTBlMTYwZmZhZGNiNWQzMjNiNTY0NGY4MjRhYWNkMTM0MDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72c55c78e45f4d469172cdcb82f04b82",
+      "statement": "A full reindex writes all XML files in batches of 100 and then deletes every entity whose indexedAt is before the run's start timestamp or null (mark-and-sweep).",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/BaseIndexService.java#L21-L126",
+          "version": "repo-lines-v1:sha256:864d034615c994d2d8293f5a6d598dc542bf44accefb409323afe13cc867a838:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMzc0YWFmYzM3ZDczODVhNDY4YzVkNDk4ZjNjMGNiOTk2YWE0Y2IyMDMzOGFmZTAyY2NiMGYxZjE5ODVlNTg1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyNTlkZmMzZTY4NDhiMGQ1NzRlYmFjNzllOTA5M2IwYTZjZjdiMTkzNjNiOTdhMzM1ZGUyNzAwYzhlNGUxYTAwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMmRlZDMxZTI0NTUzYjAzZTZlYWRkNTJjNzU3ZmQ0Y2MyMzg5ZWMyZWExMTlhZDJiM2RlYjBkZDg5OThjM2E2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_17eabea82a4b426aad3a263682556ad2",
+      "statement": "Incremental indexing indexes only .xml entries from the changelog's changed list and deletes documents by IDs derived from the deleted list.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/BaseIndexService.java#L63-L77",
+          "version": "repo-lines-v1:sha256:d7f25afbcd5ad861922adcb5039bae6960271c1cde855e17465cc74f84c0eb4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MTgwM2I3MjRmYTI3NGNhNjZiOTg5NzI5OGNmY2FhMjAzNzQ0YjRkODFiZjUyZWYyMjBkNGEzMzVhODEzYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMjM3Yzg0YWNlZmYzOTc5MTE5YWU4NjdmYTk0YWExY2Q5NzkwMjJiZjk3YTZhZjRlNTQwZjA5OGRlZTcxNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4NjhjMzI5ODI2ZGJiODMzYjAxMWFjZTQ4ZTg0MzU4ZDEwNzBhNTUzZDY2ZDYwN2FhMTUzMGVkOTViZDU4ZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7ee875dc86e4c98b1c57f949870bb1c",
+      "statement": "Norms are reindexed per ELI work: all files of each affected work are re-read, expressions and articles are saved, and the work's entries indexed before the run start are deleted, so deletions and unreadable expressions disappear from the index.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L77-L185",
+          "version": "repo-lines-v1:sha256:a9e7c89259ea6ac99c79d7def5ec97d7095f902a1d31f0e0af6e1af5eaae08e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYmQ1Njk0OTRmZDQ1YzI5MjgxY2NmYWJhZTcyMmYwMzlkMTUwMDRiZmJkOTZkYzBjMjQ3YmU3N2MwNzBmY2QwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMTY3MTE5YTZhY2Y0MGRjZTc1YTNiMTJjYzIxNGNhZTZmNTg5OWM1YzgwYmE5ODg2OTI5YmM0ZDY3MGUzZGYwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkODg1OGNmY2U4NmNkZTNmMWE0ZDI2YWQxZDMwOGU5MzFkOWQ0ZjU5MGVhZWI4NDRmMTUwZTZjNmI2MTc5MTRhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_84464f9eec3846eb83676086097606c2",
+      "statement": "Norm expressions of a work receive consecutive non-overlapping time relevance windows; a work with a single expression gets the open window from year 1 to 9999.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L187-L214",
+          "version": "repo-lines-v1:sha256:b487b13f388ba734d8e5e34ae6b77fa49f8bd2997f33474adf2b443bb9539b57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMTY4NTFhMzFhYzRlM2E5YjQ2NWZhOGUwMTE5NDQxYTMwYWFiZjVjYTQ1MDU2NGIyMDNhY2NiZTAyZWQ4NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NGZjZmEwOTAyOWFhMjQzZDlmYTE2NmYwZTdjZDZmYmY2MDRjNDllMjdmMzc0ZWJkZmIxMmEwODkyNTBhZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4YjFiOTM5ZjYzODE4NmIyOWMyZTBkZjc3YTZlNDkzMDJjZWE4ZmNlYTU4OGIxNDhjZmU4NWZmMjVjNDQ1NGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_014595519224423cba8e6b4fc8074bb0",
+      "statement": "In dev and e2e profiles all buckets are backed by the local filesystem under local.file-storage; the e2e profile points it at backend/e2e-data and uses separate *_e2e index names.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/obs/ObsConfig.java#L231-L283",
+          "version": "repo-lines-v1:sha256:de5ad1bec47eb02db048722522db98079fa4cc1a62ac7eccf6e7a849a757a4c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxOWI5OWEzY2FhZmI1OTExMjQ4NDMwMjVhY2JkNWM1ZGEyZTJmZDhjZTRlZTIyMzVhN2YyM2EyMGQ2Njg0MGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4MTE5NzQ1NjZlODdmOTRiM2U4NGZiNmQxMmI2M2M2YjRkNGFjZDFiNzRiMjE1ZDQyZjMyZmNmZWY3MDA4MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/resources/application-e2e.yaml",
+          "version": "repo-file-v1:sha256:e316765e74997bdf0342ba7ee6c06f794890cbd269c94f30b5d3f82e0005f983"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fb8506144014dc79332061abbbfa159",
+      "statement": "In the e2e profile EndToEndImporter asynchronously reindexes case law, literature, administrative directives and norms after the application is ready.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/importer/e2e/EndToEndImporter.java#L26-L89",
+          "version": "repo-lines-v1:sha256:08564da91e16039b2a7313c69318c2483264ebc24fb2ff91d10b5df1307706f1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NmQxZTFkYzMyNTY4MTFmNTc2NzIzMjYyYzgwYzlhYWQyMTliNzlmZjAxNmExM2RjOGY3ZThjZmM4YWQ1ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZjZlMTE5MzhmMDhjZDNhNTVkYmFhNjE2OTMwYWZlMmE1ZDBmZGVlZWFhNzczNGVmZmYyNWJiODYwOTE1ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5406c5ce8a0f4c18aae1691d284d675a",
+      "statement": "During norm indexing the work's Vollzitat is read from <workEli>/metadaten.xml and set on all expressions of the work; a missing or unreadable file results in no full citation rather than a failure.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormWorkMetadataMapper.java",
+          "version": "repo-file-v1:sha256:b191dee75b27ac71c34e6bafd7a96c005af5a5c3f5e8681e4316b3bea6f5d550"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L170-L175",
+          "version": "repo-lines-v1:sha256:cb4e22d282ef1d4cdfa74c83d101c3916bebbe3907fd14021d91f08985ba9c8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVjMjI1OGY5MTNiNmEyZDVhMzYwMmU4MTIwODM5MTE0ZWE1Y2FlNGU3ZTRiMWFlZmI1NjU1OTQ1MjIzYmIyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVlN2M1ZDU5MDAzMzcxMWNiNmNkNGRiMDE0OTUzN2VlZWY5YWUwZWNmZGRkZjMxMDVkMmJmODcwMTE4YTQ0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk2YjRlMTY0OGY5MDg0NjM3YzA2YjBlMDljYjk0NWNkYWM3Nzg2NGI5OGZlODg4YmZjZmQ1OGM4YjlhZDMwZCJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L253-L270",
+          "version": "repo-lines-v1:sha256:0888e35f91d428468c4a36d313a9cf5d6680beb6e5743ef25698afefd64521bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZDU5YWRjNjQ0ODJjYjczNGY3ZTU2OTIzNTg4YzIzMmMyMjM2ZDBkNjI4ODE0NzIzNTEwMmVmNzM2YzBjYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMzQ5OWJjY2I3OTA0ZWY5NjgwYmI5MzA0ZjZkZjFhODczMjhiMTQxOTFmYTM2NWY1MGJlYTUxMWQwYjEyMjEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-16T12:00:25.961Z"
+  }
+}

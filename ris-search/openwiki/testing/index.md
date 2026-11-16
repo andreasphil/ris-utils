@@ -1,0 +1,4 @@
+# Files
+
+- [Backend testing](backend-testing.md) - How the backend is tested. Covers the three Gradle JVM test suites (test, integrationTest with Testcontainers OpenSearch and S3Mock, dataTest for search quality against a data set), the shared testFixtures (the `test` profile, XSDs, LDML samples, NormTestDataBuilder), the E2E fixtures in backend/e2e-data, and how to run each suite.
+- [Frontend and E2E testing](frontend-testing.md) - How the frontend is tested. Covers Vitest unit tests in the Nuxt environment with Testing Library and renderSuspended, coverage exclusions kept in sync with Sonar, Playwright E2E projects (chromium, firefox, webkit, a Firefox-based 320px mobile project, staging smoke tests), the isMobileTest and privateFeaturesEnabled fixtures, axe accessibility checks, ticket tags, and running E2E locally.

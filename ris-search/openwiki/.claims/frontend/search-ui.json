@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:de91b447d8d366f76883444e45682713206b19161e1c6dcb3d12afbd57dafd73",
+  "claims": [
+    {
+      "id": "claim_65dcc4a9b3db44138d2bbecc512d0497",
+      "statement": "Simple search state is derived entirely from route query parameters with defaults, and changes are applied through navigateToSearch, which merges parameters and navigates.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/composables/useSimpleSearchRouteParams.ts#L13-L160",
+          "version": "repo-lines-v1:sha256:aa63a43ffa7b1989e4b724582f93a20aa510468081a24af2d7939257d0ae5dfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZjJlOGEwZTM2MDIxOGMxOTE4NDliODM3MzE1Y2QwMGYzYjZjNTNhZDY0OTFhMzdhZTgyYzFjYjE3NmM1ZGVjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NGU0MjA4Y2Q2ZmZiOGM0YTM1NDdiMmY1NGFkYTE5OTc4YzNmMzY1ZTc4Zjk1MDJlZjUxNDVjZGQyYWE4NTQzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5ZGQ0OTM0NDZlMzgxOWU1OTA3YzM4MWY5MDBmODU3NGMzMmE3YWJiZWY4MmExZTlhYzY5MjRhNzhlNjNlMGY4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNWRhYWQ5NGFiZTRlYjljNTc1OTBmZTk4ZDhmZmY0NzY0N2M5OTI0MThjNGQ1ZTkyMmU5YTA3MjIwZGEyZjExIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd262a7b0ce14f19b968885e057746bf",
+      "statement": "useSimpleSearch selects the endpoint per document kind (/v1/rechtsprechung, /v1/legislation, /v1/literature, /v1/administrative-directive, otherwise /v1/document), adds typeGroup and court only for case law, and always sends mostRelevantOn=today for All and Norm searches.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/composables/useSimpleSearch.ts#L42-L113",
+          "version": "repo-lines-v1:sha256:d00fcfde1b356e46d6d8371c656791599f32bedf5bdc07f739290013d6f14b45:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNzk4ODgzMjI2ODZmNjRlNDNkOWQ4ZmQ1OTFhMmRhZGUxMGY1OGZkOWFjZDRmY2ZlNDU1MGFlNTZmZDZjMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YmJmMzQyYmY4M2NjZDhlMzI4MDQ1MjI3YmQwM2I2Y2UyZDc0NzM3ZDJjODJmNTc3MzQ5MGE1YThiMjBjNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZWVmYzczMzI3MDI1ODllMDNiNzg2NDdmNjVmNDdlMjNhNTJlMWVkOTE3ZTA5OGE5OTJmYjlmMWI2NTRhZjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_200b024a52a1469e9f9415d00a76f8b4",
+      "statement": "Search requests are created with watch and immediate disabled; the search pages run them once on load and again whenever the route query changes.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/composables/useSimpleSearch.ts#L115-L126",
+          "version": "repo-lines-v1:sha256:7bf2e35cef6647b9fdc2313bd60f72c4cb293696baaecd4640a966176d4417ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZjQ3ZWJkYjZmNzA2ZGMwMjMwYzJmNzViYmU4YzhjNTA2ZTg4ZjY0ODg5YWM2M2VmMTMzOTI1NGY2Nzc5YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MzA3MWVmNTU0NDIyN2FiMzQzYWI5ZjZjYTJkNmQ4NjhhMGUxNzUzYmM5NGMwOWQ4Nzk4ODYzMWE0MjczMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0YjMwM2E3ZmFmZDljYWNjMDkyNjUzYTc3NmExZTg4NThhZTY0ZTZjMWFlM2IyMjU3MmM2Yjg2ZjQzZDJlZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzMGM1OGE5MTcwNWFhODYzZTdmZDIzOTJkZGE0ZGNhYzM0YjQwODQ0ZjQ2NzgxZGNjOWI2M2VlYTM3ZmRjMmUifQ"
+        },
+        {
+          "resource": "repo://frontend/src/pages/erweiterte-suche/index.vue#L179-L188",
+          "version": "repo-lines-v1:sha256:c08a7f09835334106c32fa4a84c942571184974b0771321d6cffd761f255ac0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OTBiYjZkMDI0NjI4MWI1ZmFmZTgwMDhhZTI1MDI2Y2FiZDNlY2M4NGVjZDhhYmZkNDcxODFkYWMzYWYzOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNjBiODcyMmYwNjYxNzk4YjJjNjU2NTMwZmZmOTBmZDhiMzRmNjgxNGEyNmRlMzIyMDNmNjBjZmU2NzA0ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1N2ZlNzBhY2ZmYzhiMDA2MmUzZDc2NjJjZTVlMjFiNGJmNjEzNzlhNjE4MmIwY2M4NjE0ZjZlNzk2MzBmOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c500883f0b744f049a9636eab858deda",
+      "statement": "When a result page is empty but totalItems is positive, the search page replaces the route with the last page that has results.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/pages/erweiterte-suche/index.vue#L190-L208",
+          "version": "repo-lines-v1:sha256:85eedea365b930ecc2dd925c6f27d8b10e91dcb2395aebc6cbcef96c2a96808f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOWI4NDNlZjRhODE5ZjRlZTEyYjc2YjBjMGViNzI5MDQwNmM0YTdhNTYzOGM3OGZjMmMwNTNkMTQwNjdjZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5YjgzNjYzOTMyOGZmYmRlMGQ3MDMwNGE3MTc1YjVjNTBkOWE2YTg5MmI5MTM1NjhkMDM5YjIzNzBmMTZmYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwYWE2MTVkMDkwNGZlOTQ2NTlkNjk1MTMzNWY3MTFkNTBlODQ1MmNiMDRlOGExZjI5ZDZiYWQ4MWY1ZTllZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NWI3ZmJlMzgwZGFkZjRmN2RmODY4ZWI4Mzc3OGIxYWYwNzAwY2U1M2VkN2Y4MzU2MDJjNTE2YmY5NDMyOTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99637c1d7f6e41c98950a16e11d0f2ec",
+      "statement": "useSearchLoadingIndicator restarts Nuxt's global loading indicator after page:loading:end while the search is pending and finishes it when the search completes, because query-only navigations do not re-create the page.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/composables/useSearchLoadingIndicator.ts#L1-L40",
+          "version": "repo-lines-v1:sha256:bd85212ed83775c7c606677babed6ac050e94702bfa8c3d58732bb5e777fe1dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZGM0ODVjZmZlMDE4MTJhZjI0MzE3ZjJhM2I4MzY4OWMzYzc1NTE1NTA4NGY1OGNhMjk4MTFkY2VhZjc4M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0YzNmOTQyNmI3MTFmODk3YWE3ZmU3MGM5ODc4MmJjZDVhMmNkOTFiNmM3NzZiNzYwMGMyYzM3N2ZiOWIyYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_537f52a10f6a42e9935bd57602592e0e",
+      "statement": "The court filter fetches /v1/rechtsprechung/courts on demand with an optional prefix.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/search/CourtFilter.vue#L31-L40",
+          "version": "repo-lines-v1:sha256:2258c18069545999f5b171a0ca939f5c2425c09e8c35a8d999d37a2251596d5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwZjU1ZDY5OTU2NjQyODE0Y2M2YjRlZjFmZTJhNDlhN2NkYTUwNmZlYzRmNGRkYzMxNWU2Njk3OWNlNjgxMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZWUwZDExYzdmZjkwYzA4ZGEwZWUwOWQwNjBiYjAzMjFjOTI2YWZjZTFhYzUyMTBkNGFlYmVkNzJkZDJjMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0M2M1ZWM3NGJiOWFkMTBmOGZjNDhjZDIwZmEzMzAxZDEyMjNhY2Y3MTI4OTg1ZWY3NjQ0ODY1Y2RkMmRkMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMTI5YzI3MzUyYjQ5NTU0OGIwNzFhZTM0YWI5MDgxMTcyODczNDI4ZjZmODdmNTRiNTgwZTUxNTNjOWFhMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d54bb8b40e2546a3959612a358b559e0",
+      "statement": "Search tracking sends search_submitted events only for non-empty queries that differ in query or document kind from the current search.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/composables/useSearchTracking.ts#L19-L48",
+          "version": "repo-lines-v1:sha256:d73f8478e49d19b4bd025578bbc37ab7d24f50e0fa9376c8df24a837e044bbba:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MWJlZDZkMGNlYjk3MTFhNWVlZjUzNDcyMmI0ZTM1ZjQzYjc3NzI3ZGQ1ZGI0MjA4OTdjMDA1M2NiMWE1NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MDE5MjdjZjA4NTI4ZmFlZGVmNTQ5NDBkYzNmMjRiZTJkZWQ1ZjA2ODU4NjUwOGY0MDVmMDY3ZjA1OTRiYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-13T13:58:05.755Z"
+  }
+}

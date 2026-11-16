@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:030e531f9e1e400924d3fecc042cc52bbde96a8f2b5b27487d8a91bb6d340174",
+  "claims": [
+    {
+      "id": "claim_a5ace16e7d47480abb5e29e499182994",
+      "statement": "The main pipeline deploys to staging only after backend, frontend and E2E jobs succeed, then runs smoke tests and promotes sequentially to UAT, prototype and production through the reusable deploy workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/pipeline.yml",
+          "version": "repo-file-v1:sha256:605a417be1ea29c60328113836d97ce627a64f5f4a08face2d726245dbd3fe85"
+        }
+      ]
+    },
+    {
+      "id": "claim_036eebe9389e48c985e8ce9f4315dbe9",
+      "statement": "Deployments set the commit SHA as image tag on ArgoCD applications named ris-search-<environment>, with production using ris-search-production.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/deploy.yml#L17-L60",
+          "version": "repo-lines-v1:sha256:8701caa24475373113c0345f6046473ad7dd778b5115ad76c18fbf6900407b4c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYmZiMWUwYjVlNTM0ZjY5MzkzMWEzNjE3OWQzZGI0YTg4NjAxOWY4ZmEzYjg0MmE0MzU1ZDk1ZmQ3ZTUwZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkZmIzNDJlZjVkOGY2MTA4ZjY0Yjg5MGRjN2EzYWQxZWRlNmQ4OGU4Yzg1ZTMxZWJhMWRjZjYwZDQ5NDgwNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZTIzZGM1ZTRkZGE2ODhkNzhhZmZhYTAxNzI4ZGExMjBmOGY4Y2U5ODU1YTg2ZDYxOWI1NjgyMmNiYWIwNzcifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/pipeline.yml",
+          "version": "repo-file-v1:sha256:605a417be1ea29c60328113836d97ce627a64f5f4a08face2d726245dbd3fe85"
+        }
+      ]
+    },
+    {
+      "id": "claim_93b1009ddd3d4aa3a87bad2e580234e2",
+      "statement": "E2E tests in CI run the backend with the e2e profile and the frontend inside the Playwright container against an OpenSearch 2.11 service, across chromium, firefox and mobile with private features both off and on.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/e2e.yml#L20-L125",
+          "version": "repo-lines-v1:sha256:51fd7957d42888269b66d519c70efe735cc6e2c5a9d59e22c57168de9e84cfcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYjM0NWQwNTZiYzgwM2NlZTBhZGJkYjU0MjcyYTYzM2FkZTIzZTNjZjM1YjhmYmUyN2ZlNGQ3MWU2YjVlZTU2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhYWE1YzBkYThmYzEwN2UyNzBlZWM3OTI1MzRhYzIwMDk1ZjU0NDE5ZDlkZGM0MWNiZmY5NTcyZTY1MDc3MDJhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMGMzZGUxYjM2N2I5M2U5ZTNlOGUyZjIwNDhhMmZmNDAwOTU4YjRmNDBmMjE2M2JkMzM3MDU5MGU2NzVjZjc1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwOTdhMzY3M2I2NmNjOTNjY2VlMjBjMDhlMmEwZDBjMTlmZjkxMjhlOTBiMjYzN2ViNmEyZDY3Njg1NzUzZjIxIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e88ad93510324e6aa22baf1a13d8d980",
+      "statement": "The deployed backend image is built from backend/Dockerfile.prod (Gradle JDK 25 builder, Chainguard JRE runtime running the jar), while backend/Dockerfile is a bootRun development image.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/backend.yml#L245-L275",
+          "version": "repo-lines-v1:sha256:74d727ec7a2c839a4cdca1a9dcf8c4e38d3f7d14ee5d7df8173497db0cd17ed7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZDY4MGNkYTcyZDQyZDQ4OTI3NGQ0MDljMzMyMzQzNzQ1YTdhZDI0NGE2ZTZiNzBkOTViN2VmZDcyZTBiYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYzNlMzg3M2YwNWY3MmI0YTBlZTEzYjBiNmViNjhiM2Q2ZDA5ZmZhMzI1NTA3YTRhMTIxZjMwZjQzY2VlY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwZTMwNTI4ZWM2NzNlNjViZTQ2MTgxYjM5NWZlNDE3ZDc4YWYzZTExNjZlODk1Yjg1MmEzYjQwY2E5ZDQyMGUifQ"
+        },
+        {
+          "resource": "repo://backend/Dockerfile",
+          "version": "repo-file-v1:sha256:b2e7290a83fc2b4773768a78abb4562d50b45f7763b0e40eeb794b49257a4177"
+        },
+        {
+          "resource": "repo://backend/Dockerfile.prod",
+          "version": "repo-file-v1:sha256:a83708c0bc42620eac628ce373934eee0b923659e5f006c9499ab8d8636ee426"
+        }
+      ]
+    },
+    {
+      "id": "claim_059847d652864f6cbfe2941688567dca",
+      "statement": "Images are scanned with Trivy using the app's .trivyignore, results are uploaded as SARIF, and the job fails on findings.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/scan-attest-sign-image.yml#L58-L90",
+          "version": "repo-lines-v1:sha256:cb1d1142c193b1c862be567b73fa3b7882377b083706343b595726ff2f3cb8ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNDM5ZjAzNDI3ZGI3OTYzMGRlZmU5YTI2YWFkNjFiZGM4NjMzZTk4ZDEyNjg4MjgyMWU5ODRiZjdmYTljMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NWZkNzc3Y2QzYjc5NGY0ZGQ1N2JlYjZhZjA4ZjMyMzUyZGVhOGZkOGNiZWNlZmFlYjdhMDU4MzdhNDVjM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkNjNiMjJlMGExZDVjYTI3MjRlMzEzYTcxYTA4NzNkYzE4NDIwN2NkZmM2ZjJlM2RlYmI5Mjg2ZWI3NTg0NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlYTlkYjdiNjQxMTQyNjcwMDE5YTdiOTJhZGMwN2ExNzc1NjQ0Njg5YjM2MTMyYThkYjAwY2EzZjRhNTBhMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_478a465cc57d432887f65749b2ddeb18",
+      "statement": "The backend CI checks Spotless formatting (Google Java Format), Checkstyle, licences against allowed-licenses.json, runs Sonar with a quality gate, and runs integration tests.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/backend.yml#L85-L197",
+          "version": "repo-lines-v1:sha256:7defc756d39fc6a777e960060b4c63b52f0896d7978e85534b4c000396adc004:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzMjU0YjI1ODc0NDk5YmFiZjRiY2E3ZWVjYzU3NGRmNGRkMjYwNzZjMDkxYzI4NDEwYzlkZDZjNTM5MmQyMGY0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0MGQxN2I0MzRmY2EzYzM0ZGFhNzllMzUwMDAyOWQ5ZTdlNDQwZDZlN2U0MWI4YmU5NTY0NzUzMzk3MTIzMTZiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyZDY3ZDk0NzIxNGY3MjMwOGUwYjE3OTAyN2Y4NjJhN2M2ZGNmMDc0NzY4NmQ0ZmM1NTFhNmU5Y2ZjNzhkMGQ2In0"
+        },
+        {
+          "resource": "repo://backend/build.gradle.kts#L205-L240",
+          "version": "repo-lines-v1:sha256:76a4e57c114bab0db114c271b22b25d5f3095e267804ffb6275f406f57452138:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZTdlMDQ5ZmE4YmFmOTU4MjZmZWYyNWRlODY4ODZkMWJiNDRiYzhlNmQwYzU4YjhmZWNiNzlhY2QwNmE1NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmODM5YWZjNTc3MjI0Yjg0YjkzMjc4ZTMyMzRjMzIyZjYxY2EzZWNlZWZiYzE4YjdhYmJjN2NjNWU5ODg0YmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f60dd533e45402893d39dae3eb40f8b",
+      "statement": "The XSD documentation workflow regenerates doc/readme/glossary.md with ./gradlew xsdDocumentation and commits it on main.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/xsd-documentation.yml#L30-L46",
+          "version": "repo-lines-v1:sha256:ea517e16df1e8c6e4b042f65717655803709363dad13e75a84c372133a2166b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNTRiMjU4NzQ0OTliYWJmNGJjYTdlZWNjNTc0ZGY0ZGQyNjA3NmMwOTFjMjg0MTBjOWRkNmM1MzkyZDIwZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyODI0NGU0NjhiZTlmYzgxNTc2NjVlYzYyYTk3NWM5ZmNlNGViNjQ1M2I2NDg4ODQyMTQ0MjExZWZiY2E1MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwZDE3YjQzNGZjYTNjMzRkYWE3OWUzNTAwMDI5ZDllN2U0NDBkNmU3ZTQxYjhiZTk1NjQ3NTMzOTcxMjMxNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZDliZmIyZmU5MDZkNTZjMTA3NjM3M2RlOWIxYzVmOGYyYWY4N2RmMWUzMTcxN2NhZDAzOGI5NTQ0ZmI2ZTEifQ"
+        },
+        {
+          "resource": "repo://backend/build.gradle.kts#L245-L250",
+          "version": "repo-lines-v1:sha256:cd499e8a96b3028cfc83d0858423c19448cfe4756870b8c19ac97daa9196e976:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWViZTEyNGQzZjA2MzkyYzBkNDZhNjFhZDM4MjQxY2NjOTJmZTg2YjFlNThhNzJhOWUzOTdmYWI2YjVmN2ViNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM2ZGI1YWJmNGFjOTMxNDUyZGM2YTZhYWZlYjUyNTIwODJmOGE0Nzk3M2JiOTdjODE0ODZhZWVkYjI5MzA0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTMxY2ZkNzdiOWZlZDAzOTA2Yzg0ZDcyMDA1YzNjOTMyZDA1NmNlMGE3ODA0ZTIwODI5NmM0M2NhYWY2YWVhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7f7fae054af40849a2a75c94337d64d",
+      "statement": "Staging and production configure a V1/ version prefix for bucket keys.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/resources/application-production.yaml#L10-L17",
+          "version": "repo-lines-v1:sha256:166d8d532cfb7e203f4fbbe69414fcf0a6b83cd95797ce4d0a35833fe68841b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjIyZGM5NzdmOTkwMjA3NzJiMTI3MWM0ZTkzNzVkMmQ2YjBlYWEwNzZiOTY3YWM3ZWM2ZTA5YWE1ZDgwMzg0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAwYWQ4ZGIzZGYyN2VjZDU3NGFmMDc4MDNkMzVjODRlNTFkNmQyMjJjZmE2YTA1N2JiMWViMWI5NDA0YjI2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzE5YTM0NGFkZWY5ZmViNzQzMjc2YWNlMGJmNGJlZmZkN2Q2N2FjMmM0Y2U5NmVlY2M4YWRkNjcyMDA4NDM5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/resources/application-staging.yaml#L10-L16",
+          "version": "repo-lines-v1:sha256:9b6321b9a765258c97d0301f619f36bb69e8fb74bed03a54c17b2a7db2e93d29:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAwYWQ4ZGIzZGYyN2VjZDU3NGFmMDc4MDNkMzVjODRlNTFkNmQyMjJjZmE2YTA1N2JiMWViMWI5NDA0YjI2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTkxMjE2MzI0ZTJlZDE0MmZlZTgzNzgyM2RmYWMxNTVmZGE1ZmIxYWM4ZTMzYTJkNjgwYWVjMjQyZTY4ZWVhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-13T13:58:05.755Z"
+  }
+}

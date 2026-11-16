@@ -20,7 +20,7 @@ You are running inside a sandbox container (see `sandbox/README.md` in the repo)
 - `.claude/` and `sandbox/` are mounted read-only. Your memory lives in your own config directory.
 - Files the user edits on the host don't trigger file watchers in here. Your own edits do.
 - `frontend/node_modules` and `api-docs/node_modules` are separate from the host. Run `pnpm install` here if they are missing or outdated; this doesn't affect the host.
-- The user reaches the dev servers from the host via published ports: 3000 (frontend), 8080 (backend), 6006 (Storybook), 9200 (OpenSearch), 5601 (OpenSearch Dashboards).
+- The user reaches the dev servers from the host via published ports: 3000 (frontend), 8080 (backend), 6006 (Storybook), 9200 (OpenSearch), 5601 (OpenSearch Dashboards). Port 4321 is for the OpenWiki, which the user serves with `mise run wiki` on the host. Leave 4321 and 4322 free.
 - You can't install system packages (no root). If a tool is missing, tell the user so they can add it to `sandbox/Dockerfile`.
 - The sandbox has no swap. If it runs out of memory, it freezes the user's whole computer. Before E2E tests:
   - Check free memory with `free -m` and `ps -eo pid,rss,args --sort=-rss | head`.

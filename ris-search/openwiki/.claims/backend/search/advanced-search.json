@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:63bf877b1a73c8e2bfa90dae67f99d633da8b0c7364ed8894d7446dda389f6f6",
+  "claims": [
+    {
+      "id": "claim_ad74332545834a658416950e62853ba9",
+      "statement": "Lucene queries are syntax-checked locally with Lucene's QueryParser before searching; parse failures become an invalid_lucene_query validation error on the query parameter.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/utils/LuceneQueryTools.java#L36-L55",
+          "version": "repo-lines-v1:sha256:bea73d59976a7e7a5e20d5915487f7c514a7a40e9c424a0bc7c8a450a5cecd7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ODIwZGRlZjc1ZTM4MmI2MTVjY2U1YjQ3MzNjMWJlMTdhYzRhMTcwOTAwOGQ4MWQ1ZWY1ZjRhNTRiOTc4ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3MzJjZTFiZTgzYThhNWUyZjllY2QxNzEyYzA4NjU4NzRmMzdhYzc5NDViYzIzZDA3MzcwZmVkNTdkNmU0ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YTZkYTM1M2QwMjI0NDAxMTU4NzUzOTA4ZWI2MGYwMzRjNTFmMmVkMmQ0NWU0NTkyZTAyNjk2MDFjYzc2YWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4452d1264b094c9489452dd592d1afb0",
+      "statement": "Advanced search sends the user string as an OpenSearch query_string query (match_all when blank) using DFS_QUERY_THEN_FETCH, against the documents alias for all-kinds search or the entity's own index otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/AdvancedSearchService.java#L201-L230",
+          "version": "repo-lines-v1:sha256:9a41196acd8c036a4c6c54ffa5597c93d2cbd5c50538c7181680fa65fcec2847:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMzQ3M2RjMmNiMjdkNzk4YmM1M2FkODljNjExODM1NDkyMzU1M2ViYWM2ZjRkYTFlZmRjMjllMGNiYTBkNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_634a8e9c41c1462b81d2ea490e32ec70",
+      "statement": "For norm hits, all query terms are extracted and joined with OR to look up matching article text, and failures of this rewrite are logged without failing the search.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/AdvancedSearchService.java#L191-L199",
+          "version": "repo-lines-v1:sha256:ed3cac16e5f65595b587d021a521bc4b4c44ccf8d7df18e2456ed550c95dd4f2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIwYWYzMGNjZWQ5MThlZjhjYmM4MDg2NDU5NDE0OGM2MmRlY2YwOWYyYWJmZTNhNjc5YmU0OWExZTM0NzMyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjc2MzA4YmFkZjIyYWE0MWFkNzliNTc0MmVkMTI1NzU3Njc1MDViNmUyOWQ1YmNkNTMwMDUyNmE4NDljOWQ4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2ExNTU3YmM0ZmJhYWFiZjcyYzU4YjQ0ZGVmYWZjYjU3MDQ3Nzk2YWQxYTlhZmM0YTM5MWQxODViOWZjY2ZkZCJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/utils/LuceneQueryTools.java#L65-L109",
+          "version": "repo-lines-v1:sha256:4e4678d2a869db611ccc55ca37f92eb1ac6035f9009bca1ce4275bc8351cee51:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZTg3MjFkOWNkOWI5NDI5M2IzOTFmYjRiNDhmZDljZTdiN2VmMTFiMGMxMmE2N2VkNDI3ODA5MDBlMDkyNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYTEzOTYwMTg3Zjk1YzY1ODJiYzY2ZGQxMTJlZDkxZjY4NzFlYTc4OWZhNjlkMzg3MjJlMDZhZDllNDhlY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxN2RlZGI5OWMzODMxMTg4YjcwNzkyMTY5YWU0YWNhOTk4NjkxZGQ5OWI0M2MxY2Q4MDRkNGY2MGEwODBmZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbdb63128b6d422eac92f61075c79ccf",
+      "statement": "Short field codes used in advanced queries (e.g. AZ, TP, UP) are OpenSearch field aliases declared in the index templates, not translated in Java.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/resources/openSearch/article_norms_index_template.json#L15-L26",
+          "version": "repo-lines-v1:sha256:97cf21fc14d7d7e1dfefea05b46b09794c00367a370bc4ae5569c1a1ddbe7dd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZjYyMWU1YWU0ODRiOGU1ZGY2YjEwNDJlZDFjMjBjYzMyM2Q3NmVhZWEzMDhlMzczNGNiMzQwYjk1M2QwYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMTcwNGNhNWIxMzZhZmI3YWE3MzM5ODdjNTA3YzQ5MTI3YzQ5MDY1NzE2NWM0MWFjNjhlNzdhMTY1YmU0NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMjViNjdmN2ZlNzViZTRkMjljMGNkYjMzZjQzYzM0ZjQ2NGVhNjc5ZjUyMTM5NDlmY2MyMDBjZTczN2Y0YzQifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/resources/openSearch/case_law_index_template.json#L304-L307",
+          "version": "repo-lines-v1:sha256:26be988f7752f2b156703671d16b9c0051ea7568c2e3b347b62090a6851ad609:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzkzMjI3YmJlOTE3MjBkOTM2NzkxOGJhY2M1YzBkOTQzYzA4ZDlmODRhMWM5M2JhNzc2MjA1MDYxODhiMThhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU2NzNhYmQ0NTdhOTdlZWExN2E2MDA2MmViMGZhZWE2YmRmMDk0ODY4Y2M2YjhmOGMwZWJkYTJmNjFlZDQyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjMyMmMyZTJmMjQyZjQyZmUzYjFlNmY2NTgyOWM5Y2FkODNkYWYxY2ZiNTE2MTgwZjRjMmIzZDU5MzZmNGE2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmRkNGRjMGJlZGMyODc0OThjYjVjODBkYjE5Nzg2ZmU2M2MwMmI4NjEwYjEwMTQ4M2M1MWJkZGM1NmY2MDg5YSJ9"
+        },
+        {
+          "resource": "repo://frontend/src/utils/search/dataFields.ts#L19-L40",
+          "version": "repo-lines-v1:sha256:3a5ef60fe3dcaa151d805e7ed318f6ba75a374e9f6a74867ba0e0f1119a4c244:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MmY2YTJkZTYzYmI2NjYxNmY0ZGNiZGRmMTBiZWQxNWExMjE0YTBhODc3MjM3NmNlMmJiZTk1N2M1ZWEzYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMDQ3OGU1NmI4NDdmNTI4YTZjMGU2ZDY4ZjcwOWQ3YTQwY2YzNjk4YmE5YmI2OTIxNGEwYWMzOWJhNTU0MDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhOGEyYTY1YmEzMjAwYzRlYzYxNjBmY2Y1MWViZjZhYjE4MmFjMWQyMGE4ZjdlMGVmMjYwMGI1MWJlYTg1NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNDE1MmZkYWJiZDg3MWM2MzkxZjc5MzdmMmYyMDRlNDViOGY4NTk2MzE3ZWRmZTk4YmZjMzk3ZWU4MjI4NTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e47fd409407c4257978a40faf83c1a35",
+      "statement": "OpenSearch errors for unmapped sort fields and parse_exception are converted into invalid_sort_parameter and invalid_lucene_query validation errors; other OpenSearch errors are rethrown.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/AdvancedSearchController.java#L93-L117",
+          "version": "repo-lines-v1:sha256:72f0ae4bcd321c5c15b242d88d7b7cbae748827f19d0e58c8d2ff73057ad1745:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlODljYTU0MTBjNzc4NzFmY2FlMGQzMDNkNmQxZmQ5YzBlZmZkYzQ3OWRlOTgzZGZhMjgzMDU5YTE1ZDgwODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NzBhMDNjMDIzNGJkZjAyNzViZjBiZWUxZDcxODU3ZDFhNTJkMDI3M2QwZjdlN2VlMjY0NjJkMjgzZWE4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMmIzMmNmY2JhN2U2NWYyMmM0NWRmMjdkYTJjMTJjYWZiNDRiOGY3MGRhOTQxODY4MzliZmQzMzY5NzBhNjAifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/utils/LuceneQueryTools.java#L111-L165",
+          "version": "repo-lines-v1:sha256:93ea32e1ca745f6e8fbf8ce86153a4d63dfff6f185ac1816f43a50d13de21cce:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNGNlMGVmMzBkNTc3NGI1YmMzOTVmMmQxZTE0YzNmMGFmZGZkM2QwMTAwNmZiY2NjZTYyMGVmYjg1NGIzYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MDUwZTM5ZjBjZDlmOTAwYjdjMTI2MjU5Y2M3NTljNTVhOWU0MzIxMTM0NjQ4M2UxZTdhYTllZTBhMzMzMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d399c2159b524db1a28424a041bdc34c",
+      "statement": "The OpenSearch retry policy does not retry client errors and converts too_many_clauses / too_many_nested_clauses failures into OpenSearchTermLimitExceeded.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/opensearch/OpensearchRetryConfiguration.java#L28-L117",
+          "version": "repo-lines-v1:sha256:07f143ba0915075e604ddbd6f7f1be2c0e0d1473098307927fa2729256c2e0bb:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NTYxOTNlNWI4NGQ1ZGJmZDIwNDQ4ZWM2N2JlMDJmYjM4NDI2MmY1M2Y3ZDViZjNkNWY1NzRjYzRiODJiZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MmIxMmUzMDZiYzU5MTdmNTkzMzhhZjk4OTk2ODIyNjNkMDY1MDI4MTNlOWQyOGQ5MzVhOWNkOTE2NWE3OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_adc5774079a44d1a940a686a9dfe9cf3",
+      "statement": "The frontend combines the user's Lucene query and an optional date filter clause by wrapping each in parentheses and joining with AND, and selects the lucene-search endpoint per document kind.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/composables/useAdvancedSearch.ts#L35-L75",
+          "version": "repo-lines-v1:sha256:d1459d12b7d68c6f9d2283e0eecab41c074250d3b572397176a73ab08ea5e774:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNzVlNmZkZjNlMTI1MThhOTAxNzRiMTE1NTFjMTlhYmVlNWQyMTgxNDdmYjg4OTBkNmU5MmQwZDBlNzMwMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWZhMGYxMTE3YjVlYTQwNDM0MTQwZGRlMWEzNDBjNzIwZGRiZjMyNjIxMmUxOTE4MzhkNGIxNTZkMzE2YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0YjBhNjE5NDA2MjU1NWI2NjYwNmUzNjhjNjY3MDgzMzVmMmU5OGMwMWE0ZTkwNGVhZGI0ZWJiZThmMzkwYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4YWUzMDAzYzdmYTA0YmZhODY2NjIxMTQ5ODIyYjJmZGYyOTI3YzJjYWU4OTUyMWMzNmRmYTBlYzVkYmM5ZDgifQ"
+        },
+        {
+          "resource": "repo://frontend/src/utils/search/luceneSearch.ts#L13-L52",
+          "version": "repo-lines-v1:sha256:21ddd003ffb9a7f88d0688d3479b0d071d3e41145ca8acd49d4a00818a10dc6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiODQyYzI5MDBiNTliNmRlMTQzOWM1NWRiNjMyZTNlZGZhYTc1OGQ1NDkxMzA4OWZiNzdkMTBmYWIwNjI4YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMGFhNzNkNzI4MzFjYzkxZDVmMTA0NTZmNDU3OTE5OWQ4MTljNGFiZWQ3ZjhhY2Y1ZmZlYWQ4NzVjYzAxYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-13T13:58:05.755Z"
+  }
+}

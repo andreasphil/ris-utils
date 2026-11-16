@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9a45e10675e50a89f6dacc8c65f077c9cb3bf192918acf6e4340744bcdb6c162",
+  "claims": [
+    {
+      "id": "claim_82b8648c169b41749ca6382c6efa3e25",
+      "statement": "Storybook loads styleguide stories from src/assets and component stories only from src/components/ui, reusing the app's Tailwind Vite plugin and icon configuration.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/.storybook/main.ts",
+          "version": "repo-file-v1:sha256:82baa23321c58994282dee3647799baf9fa743c85156c08833958a7fc7926012"
+        },
+        {
+          "resource": "repo://frontend/.storybook/preview.ts",
+          "version": "repo-file-v1:sha256:dd1db1af50f1603bd978b2fada6509dd0b520cc2eca9b90caba3a5a0356dd4d8"
+        }
+      ]
+    },
+    {
+      "id": "claim_7d7c2c18c7934d52b03b52ef31c6d078",
+      "statement": "UI components use relative imports instead of Nuxt aliases or auto-imports, e.g. Button imports tw from ../../utils/tags and ProgressSpinner from a sibling file.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/ui/Button.vue#L1-L5",
+          "version": "repo-lines-v1:sha256:b4c206bc140a5e9b3ed5960e0cc2b0d3bc7bbdfcf262fe10ddff3a5162385756:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y0MzM1NjE0MmExYTIzNGIxYTAzMTlmYjI3NjNiZTdlZDEwOGZiODFhYzljM2U2ZDI0NDk2ZjkyZWFiOTZhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjcyMmY0YjJhMTBiMmY0Njc5ZTNiZTQzNWQ1YWRjZWZkMTUyNGY3MzNhMzU4YWRlMWM5NjZjY2U0MzY1ZGI1NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f32e5aa208464550be8ecf95e692ee63",
+      "statement": "The frontend has no PrimeVue dependency; Combobox and Tooltip are built on reka-ui and input masks use maska.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/package.json#L22-L36",
+          "version": "repo-lines-v1:sha256:6536d0e6b2e763fb539b09b1d05c2be4577bea677724ef4e0fb121d33560d6db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZGY5YzNmN2YxMjcwYjFkMzg4OTNiZDllMGMyOWZiMjkxMTNlN2M2ZjZhMjJlZTAyMDQ4NmM2MmZlZWE4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZGI4NDBmNjBmYTJlM2FmYmQwMzU5YmMxYWU3Zjc0NzM1NDNlMmEwMzBmZjI3YWU1NDcxMTZiNDRjZTFlYzQifQ"
+        },
+        {
+          "resource": "repo://frontend/src/components/ui/Combobox.vue",
+          "version": "repo-file-v1:sha256:584ee271c88ae704a4f7430173344624afb3a2ad7150250bab7bd6b47f374b1e"
+        },
+        {
+          "resource": "repo://frontend/src/components/ui/Tooltip.vue",
+          "version": "repo-file-v1:sha256:9968451e4a2f2526ccb92f3f4f18c2837ed9916aa398d6aa1fabe7c9e8be61c9"
+        }
+      ]
+    },
+    {
+      "id": "claim_30a0fbdd64254552a0c809220811e8b4",
+      "statement": "Typography utilities come in two layers: fixed ris-* utilities and responsive typo-* utilities composed from ris-* per breakpoint; the body default is typo-body-regular.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/assets/tokens.css#L130-L137",
+          "version": "repo-lines-v1:sha256:60560636608240a703e367b22626c15266fff7e5a1a4a73b75b250cd9195ff9c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNjMTZhNjNhMGU0ZDc0MmI2MDVjNDNhNTg3NGRlMmFkNTQxZDM4NDI2YTc0NjY5MWFiNjg5OWY2NmNlMGViYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzk2ZWUyNzQ2NGQ2NjFkMTE4Y2ExMGFkODhhOWIzNDg5ZTdhNDYzMjZiM2UxNWRmOTJmMDg4ZDQ5ZDRjYWQ3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTc1NjQyMjFjMDkzNmYwMTIxNTE4MDIxNmMxMTc3NDY1NTc2MjllYzVhNzIwMDhkZjNmOGQ0ZDk3MjA3MzY3MSJ9"
+        },
+        {
+          "resource": "repo://frontend/src/assets/typography.css#L1-L12",
+          "version": "repo-lines-v1:sha256:aac4d2ec6a3dd0e110e590dafb47a9eed48522ce26b2c10a5bef7e9e794bf5ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxYWFlODZlY2Q2ZGQ1YWFhNWE0NzA3NDhjNzdlNzczOTQyNGQ0NGVmMzgzZTM4OTFjZGJlMWI3NGUyZTIwM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ODMwMmNjNGJlY2IxNmRiYjNlMjJmMDMwYWFjYzM0YjdlODBhZmMwNzVhNTdlMjVhMDk3MWI3OWVmODA3MDAifQ"
+        },
+        {
+          "resource": "repo://frontend/src/assets/typography.css#L235-L245",
+          "version": "repo-lines-v1:sha256:89c813c5546518e01eb5396b12db8094d6f4c38d7a5a17e38f2f08de6b2a8b5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyY2YyOTM1YmNhMWEwMjJlYmYzMmI1YWE3YTMxMmUxNmVlMjE0ZjU2MGIzOGEwNWMyZGJjZDMyNGQ3YmFiOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NDczOTczMDRkZTQ2ZGVkYTAyYzJlMTBkNmNhMTYyOTY4MzY5ZDg5ZTZmMTA0YmI1OGVjM2NiMzVlMGNiZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54063872f6a0434eabf5630d8d16f47c",
+      "statement": "Icons are provided by unplugin-icons with a custom collection from src/assets/icons, scaled 1.5x and marked role=presentation.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/config/icons.ts",
+          "version": "repo-file-v1:sha256:1e44cdab228ce7c368d849a73900d2f5d68bd2e8794a339bcb52471be365ec74"
+        }
+      ]
+    },
+    {
+      "id": "claim_8334bf790e5941858b7d5a8edd1c48c1",
+      "statement": "The tw template tag is a no-op used to get Tailwind IntelliSense and class sorting in script strings.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/utils/tags.ts#L15-L25",
+          "version": "repo-lines-v1:sha256:fc2566d0006f1e56e509f7ed9b8616784a41d12ad71ca1a6059a02b79c92b919:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTcxMDNjZjQ1MDAzNmVkMjJkODQ2Yjk4ZmE2ODFlMTJmMGI0YTU4Y2NkNzc1NTA3ODFiMDc4MGFmNmNmNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MWY3NGU4NTQwMzBhNjU0ZjkxOTE3ZTVlMGVkZjM2ZDdiNjU0Y2EyOWI2M2NmZmMzYjI4NDU3YWQ2ZmNiNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-13T13:58:05.755Z"
+  }
+}

@@ -1,0 +1,5 @@
+# Files
+
+- [Advanced (Lucene) search](advanced-search.md) - How the /v1/document/lucene-search endpoints work. The query is checked locally with Lucene's QueryParser, passed unchanged to an OpenSearch query_string query on one index or the documents alias, and short field aliases from the index templates provide the field codes. Covers error mapping and article highlights for norms.
+- [OpenSearch indices and schema](opensearch-indices.md) - How the backend sets up OpenSearch. Covers index templates and the shared German analyzer component template applied at startup, dated physical indices behind per-kind aliases plus the cross-kind documents alias, field aliases for query codes, the manual zero-downtime index swap, and retries on OpenSearch calls.
+- [Simple search](simple-search.md) - How the portal's main search turns a free-text term into an OpenSearch query. Quoted and unquoted parts are split, tokens come from the index's own German analyzer, every token must match some field (AND), field boosts and exact-match boosts come from each SimpleSearchType, plus kind-specific filters, date filters, highlighting, norm article matches and sorting.

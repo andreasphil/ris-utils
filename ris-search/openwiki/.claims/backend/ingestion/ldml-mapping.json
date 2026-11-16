@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:87ac7c9c2878a98d08f43006b5001f8f92e86f3027aca4ec57d347546a9fb8cd",
+  "claims": [
+    {
+      "id": "claim_6bcf63a4e1a748f7a696fe57c2e433e8",
+      "statement": "Case law LDML is unmarshalled with JAXB into CaseLawLdml and mapped to CaseLawDocumentationUnit; JAXB and validation failures are wrapped in OpenSearchMapperException.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/CaseLawLdmlToOpenSearchMapper.java#L62-L184",
+          "version": "repo-lines-v1:sha256:06590df40f0539bb4cc74cfe93e063f5134b2e49ee30e1cac9a7decad3df93d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMTVjN2MwYzM5NTI4ZjZjYjU0OGE3Y2E2MzZmOThlNGE3YTQyYTYyZGE2MDlkZjQ0YzdlYWFkNDNjNGNmYTAyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMDY1NDgyYmZiMWViNzlmZTY0YjE4YzU5MDhkNmQyZDE3ZDM1M2E4YzYxODhkZTMyNmU2OGRhYzljMTA0NWIxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyOTQ2M2I4MzIyMThjOTU1ZDgzY2EyNmU1NTMyOWNlNWY2OWI4MDMxZGVjMTdhMGZlMGFkZWZkMWI4N2ZlZTJiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8b99f6c0d5a4d5fb9d8bb3898d158b8",
+      "statement": "Index services catch OpenSearchMapperException per file, log it and skip the document so the rest of the batch continues.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexCaselawService.java#L34-L44",
+          "version": "repo-lines-v1:sha256:8884b48f0195d69d9e4e8d79da24f2111bb0e9c30d0923fab4ca4af9a485e6ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NmVkZTY1NTFjNTdmYTAxZTVmMjI5NTMwMGQ0YmRhZGE3M2YxYmQwYzE0ZDBlZWZlNGU4N2NiZmRlOTkwMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexLiteratureService.java#L37-L58",
+          "version": "repo-lines-v1:sha256:4ac095dcf366c371ce857c063f9576087fbecd30fee9f69208fad718cc710cec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5Yjg5OTY5OTEyYjEzYmI4N2U0YTI2ZTc5MmZlN2RlNDQ2MTQyYThjNjIwYjJlN2NmYjdjMTk4MjkyMmVmNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ecdfcb5787384c0589c19e14b71ad5cd",
+      "statement": "Case law rich-text fields are indexed as plain text: HTML is parsed with Jsoup, Randnummer number labels are removed and only the text content is kept.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/CaseLawLdmlToOpenSearchMapper.java#L428-L434",
+          "version": "repo-lines-v1:sha256:8a156ecaa810b59d0e5bb7e7cb0b07f3362f5b216be550e7386e165c3bd32a32:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlmOTM3OTNlODZmZjhkMjM3ZDBkZTdhNGJjZDMxNmE1MjBkYjEyOGE5Zjk0NDEzNTQwZjRhMDJjZDY1ZWYzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFiMDAwZDI4NTQ1ZTUxN2M1N2UxNjM3ZmNkNGExMzJjOGZmYjA2OWJmOWMzYjk1Yzc4ODI5NGVjOTk0YWYyYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/utils/MappingUtils.java#L30-L38",
+          "version": "repo-lines-v1:sha256:154d253a01e913b10331b6f22d31e324620d7594eea907536df2beaadbd28ce0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE2NDYxODVmMTg1YTEzNTkzMjgyNGViNDkxM2FiYTc0ZjM1NTgxOWVlMjlmNjg3MzVhZmM4YzM2MThhMDAxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDEwMzNjNzVlMjM4ZDFmMzIxMjhhN2NhM2I1NjU4YzdjYzc5MWJmYTMzZWVmNGM4OWNkZDcyNjJiZjY0Zjk2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmUzNDkzZjY4OWNkYmE0MTNmYzAxZDRmYWIyY2JhNGEzNWZjOWEwZmYyZjFiNjFiNWY4NjBmMGZjOTg2MjIxNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c2efd7bf0f74e838fe1ef16c2f0f08e",
+      "statement": "Literature files are routed by characters 3-4 of the document number: LU to the ULI mapper, LS to the SLI mapper, anything else is logged and skipped.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/ldml/literature/LiteratureType.java#L15-L27",
+          "version": "repo-lines-v1:sha256:fd3853d4ce47bf1acebc0482a7c6f7f80cc1dd0a2ecae094890b046b0f54e215:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4MmI2NTNkMDllOTI2MWIzYmVlYjUwYjVkNjU1N2IwODZlMzhmYjg5MmY2MGE5NWEzN2NjZmJjYmZlNjYzNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkYzdiOWM0OWFhOGMxNWU5MDk1YjJmN2VhMjQyNmE4YWMyMWRjZmY3YTI0MGUxZDhkZTdlNDk1MGY1MjhkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexLiteratureService.java#L37-L58",
+          "version": "repo-lines-v1:sha256:4ac095dcf366c371ce857c063f9576087fbecd30fee9f69208fad718cc710cec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5Yjg5OTY5OTEyYjEzYmI4N2U0YTI2ZTc5MmZlN2RlNDQ2MTQyYThjNjIwYjJlN2NmYjdjMTk4MjkyMmVmNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd85683f24fb4c2ea22ca6bff96041e0",
+      "statement": "For each norm expression the newest regelungstext XML manifestation (largest pointInTimeManifestation) is parsed together with the expression's other XML files as attachments.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L274-L313",
+          "version": "repo-lines-v1:sha256:0592cead946c5477a5c8b6a2d5fefab9af2459465d3a76f20fa5798369931147:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMzQ5OWJjY2I3OTA0ZWY5NjgwYmI5MzA0ZjZkZjFhODczMjhiMTQxOTFmYTM2NWY1MGJlYTUxMWQwYjEyMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlNWQwMzA4YTA5MzA2N2UxNGM2NWJhMWRkNDQxZWY4ZTczM2EwYzY3ZmViNzljZjY4ZWU5ZmU1NDhkZGZiYzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d719d153d6d448b9542e257393fa7d5",
+      "statement": "Norm expressions marked gegenstandslos or bedingtes Inkrafttreten are skipped with a warning, and other parse errors are logged and yield no norm.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormLdmlToOpenSearchMapper.java#L129-L148",
+          "version": "repo-lines-v1:sha256:ad92d0be22e419a3916037f5126f9b54467b9f57e239cf6b5d3a7b57ca584f33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5N2FmMTAxYzViNTYzMGMxNGRhMjk1MzExMGJiMmVlYmQ0Yjc3YTU1YmI5NzM4YzVjZDM1NzhiOTgwYjJjOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNGU0MWI3YTRkMTdmYTQzY2ZkMzNhMzc5ZjU3NTZkMjI2ODE0OGY1ZTI1YmVhNDNjZDc0MzA2MDEyMjUzZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0M2YxYjc3YjlkMTRhNGIzNmZiYjE3NDQzYTRkM2JlY2FiYjY4OWM5ZmIzM2ZkOWRiNTJjZGU0MDQzMzc2MDkifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormLdmlToOpenSearchMapper.java#L248-L257",
+          "version": "repo-lines-v1:sha256:a4c90e06f455291a3229c07a3f928ec1e5e3381b410b4fe061d6ea01cc6f3e80:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNzVhMjFjYWNkN2RiMmY2Nzg1YWNjOTNmMzBlZTRmNDE0OWUzMGMxYmFjNzIyNTRjN2RiN2UwNjBlODljNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ODE2MzUwYTEyZTBlMDg5ZDg4ZmRmMzM2YzJjZDljMDU2OTg4Y2JmZWM2ZWEwOTJhZWZhOTJmNDMzYzQyYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhNTc4OGFkYTUzMTliODU5N2Y5OWQ3NjBmMzllY2RlOTQ4NTA2ZDNjMWM3Y2U3YjlhMGFlMDVjOTcwMjU3ZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3dc2176479064707bd52e67cc3ea05b2",
+      "statement": "A norm work whose expressions' in-force ranges overlap is dropped entirely; expressions without entry-into-force are removed and only the latest expression may lack an expiry date.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L216-L252",
+          "version": "repo-lines-v1:sha256:fc9297a9725ea9a28341b7977613b57c39d9cdd981d055b64ecd77449a2492f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMzlkZWExOTkxZGNmNWFiMWU4OWM3NTE5OGJhM2FkYzg2MDBiNGJiZTQ2YmNiMzA0YzJjMjE0MmYwMzc4N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3YjQwMmI2MWFmYTA1MjkxY2Q4ODQxNWM1M2Y2YjViYjNmNWQ4OGZkNWJlODc2NDkzNDY4NWFiODNiYjA5YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkOWQwZTc1NTY1MTFmNDQ3ZDMwNzBiYmNhZWIzYTZhY2IxMDc3NzQ2YjdiOGM0YzU5N2Q4NDA0ZmY0NmEyZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7a7292ad787462494c2e9ef93aa9b61",
+      "statement": "Article fingerprints combine article number and norm abbreviation (e.g. '§ 7 BGB') and are used to boost exact article matches in search.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormLdmlToOpenSearchMapper.java#L204-L242",
+          "version": "repo-lines-v1:sha256:1adc219a27d4e4374cfd67a889af9303add4b4abe397d98d53d240d39c194aef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MGVlNDE3YjUyZTlkYjM4YmQxMTY0ZmM5MWVhYWUzNThhOTRlYWI0NTZjZjUyNDBiNTczM2VmNmE0OWUwYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MmFkMWI4ZmY1YWY2M2ViMzE3MzFmZDAzM2ExZmRlMzFiYmFjMzY3MmUwNzE3Nzk4M2YzMTkxMzZiZmY1ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTIwNGZhOTcwMjNlZjVhY2IzNWI2N2M3ZWQ3N2JiZWExZTkwMzQxOGRlMjY2MWRhNjkwZDA4YzQwOTcyMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NDg3Mjg5NzA3NzYzMjM0YmM2M2IwZWZmNTgwM2ZiMWVmYzlhMTU0ZGUzYTU0OTc5ZGM0YmQwYTRlYzIxZGIifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/Article.java#L60-L68",
+          "version": "repo-lines-v1:sha256:b0ca81c388c07cb96f7dfa1e698c2bb8b94482cb3098c4e8438acaeef1dbe921:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU3MTEyN2Y3ZjVmMTcxN2I5NmU3ZTk3NjkwYTdkMTgxYTUwNzIzN2ZjYWQxODg0MGJiYjA5MzQwMjJhOTIwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmI1NDU0MjY1MWJkNzgxODQ2MjBlNmRlZTZkOWUyMDdjYjVmMmFkZTNiNmEzODFiMjE3MzI3ODRlNWExOTNkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M4NWY5YTJhM2I3MTY1NjY0MjU5MGMyMmQ3MTBlM2M1OTBmYzNmYWQzZGM5ODA2NzA3ODdkMDNiYmRlNTNkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b12664b5758e44d5aeecf15c57d743d0",
+      "statement": "OpenSearch entities resolve their index names from profile-specific configuration via SpEL in @Document annotations.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/CaseLawDocumentationUnit.java#L20-L20",
+          "version": "repo-lines-v1:sha256:70296505be05f6ccc91d51a1563a886bb739f5e02419a246c32e7da217876678:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyOTY1MDViZTA1ZjZjY2M5MWQ1MWExNTYzYTg4NmJiNzM5ZjVlMDI0MTlhMjQ2YzMyZTdkYTIxNzg3NjY3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAyOTY1MDViZTA1ZjZjY2M5MWQ1MWExNTYzYTg4NmJiNzM5ZjVlMDI0MTlhMjQ2YzMyZTdkYTIxNzg3NjY3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzVlNDdiODYzMGM2MzMzZGIxNWQ5ZDViYjgwNTlkODg3OTg3YWFlNDQ2MWYxMzEwOTUxZTgzZmM5YmQ0NTQwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzllMTRjY2Q5Njk4N2RlN2FkNTU0NjU0YjIzNThkZDM4YmE3NTllYzFiZTVkY2VhNjZkNWJmN2Q3NjFjMjY0ZCJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/Norm.java#L26-L26",
+          "version": "repo-lines-v1:sha256:f4cb8041febd2ac7fcddc48fb1abc307d80e0f473cb5998077c17eaae14eb7df:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRjYjgwNDFmZWJkMmFjN2ZjZGRjNDhmYjFhYmMzMDdkODBlMGY0NzNjYjU5OTgwNzdjMTdlYWFlMTRlYjdkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjRjYjgwNDFmZWJkMmFjN2ZjZGRjNDhmYjFhYmMzMDdkODBlMGY0NzNjYjU5OTgwNzdjMTdlYWFlMTRlYjdkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2QyNTNlM2M4YzRlZTUxZWM2NmQyYmRhMjQ1MzNiNDUxMTU1ODAwMGI0YzdlYTMyOWVhZDVmOGYyNWMxNWI4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkwMzJkZDYzMTRkMjI3M2FhMDgzYjFlYTQ1NDk5OWUzM2Q4ZjE4MDRkNDA3NjY3N2NlMjc5MjJlMzgwMTc3YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9679036b582c4787ace1a55f6d91c9b2",
+      "statement": "A norm's Vollzitat is not parsed from the expression LDML but from the work-level metadaten.xml by NormWorkMetadataMapper, which returns empty for blank, missing or unparsable citations.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormWorkMetadataMapper.java",
+          "version": "repo-file-v1:sha256:b191dee75b27ac71c34e6bafd7a96c005af5a5c3f5e8681e4316b3bea6f5d550"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L253-L270",
+          "version": "repo-lines-v1:sha256:0888e35f91d428468c4a36d313a9cf5d6680beb6e5743ef25698afefd64521bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZDU5YWRjNjQ0ODJjYjczNGY3ZTU2OTIzNTg4YzIzMmMyMjM2ZDBkNjI4ODE0NzIzNTEwMmVmNzM2YzBjYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMzQ5OWJjY2I3OTA0ZWY5NjgwYmI5MzA0ZjZkZjFhODczMjhiMTQxOTFmYTM2NWY1MGJlYTUxMWQwYjEyMjEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-16T12:00:25.961Z"
+  }
+}

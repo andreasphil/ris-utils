@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4a44b0e2c4909ec0c1353f28d02e2bbd75c56b9d3d7e12878ffbef40ab30b72e",
+  "claims": [
+    {
+      "id": "claim_5706d89a7406450ca0277b29ca533662",
+      "statement": "Spring Security uses one filter chain per profile group: dev/e2e/test permit everything; prototype/staging/uat make /v1, actuator, nlex and Swagger public; production permits /v1 only for requests with a valid API key.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/SecurityConfig.java#L56-L112",
+          "version": "repo-lines-v1:sha256:de2096f0be778ae58d42cfdb6a4a250314b1c86d00607e26b67e9f54c1eb8dd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NTYxOTNlNWI4NGQ1ZGJmZDIwNDQ4ZWM2N2JlMDJmYjM4NDI2MmY1M2Y3ZDViZjNkNWY1NzRjYzRiODJiZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyNjk4ZjU0OTk1NGY5NDEzMzE3OTlmZjBkNDhjNmJlMDgwYTAxZjZmMDRkMTM4ZDE4ODEzM2MxMWE4YzE1ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZjlkZWYzZDMwMWEyMTM2Y2I4YzdlZjNlMjg2N2U0N2FjMmMwMGNlNWYwZmM3YzM2NWM5MjUyNTVhMTZlMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40fdc462ed2c4123988422e8943bb65e",
+      "statement": "The production filter chain does not apply the shared CSP header and CSRF exemption configuration used by the other profiles.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/SecurityConfig.java#L44-L112",
+          "version": "repo-lines-v1:sha256:e91e7d75342e9b897dad435b29b2cdb30456868dbaf925654c5469c283fd3ef8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZGEyMmJiZjc4OGNiYTdjNWFmMjdkMjRkYzQ4NzVlZmQ0MTk0OTc2MjJhMjI1ODc2NDA5N2Y0NjEyNzUxMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMjBiMWU4ZTI2NWNiNjM5ZjRmZjYwOGUzMDEzZjc4ODAyYmI2YmQ3NGQ4MTgxMmI4YmMwYmZlMzVlMGFiZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZjlkZWYzZDMwMWEyMTM2Y2I4YzdlZjNlMjg2N2U0N2FjMmMwMGNlNWYwZmM3YzM2NWM5MjUyNTVhMTZlMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72be9585bbf64794803aab983d77fe31",
+      "statement": "API keys are matched by the X-Api-Key header: the first configured key whose clear-text prefix matches is selected and the remainder is verified against its PBKDF2 hash.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/security/ApiKeyRequestMatcher.java#L16-L47",
+          "version": "repo-lines-v1:sha256:f9372fa7fa36a93c20936a97637b9e69728c44256ca0386ace536109015592f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmExZTlmNDQ5NDlmYTg5YTNiNDJiMDQ5MmRkYmRmZmEyZWI3NjQ4NDhkMzU3NzhjOWZiNTNjMjA3ZWJkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ODdmNjk0NjllZjBlYzczOTU3NGEyZjczZTQ1MmRlOGRjY2E0Yzg3OWM0MDA5ZTg0MTk4NmI5NDFhMGRjZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/security/AuthProperties.java",
+          "version": "repo-file-v1:sha256:0160d3aea7147ef3817602aca5c6f4be42723d50d7458dc90b8619c841cd79e7"
+        }
+      ]
+    },
+    {
+      "id": "claim_02e0bf6ac0dd468881a8f414b9f65a2e",
+      "statement": "Rate limiting counts requests per remote IP in an in-memory Caffeine cache with a fixed window from first request, returns 429 at the limit, and skips actuator paths.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ratelimiting/RateLimitFilter.java#L32-L112",
+          "version": "repo-lines-v1:sha256:c1fef000071e344ec1497dca63f932e703a5ae5c1fcd2ce421d9d560b111797f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2YWViMTczNjA3OTNiY2VlNDE2MzFmNzMyMDk5MDY4OGJkOGQ3YjQxNTUxMDEwYTNhYjA2Y2YxM2IzYjhlZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxMmFhNGMxODdiMjU2MzJkNzdiMTVjYjI5MzVjMGEyZjU1ZGUxNGM1MTFiOWQ2ZTcwZDdlN2Q4Zjc1NjE4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c89dd506e8a2466692f7315d9f1784a0",
+      "statement": "Two rate limit filters are registered: a default one on all paths and a stricter one on /v1/feedback, configured by rate-limit.default (600/60s) and rate-limit.feedback (5/60s).",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/WebMvcConfig.java#L38-L64",
+          "version": "repo-lines-v1:sha256:7bb57ae3815decd2d388a464bfe897146b533a6c8126a219c8ae16a82d7fcffc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NTYxOTNlNWI4NGQ1ZGJmZDIwNDQ4ZWM2N2JlMDJmYjM4NDI2MmY1M2Y3ZDViZjNkNWY1NzRjYzRiODJiZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmYzkxYjUxMmJmZjQ3YmZlYjBiOWI1ZGMwZWY3Y2RkMmU0NGZmMzViNjQwZWMwOTk2NGRkMmM0ZmY2NTFiNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NDMwOWJkZWJmNWVmNWU0YThlODM3MDE2ZWViOTAzZmM3NWI3ODdkMzEzN2YzMzBiOGNmMmJjNWJkN2IyMDkifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/resources/application.yaml#L24-L30",
+          "version": "repo-lines-v1:sha256:b649cea3cac2ff7104039ff3b42839e2f3a96639d59062ba66f2c51f0dc7754b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBkMWRhYmJkNmZlOGNmYzFhYmFkZjA3MjY5ZGJhYjNmMmFkYjE3NDNiZTE0ZTY5Y2FjNzBmM2QzZTc5Mjk4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAzMzA1ZmM2MDRkMDhhOGYxOGQyNGNlZmNmZTYwNjdjOTQyZWI5NmJhYjhjZmM0NThhODM0ZTc4MTM4ODFkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZiYWFhYWRhYjFjZDRmMDg3ZjNkNTA0ZTk2NzBhZjgxMWU3ZDgxNzAxOGE4OWYxMWZkYjQ2ZWQwYjQ2NWNkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWFjMjc2OWM5YjRmZDVhMzk0YjAzMzA4ZjdiMWUzMmVjMTIwZjQwNTZhZDJlODM3OTIxZmViZGZhMzQ1ZDdmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb77deace4b34be99a718515ae54dda5",
+      "statement": "In staging, uat and production CORS for /v1 is restricted to the configured frontend, docs and CMS origins; in prototype, dev and e2e /v1 is open to any origin for safe methods.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/CorsConfig.java#L53-L111",
+          "version": "repo-lines-v1:sha256:765a239813fd606a660056a6c809e3bee90cd3b3eade62da905a97169f512ced:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NTYxOTNlNWI4NGQ1ZGJmZDIwNDQ4ZWM2N2JlMDJmYjM4NDI2MmY1M2Y3ZDViZjNkNWY1NzRjYzRiODJiZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhOWE4NDBlZDYxMGVlMTljNTM4YjE5M2M0Y2Q1MTFhYmMwMmU5ZGJjNTA2ZGEwZGUwZDY3ZDYyOWEwMTc2YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_854811d10959492aa806a1994ee52aa7",
+      "statement": "The X-RIS-PORTAL header is only used by ApiMetricsFilter to label API-call analytics events as portal traffic; it does not affect authorization.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/ApiMetricsFilter.java#L17-L54",
+          "version": "repo-lines-v1:sha256:ae6abd1759bfbee6ef15b1c248cb1e1dccdbb7f0dfb98a02f21ad33918a35dd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmExZTlmNDQ5NDlmYTg5YTNiNDJiMDQ5MmRkYmRmZmEyZWI3NjQ4NDhkMzU3NzhjOWZiNTNjMjA3ZWJkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5NTIyNDY3ZjhjOWZhN2U0MzI0Mzg1NDhlYmVlMTRlNzMzY2JiODdjMjg0YTFlNTllMGIyYjM3YTFlM2VmMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8957bf59d43646828ac466c76d92a600",
+      "statement": "Frontend Nitro routes that redirect back to the referrer validate the target with getSameOriginUrl to prevent open redirects.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/server/api/feedback.post.ts#L11-L22",
+          "version": "repo-lines-v1:sha256:95df8e3533db2aa49c80a06511ac9c7c76107f899e97dbe1ef26c8dead07a68d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNTc0YzMxZDBiNzE1NzI5ZDE1ZjhkYzQxNzNhNmIwZWY0ODZiNDgwNTM2Yzc0N2VmMjRkYThlNmFhNzhlZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4Mzg5Mzk0ZTkwNTE4ZjJkMDg5NjRjOWM4YWYzMTlhNTI4ZDU0MTRlODZkZmIyMGVhMjFhYzQ3MGYwNTQ5YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzY2QzZmQ2NTBhZWM5ZDg4YWI4MzE5M2ZiYTlhOWY4NDM4YmNlOTc4NjNkYzI5OTYzYWUxYjVkNGU4NGNiMWMifQ"
+        },
+        {
+          "resource": "repo://frontend/src/server/utils/sameOriginUrl.ts",
+          "version": "repo-file-v1:sha256:0dae45b5ebe2f8b99190f1deef68784e5d27e04bd4d42d4f7997721e46094dbb"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-13T13:58:05.755Z"
+  }
+}

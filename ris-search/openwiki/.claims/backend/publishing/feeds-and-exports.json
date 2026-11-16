@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:bf5b9100c32a5f4af296aa1fad583ff90db75b0b273746612e91118c17bb8b98",
+  "claims": [
+    {
+      "id": "claim_70e96077abed4224aaddaec8ecd0cd77",
+      "statement": "SitemapsUpdateJob builds sitemaps for all four document kinds from bucket keys, paginated by sitemaps.urls-per-page (default 40000) with an index sitemap per kind, and deletes sitemap files last modified before the job start only after all kinds are written.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/SitemapService.java#L121-L125",
+          "version": "repo-lines-v1:sha256:bc840600f2b2e055f331e12be79c26a9fb0cb1a2a509d78b02dbb87387451c7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ5NDg1YjRjM2EyOWY5NTIwY2MxODhlOTIzODBlYWRjNzRlOWMxM2Y5ZmI2ZTAzYmRlMTRmOTg4NTNkNGI0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNThhZmJiMThhYjQyMmI5MzdhZGMzMmNmNzQyOWI5MDI0YjUyNzUyODNmZDE2ZTgwMDk4ZjM5NWNhMjE3ZGQ5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA5ZTkzNTQ4MzNmNTEwNWNiMWYzNzNjZjJiOTM1Nzc2OTFjNzdhMTYwYzFjMDgxNmNkZjRjN2Q2MTJjYzc4ZiJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/SitemapsUpdateJob.java#L34-L83",
+          "version": "repo-lines-v1:sha256:c8de1bcebc0f395bc1f33ddfe6f640c821a46b2b22ae0986213bdd600f8d7d8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NTMwODQxNzU1OWExODM4MTc2ZjRjNGRjNmZmMGRlYjM3NjY4Mjg5ZDNlOTcwZmRmYjcwYzgzNTdjOGFkYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhN2NiNDdlNmM2OWQ2MDc4MjZhM2M3ODhiMTkwMWY4MjcxMmQxMDE4ZjQ5NjY4MmEzMWM0ZDZmZWVlNjNlNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3316a61f0dd4729bbce9aa534620030",
+      "statement": "The Nuxt sitemap module excludes dynamic document routes from its static sitemap and appends the four backend index sitemaps.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/config/sitemap.ts",
+          "version": "repo-file-v1:sha256:8e7ed1fbec22cdb832aa30fa33ca49b3b114c74fc141c40ea68a577a6b835ef5"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cf6d4482a56457ca7653400e2914016",
+      "statement": "BulkExportJob keeps the snapshot when nothing changed or when only non-deletion changes occurred within 24 hours of the last success, deletes existing archives first when a deletion or change_all is detected, and records the job start time in the portal bucket after success.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/BulkExportJob.java#L43-L91",
+          "version": "repo-lines-v1:sha256:d4c19075f190f2b33f38e30877a0a7f990d619846844c2a13140ba5d997ba8e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MDIwYWUwMmVkNjU5YjczODVmMjJkMTAwNzYwOGZiZGQxNWUyY2ZjMmIxYjQ0YjU4ZmY3ODRlZmIyZWNiMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b0464c9c97e4c2eab0d579501890a84",
+      "statement": "Bulk ZIP archives are streamed to the destination bucket through a piped stream fed by a background zip worker, and older archives with the same prefix are deleted only after a successful upload.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/BulkExportService.java#L77-L130",
+          "version": "repo-lines-v1:sha256:200436ad54ea16743861b9d5f4b4ca71cc1a2ea5d952e2b47a8130f1de8a27d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMDU4NzUzZGU3NDYyMjhlZmNjMjQwOGQxMDkxOTc3YTg2YWUzZjg5ZWMyNGJlYzUyZDZhMTdmMDZjM2Q4YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0ZGY1Zjg5MzQyNmVkYWQxMjIzMzM4Mzc3OGQ2NTFiNjcxMjg2YWNjODc4NTk4MTllN2E4YTU5YTNjOTA2MWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhN2U0ZDk1N2RmZDkyNzkxYzVlMDhhNmFlMjY2Y2ZkM2RiMTMxZGM0NDhjMDE4ODgyODNhYjFiMzRiNGYyMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMjFjM2NhOWQyYzY2NzU4NmI3ZGUxMjMxNDU0OWEwYjMxMzFiYWVkMTM0NGVjODg4ZWRiYjZkMGU0MjMwZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a95c264a28564fcda7c41ab17a758381",
+      "statement": "The case law bulk export excludes generated PDF and HTML renditions named after their document directory while keeping XML documents and attachments.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/BulkExportConfig.java#L21-L55",
+          "version": "repo-lines-v1:sha256:a5b504da06450c8ae96890abc253dde2220260cba7f7c117a9fc649efbffacff:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Njc1NGE0MTk4YjdiZjY0OTU5NjRjY2RiOTRkMDE3MzFhNzczN2ZhN2NkZTA2YTAxZjEwMzNhMWRkMTE1YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NmE3NmZkZjI3ZGUxOGU3OWRjNWU2MDYwOWIxOTg2MTg4ZDc5N2VmZWQ0MGJjMDUxMTlkMDM3MTlkNWZhM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwMmMwOGVlMjMyZGI1MTVkYmM5YzcxY2U3ODE2OTQwNjA4NDc5NGY2NjRlYzRlYTk0ZDExMDI4OWRmYjNjZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmMWVkOGI5ODE0NzE2MWQyYzVlNzAyYzIzYTdjMzY1MDFlNWQ5NmQ3NzE2MzkzMTRhMWQ1NmJkZDgxZDg3NTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a069dc99971f405ea065e605a2d6e0df",
+      "statement": "EcliSitemapJob creates at most one sitemap partition per day; its first run writes robots.txt and a full diff, later runs merge case law changelogs since the last processed marker and write only changes unless change_all is present.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/eclicrawler/EcliSitemapJob.java#L93-L129",
+          "version": "repo-lines-v1:sha256:11f0cc6a37c3cfd66b0e75cb83d563c403477ae7faaa92f27ba4c3c3214c2269:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMTVlMTliYjIxZTYwMDQ1MDZmZDgzYTViOGE3ODA2NGNlMGU1YjYxMjdkMmFlZjJjNmY2Mjc4MmIzOWRkOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwY2YyOWI4MGQxMjdiMzgxNzgyZjhhZTE5MjhkOGM4MThkZDA4NGU4Mzc2MWE0YzBjYTRjODFiNGVmMjQ1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZWYwODEwNDQ3NjRmZjFiZjIzODFmMzA2MTUwMTY4NWI3OTc1ODg2MjFlZDE1OWNlNGE3ZTE3MDU3MTI1MTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cce8e8e830474cfab954ad8ad4ddf56d",
+      "statement": "The N-Lex SOAP endpoint is served at /nlex/* only in prototype, dev and e2e profiles and translates N-Lex query XML into a norm search.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/SoapWebServiceConfig.java#L24-L44",
+          "version": "repo-lines-v1:sha256:343781c19051065420db2b0fed24b0e816bdc79a9fe564d5c1c5c39cc90a5997:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyODAyMWNlNjg3ZDNlNmFjMjAwNzI0MmY2NmI4ZGU2NGY1ZWU1MmZiMTlkZDI3YTAxN2M0ZTA5ZjFkYTM3MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3OGE5ZWQ5YmRlODE0MTYyN2NmNzIyMGU2NzRhY2QwMDcxNmZhMjY4NjczMTY5YzdiZDZiZjc1OTQ0OTMzNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/nlex/service/NlexWebServiceEndpoint.java#L73-L94",
+          "version": "repo-lines-v1:sha256:01eae2991a344d246b3c47191c7c720f85337ded3f66260b3a92a50add377ec7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZmYxZDNkM2EzOTEzNDI5ZWE5NDM5NWMxNzQ0ZmJmNjA1MjkxZWRkN2YyMzJmYTA1MjIwMjFhYTA1ZjExYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5Nzg2NGRmNzg1ZDA2ZmM5YzRhMWQxMzY2M2ZiYWRiZGQ2NjhiNzM3ZWIxZmM5NGQ5Y2RkYWUwYWRiZjcwZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhMTQ4YTgwZjU5MmNlYjJiMDM5MzdmNjA2NTY2ZDQ4YTQ3MWM2YzdkNDg2ODk5NGYxNTk3NWMyOTA3M2UwMTcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-13T13:58:05.755Z"
+  }
+}
