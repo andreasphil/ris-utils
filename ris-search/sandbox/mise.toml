@@ -1,243 +1,113 @@
-# Host-side tasks for managing the sandbox. Run them from this folder, e.g.
-# `mise run build`, or from anywhere with `mise -C sandbox run build`.
+# Host-side configuration and tasks for the sandbox
+# -------------------------------------------------
 
-[env]
-SANDBOX_NAME = "ris-sandbox"
-SANDBOX_CPUS = "8"
-SANDBOX_MEMORY = "12g"
-# absolute path, so the tasks work no matter which folder you run them from
-SANDBOX_REPO = "{{config_root | dirname}}"
-# folders in the repo that create mounts read-only, space-separated and
-# relative to the repo. .git so commits happen on the host, .claude and
-# sandbox so the agent can't change its own settings, hooks or sandbox.
-# folders that don't exist are skipped.
-SANDBOX_READONLY = ".git .claude sandbox"
-
-# ports published to 127.0.0.1 on the host, space-separated: frontend,
-# backend, storybook, opensearch, opensearch dashboards, openwiki
-SANDBOX_PORTS = "3000 8080 6006 9200 5601 4321"
-
-# volumes owned by this sandbox as name:path pairs, space-separated. the name
-# gets the sandbox name as a prefix. paths can't contain spaces. sentry keeps
-# the Sentry CLI login, which it stores in ~/.config/sentry/cli.db. sonar keeps
-# the SonarQube CLI's state and token, see the Dockerfile.
-SANDBOX_VOLUMES = "gradle:/home/developer/.gradle sentry:/home/developer/.config/sentry sonar:/home/developer/.sonar frontend-node-modules:{{env.SANDBOX_REPO}}/frontend/node_modules api-docs-node-modules:{{env.SANDBOX_REPO}}/api-docs/node_modules"
-
-# claude config and login, shared by all sandboxes. a folder on the host,
-# because a volume can only be attached to one running container at a time.
-# claude keeps memory per project path, so projects don't mix.
-SANDBOX_CLAUDE_DIR = "{{env.HOME}}/.local/share/sandbox-claude"
-# GitHub Packages token for `backend-token`. It only grants access to public
-# packages; the username doesn't matter as the token identifies the user.
-SANDBOX_GH_PACKAGES_TOKEN_REF = "op://Employee/Public Modules Token/password"
-# basic auth header for staging, used by `staging`. same reference as
-# frontend/staging-proxy/run.sh
-SANDBOX_STAGING_AUTH_REF = "op://gqcg6tcubz42fqwr3cx23k3a24/portal-staging-basic-auth-header-value/basic-auth-header-value"
+[vars]
+sandbox_name = "sandbox-test"
+sandbox_image = "sandbox"
+sandbox_claude_token_ref = "op://Employee/Claude/Sandbox Token"
+sandbox_cpus = "8"
+sandbox_docker = "true"
+sandbox_memory = "12g"
+sandbox_playwright = "true"
+sandbox_ports = "3000 8080 6006"
+sandbox_readonly = ".git .claude sandbox"
+sandbox_repo = "{{ config_root | dirname }}"
+sandbox_volumes = "home:/home/developer docker:/var/lib/docker frontend-node-modules:{{ vars.sandbox_repo }}/frontend/node_modules api-docs-node-modules:{{ vars.sandbox_repo }}/api-docs/node_modules"
 
 [tasks.build]
-description = "Build the sandbox image"
-run = """
-  package_json="$SANDBOX_REPO/frontend/package.json"
-  container build \
-    --tag "$SANDBOX_NAME" \
-    --build-arg "NODE_VERSION=$(jq -r .devEngines.runtime.version "$package_json")" \
-    --build-arg "PNPM_VERSION=$(jq -r .devEngines.packageManager.version "$package_json")" \
-    --build-arg "PLAYWRIGHT_VERSION=$(jq -r '.devDependencies["@playwright/test"]' "$package_json")" \
-    --build-arg "RIS_CLI_COMMIT=$(git ls-remote https://github.com/andreasphil/ris-cli.git refs/heads/main | cut -f1)" \
-    .
-"""
+description = "build the sandbox image"
+run = 'container build --tag "{{ vars.sandbox_image }}"'
 
 [tasks.create]
-description = "Create and start the sandbox container from the image"
+description = "create a new sandbox from the image"
 run = """
   args=()
-  for port in $SANDBOX_PORTS; do
-    args+=(--publish "127.0.0.1:$port:$port")
+
+  for port in {{ vars.sandbox_ports }}; do
+    args+=(--publish "127.0.0.1:${port}:${port}")
   done
-  # container run creates missing volumes itself, but not host folders
-  mkdir -p "$SANDBOX_CLAUDE_DIR"
-  for volume in $SANDBOX_VOLUMES; do
-    args+=(--volume "$SANDBOX_NAME-${volume%%:*}:${volume#*:}")
+
+  for volume in {{ vars.sandbox_volumes }}; do
+    args+=(--volume "{{ vars.sandbox_name }}-${volume%%:*}:${volume#*:}")
   done
-  for dir in $SANDBOX_READONLY; do
-    if [[ -d $SANDBOX_REPO/$dir ]]; then
-      args+=(--mount "type=bind,source=$SANDBOX_REPO/$dir,target=$SANDBOX_REPO/$dir,readonly")
+
+  for dir in {{ vars.sandbox_readonly }}; do
+    if [[ -d {{ vars.sandbox_repo }}/${dir} ]]; then
+      args+=(--mount "type=bind,source={{ vars.sandbox_repo }}/${dir},target={{ vars.sandbox_repo }}/${dir},readonly")
     fi
   done
 
-  # mount the repo at the same path as on the host, so absolute paths
-  # resolve inside the sandbox too. docker needs all capabilities.
-  # untrusted mise config in the repo would break every mise tool, so trust
-  # it, except for the host-specific mise.local.toml.
+  if [[ {{ vars.sandbox_docker }} == true ]]; then
+    args+=(--cap-add ALL)
+  fi
+
   container run --detach --init \
-    --name "$SANDBOX_NAME" \
-    --cpus "$SANDBOX_CPUS" \
-    --memory "$SANDBOX_MEMORY" \
-    --cap-add ALL \
-    --workdir "$SANDBOX_REPO" \
-    --env "MISE_TRUSTED_CONFIG_PATHS=$SANDBOX_REPO" \
-    --env "MISE_IGNORED_CONFIG_PATHS=$SANDBOX_REPO/mise.local.toml" \
-    --mount "type=bind,source=$SANDBOX_REPO,target=$SANDBOX_REPO" \
-    --mount "type=bind,source=$SANDBOX_CLAUDE_DIR,target=/home/developer/.claude" \
+    --name "{{ vars.sandbox_name }}" \
+    --cpus "{{ vars.sandbox_cpus }}" \
+    --memory "{{ vars.sandbox_memory }}" \
+    --workdir "{{ vars.sandbox_repo }}" \
+    --env "SANDBOX_REPO={{ vars.sandbox_repo }}" \
+    --env "SANDBOX_DOCKER={{ vars.sandbox_docker }}" \
+    --env "SANDBOX_PLAYWRIGHT={{ vars.sandbox_playwright }}" \
+    --env "MISE_GLOBAL_CONFIG_FILE={{ vars.sandbox_repo }}/sandbox/mise.sandbox.toml" \
+    --env "MISE_TRUSTED_CONFIG_PATHS={{ vars.sandbox_repo }}" \
+    --env "MISE_IGNORED_CONFIG_PATHS={{ vars.sandbox_repo }}/mise.local.toml" \
+    --mount "type=bind,source={{ vars.sandbox_repo }},target={{ vars.sandbox_repo }}" \
     "${args[@]}" \
-    "$SANDBOX_NAME"
+    {{ vars.sandbox_image }}
 
-  # container can't bind-mount single files, so copy the global gitignore.
-  # --type=path expands ~, and without core.excludesFile git reads its default
-  # location. piping the content works for symlinks, which `container cp`
-  # copies as links.
-  excludes=$(git config --global --type=path core.excludesFile \
-    || echo "${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore")
-  if [[ -f $excludes ]]; then
-    container exec --interactive --user developer "$SANDBOX_NAME" \
-      sh -c 'mkdir -p ~/.config/git && cat > ~/.config/git/ignore' < "$excludes"
-  fi
+  mise run setup
 """
 
-[tasks.backend-token]
-description = "Store the GitHub Packages token for the backend in the Gradle volume"
-run = """
-  # the backend needs a GitHub token to download two public packages. the
-  # build reads it from the global_gh_packages_* properties, so this puts it
-  # in ~/.gradle/gradle.properties. that's on the Gradle volume, so it
-  # survives recreate. other lines in the file stay as they are.
-  token=$(op read "$SANDBOX_GH_PACKAGES_TOKEN_REF")
-
-  # the token goes through stdin, so it doesn't show up in the process list
-  container exec --interactive --user developer "$SANDBOX_NAME" sh -c '
-    umask 077
-    file=~/.gradle/gradle.properties
-    touch "$file"
-    grep -v "^global_gh_packages_" "$file" > "$file.tmp" || true
-    cat >> "$file.tmp"
-    mv "$file.tmp" "$file"
-  ' <<EOF
-global_gh_packages_user=sandbox
-global_gh_packages_token=$token
-EOF
-"""
-
-[tasks.staging]
-description = "Point the sandbox's backend port at staging until you press ctrl+c"
-run = """
-  proxy="$SANDBOX_NAME-staging-proxy"
-
-  # the backend port must be free. a running backend would serve local data.
-  if container exec "$SANDBOX_NAME" ss -Htln 'sport = :8080' | grep -q .; then
-    echo "Port 8080 is in use in the sandbox. Stop the backend first." >&2
-    exit 1
-  fi
-
-  # the staging proxy runs in its own container, so the auth header never
-  # enters the sandbox. it gets the header from the environment, so the value
-  # doesn't show up in the process list. no published port, the sandbox
-  # reaches it over the container network.
-  token=$(op read "$SANDBOX_STAGING_AUTH_REF")
-  BACKEND_AUTH_TOKEN="$token" container run --detach --rm \
-    --name "$proxy" \
-    --env BACKEND_AUTH_TOKEN \
-    --mount "type=bind,source=$SANDBOX_REPO/frontend/staging-proxy/templates,target=/etc/nginx/templates,readonly" \
-    docker.io/library/nginx:latest >/dev/null
-  trap 'container stop "$proxy" >/dev/null 2>&1 || true' EXIT
-  ip=$(container inspect "$proxy" | jq -r '.[0].status.networks[0].ipv4Address | split("/")[0]')
-
-  # forward the sandbox's backend port to the proxy. the frontend's backend
-  # URL stays http://localhost:8080, both in the sandbox and on the host. the
-  # tty passes ctrl+c on to socat.
-  echo "Port 8080 in the sandbox now points at staging. Press ctrl+c to stop."
-  container exec --interactive --tty --user developer "$SANDBOX_NAME" \
-    socat TCP-LISTEN:8080,fork,reuseaddr "TCP:$ip:8080"
-"""
-
-[tasks.wiki]
-description = "Serve the OpenWiki on port 4321 until you press ctrl+c"
-run = """
-  # openwiki visualize only listens on 127.0.0.1 and has no --host option, but
-  # published ports reach the container's network interface, not its
-  # loopback. so openwiki runs on 4322, and socat bridges 4321 to it.
-  # openwiki moves to the next port if 4322 is taken, so check first.
-  if container exec "$SANDBOX_NAME" ss -Htln 'sport = :4321 or sport = :4322' | grep -q .; then
-    echo "Port 4321 or 4322 is in use in the sandbox. Stop what runs there first." >&2
-    exit 1
-  fi
-
-  echo "Serving the OpenWiki at http://127.0.0.1:4321. Press ctrl+c to stop."
-  # background jobs in a non-interactive shell ignore ctrl+c, so the trap
-  # stops openwiki when socat exits. the tty passes ctrl+c on to socat.
-  container exec --interactive --tty --user developer "$SANDBOX_NAME" bash --login -c '
-    cd "$1"
-    openwiki visualize --no-open --port 4322 &
-    trap "kill $! 2>/dev/null" EXIT
-    socat TCP-LISTEN:4321,fork,reuseaddr TCP:127.0.0.1:4322
-  ' bash "$SANDBOX_REPO"
-"""
+[tasks.setup]
+description = "run sandbox-specific setup tasks"
+run = "container exec --user developer {{ vars.sandbox_name }} mise run sandbox:setup"
 
 [tasks.start]
-description = "Start the stopped sandbox container"
-run = 'container start "$SANDBOX_NAME"'
+description = "start the sandbox container"
+run = 'container start {{ vars.sandbox_name }}'
 
 [tasks.stop]
-description = "Stop the sandbox container (keeps its state)"
-run = """
-  # give dockerd time to stop the containers inside the sandbox
-  container stop --time 30 "$SANDBOX_NAME"
-"""
+description = "stop the sandbox container"
+run = 'container stop --time 30 {{ vars.sandbox_name }}'
 
-[tasks.shell]
-description = "Open a shell in the sandbox"
-usage = 'flag "--root" help="open a root shell instead of the developer account"'
-run = """
-  user=developer
-  if [[ ${usage_root:-false} == "true" ]]; then
-    echo "🚨 root shell"
-    user=root
-  fi
-  container exec --interactive --tty --user "$user" "$SANDBOX_NAME" bash --login
-"""
-
-[tasks.claude]
-description = "Start Claude Code in the sandbox in auto mode"
-run = """
-  # the image has the browsers for the Playwright version in package.json at
-  # build time. after a Playwright update, E2E tests fail with a missing
-  # browser until the image is rebuilt, so warn before starting.
-  wanted=$(jq -r '.devDependencies["@playwright/test"]' "$SANDBOX_REPO/frontend/package.json")
-  installed=$(container exec "$SANDBOX_NAME" cat /opt/playwright/playwright-version 2>/dev/null || echo unknown)
-  if [[ $wanted != "$installed" ]]; then
-    echo "⚠️  The sandbox has browsers for Playwright $installed, but frontend/package.json wants $wanted." >&2
-    echo "   E2E tests won't start. Run 'mise run build' and 'mise run recreate' to fix this." >&2
-    # claude clears the screen on start, so wait until the warning was read
-    read -r -p "   Press Enter to start Claude anyway, or ctrl+c to cancel. " </dev/tty
-  fi
-
-  # bypass mode isn't on by default, but you can switch to it with shift+tab
-  container exec --interactive --tty --user developer "$SANDBOX_NAME" \
-    claude agents --permission-mode auto --allow-dangerously-skip-permissions
-"""
-
-[tasks.delete-container]
+[tasks.delete]
 hide = true
 run = """
-  # stop first. dockerd needs a moment to shut down, and deleting a running
-  # container doesn't always work
-  if container inspect "$SANDBOX_NAME" >/dev/null 2>&1; then
+  if container inspect "{{ vars.sandbox_name }}" >/dev/null 2>&1; then
     mise run stop >/dev/null
-    container delete "$SANDBOX_NAME" >/dev/null
+    container delete {{ vars.sandbox_name }} >/dev/null
   fi
 """
 
 [tasks.recreate]
-description = "Delete and recreate the container (keeps volumes)"
-run = ["mise run delete-container", "mise run create"]
+description = "recreate the sandbox (keeps volumes)"
+run = ["mise run delete", "mise run create"]
 
 [tasks.destroy]
-description = "Delete the container and its volumes (keeps the shared Claude login)"
-confirm = "Delete the sandbox container and its volumes?"
+description = "delete the sandbox and its volumes"
+confirm = "Delete {{ vars.sandbox_name }} and its volumes?"
 run = """
-  mise run delete-container
-  for volume in $SANDBOX_VOLUMES; do
-    if container volume inspect "$SANDBOX_NAME-${volume%%:*}" >/dev/null 2>&1; then
-      container volume delete "$SANDBOX_NAME-${volume%%:*}"
+  mise run delete
+  for volume in {{ vars.sandbox_volumes }}; do
+    if container volume inspect "{{ vars.sandbox_name }}-${volume%%:*}" >/dev/null 2>&1; then
+      container volume delete "{{ vars.sandbox_name }}-${volume%%:*}"
     fi
   done
+"""
+
+[tasks.shell]
+description = "launch a shell session in the sandbox container"
+run = 'container exec -it --user developer {{ vars.sandbox_name }} bash --login'
+
+[tasks.claude]
+description = "launch a claude session in the sandbox container"
+run = """
+  token=$(op read "{{ vars.sandbox_claude_token_ref }}")
+
+  CLAUDE_CODE_OAUTH_TOKEN="${token}" container exec -it \
+    --user developer \
+    --env CLAUDE_CODE_OAUTH_TOKEN \
+    {{ vars.sandbox_name }} \
+    mise exec -- claude agents --permission-mode auto --allow-dangerously-skip-permissions
 """

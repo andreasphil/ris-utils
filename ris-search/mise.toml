@@ -1,20 +1,23 @@
 [tools]
-acli = "latest"
-java = "25"
-lefthook = "latest"
-trivy = "latest"
-pnpm = "12.14.0"
-node = "26"
 "npm:@playwright/cli" = "latest"
-sonarqube-cli = "latest"
+"npm:openwiki" = "latest"
+"npm:sentry" = "latest"
+acli = "latest"
 jactionlint = { version = "latest", workflow = "release.yaml" }
+java = "25"
+jq = "latest"
+lefthook = "latest"
+node = "26"
+pnpm = "12.14.0"
+sonarqube-cli = "latest"
+trivy = "latest"
 
 [env]
-DOCKER_HOST = "unix:///Users/andreas/.config/colima/default/docker.sock"
 NODE_NO_WARNINGS = 1
 NUXT_PUBLIC_PRIVATE_FEATURES_ENABLED = "true"
 NUXT_PUBLIC_RIS_BACKEND_URL = "http://localhost:8080"
 PLAYWRIGHT_HTML_OPEN = "never"
+SENTRY_CLI_NO_TELEMETRY = 1
 
 # Frontend tasks ------------------------------------------
 

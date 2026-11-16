@@ -1,14 +1,60 @@
-# Global mise environment inside the sandbox. The Dockerfile installs the
-# tools. The repo's mise.local.toml is host-specific, so the sandbox ignores it
-# via MISE_IGNORED_CONFIG_PATHS, set in mise.toml (mise doesn't expand
-# templates in [settings]).
+# Global sandbox configuration for mise
+# -------------------------------------
 
 [env]
-NODE_NO_WARNINGS = 1
-NUXT_PUBLIC_PRIVATE_FEATURES_ENABLED = "true"
-NUXT_PUBLIC_RIS_BACKEND_URL = "http://localhost:8080"
-PLAYWRIGHT_HTML_OPEN = "never"
-# playwright-cli defaults to google chrome, which doesn't exist for linux on arm
-PLAYWRIGHT_MCP_BROWSER = "chromium"
-# dev servers must listen on all interfaces for published ports to work
+SANDBOX = 1
+PNPM_CONFIG_STORE_DIR = "{{ env.HOME }}/.local/share/pnpm/store"
+JDK_JAVA_OPTIONS = "-XX:MaxRAMPercentage=10"
 NUXT_HOST = "0.0.0.0"
+PLAYWRIGHT_MCP_BROWSER = "chromium"
+SONARQUBE_CLI_KEYCHAIN_FILE = "{{ env.HOME }}/.sonar/keychain.json"
+
+[tools]
+claude = "latest"
+
+[settings]
+disable_backends = ["asdf"]
+unix_default_inline_shell_args = "bash -c -o errexit"
+
+[tasks."sandbox:setup"]
+run = """
+  set -euo pipefail
+
+  # Extra tools
+  mkdir -p ~/.local/bin
+  mise install
+
+  # Sync agent instructions into global settings
+  mkdir -p ~/.claude
+  echo "@${SANDBOX_REPO}/sandbox/AGENTS.sandbox.md" > ~/.claude/CLAUDE.md
+  echo "synced global agent instructions"
+
+  # Set up or refresh RIS CLI
+  cd ~
+  if [[ ! -d ~/ris-cli ]]; then
+    git clone https://github.com/andreasphil/ris-cli.git
+    cd ris-cli
+  else
+    cd ris-cli
+    git pull
+  fi
+
+  pnpm install
+  pnpm build
+  echo "built RIS CLI"
+
+  if [[ ! -e ~/.local/bin/ris ]]; then
+    ln -s "$PWD/bin/ris.mjs" ~/.local/bin/ris
+    echo "linked RIS CLI"
+  else
+    echo "RIS CLI already installed"
+  fi
+
+  # Set up OpenWiki integrations
+  cd "${SANDBOX_REPO}"
+  if ! openwiki integrations list | grep "\\sinstalled" >/dev/null 2>&1; then
+    openwiki integrations install claude
+  else
+    echo "OpenWiki integration already configured"
+  fi
+"""
