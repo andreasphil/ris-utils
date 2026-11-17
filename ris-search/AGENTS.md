@@ -3,13 +3,18 @@
 This project is a mono-repo including both the backend and frontend for the NeuRIS Portal, an application for accessing laws, court decisions, and related literature from the federal government in Germany.
 
 - API spec: `frontend/src/public/openapi.json`
-- Frontend-specific conventions (data loading, E2E and unit tests, `ui/` components): `frontend/AGENTS.md`
+- Frontend-specific conventions and E2E tests: `frontend/AGENTS.md`
 
 ## Good to know
 
-For all changes you make, ensure type checking and tests still pass. If existing tests are starting to fail after making changes, ask before changing them. Test fixtures for E2E tests can be found in `backend/e2e-data`. Assume the backend, frontend dev server, Docker services, etc. are running. If they're not, pause and ask me to start them instead of attempting to run them yourself. Similarly, if a large amount of unrelated tests fail due to data mismatches, stop and let me know (likely I forgot to run the backend with local test data).
-
-Ticket IDs: you will often be told the ticket number, otherwise you can usually get it from the branch name, where it's used as a prefix. Ticket numbers are shaped like `RISDEV-<number>`, e.g. `RISDEV-4711`, and branch: `risdev-4711-some-task`.
+- Ensure type checking and unit tests still pass before considering a task done
+- If unrelated existing tests start to fail, ask before changing them
+- Assume backend, frontend dev server, Docker services, etc. are running, don't start them yourself
+- Ticket IDs
+  - IDs follow the pattern `RISDEV-1234`
+  - Usually prefix of the branch name, e.g. `risdev-1234-feature-name`
+  - `RISDEV-0000` is used as a dummy when no ticket is available
+- Personal additions, intentionally excluded from git: OpenWiki, everything mise, everything AI
 
 <!-- OPENWIKI:START -->
 
