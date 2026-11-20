@@ -10,7 +10,7 @@ sandbox_docker = "true"
 sandbox_memory = "12g"
 sandbox_playwright = "true"
 sandbox_ports = "3000 8080 6006"
-sandbox_readonly = ".git .claude sandbox"
+sandbox_readonly = ".git sandbox"
 sandbox_repo = "{{ config_root | dirname }}"
 sandbox_volumes = "home:/home/developer docker:/var/lib/docker frontend-node-modules:{{ vars.sandbox_repo }}/frontend/node_modules api-docs-node-modules:{{ vars.sandbox_repo }}/api-docs/node_modules"
 

@@ -8,9 +8,11 @@ JDK_JAVA_OPTIONS = "-XX:MaxRAMPercentage=10"
 NUXT_HOST = "0.0.0.0"
 PLAYWRIGHT_MCP_BROWSER = "chromium"
 SONARQUBE_CLI_KEYCHAIN_FILE = "{{ env.HOME }}/.sonar/keychain.json"
+_.file = { path = "{{ env.SANDBOX_REPO}}/sandbox/.env.sandbox", redact = true }
 
 [tools]
 claude = "latest"
+github-cli = "latest"
 
 [settings]
 disable_backends = ["asdf"]
@@ -57,4 +59,10 @@ run = """
   else
     echo "OpenWiki integration already configured"
   fi
+
+  # Set up gradle PAT
+  mkdir -p ~/.gradle
+  echo "global_gh_packages_user=${GH_USERNAME}" > ~/.gradle/gradle.properties
+  echo "global_gh_packages_token=${GH_TOKEN}" >> ~/.gradle/gradle.properties
+  echo "Wrote gradle token for user ${GH_USERNAME} to gradle.properties"
 """
