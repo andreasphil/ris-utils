@@ -1,6 +1,6 @@
 !AGENTS.md
 !ris-search/.claude
 !ris-search/.zed
-!ris-search/mise.local.toml
-node_modules
 .DS_Store
+node_modules
+ris-search/sandbox/.env.sandbox
