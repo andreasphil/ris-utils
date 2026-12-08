@@ -5,12 +5,16 @@ description: Machine-facing outputs of the backend. Covers SEO sitemaps generate
 tags: [backend, sitemaps, bulk-export, ecli, nlex, soap, jobs]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
+  - id: openwiki-source-17241ab92c20350d76277a20
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ApiConfig.java
   - id: openwiki-source-b13e071040d9cc56bf5c6f64
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/BulkExportConfig.java
   - id: openwiki-source-8e4f82ae92b71647e8510a77
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/SoapWebServiceConfig.java
+  - id: openwiki-source-0587f4c335034659a928a6d9
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/DocumentKind.java
   - id: openwiki-source-df144cabe2baccbd58c6d4d5
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/nlex/service/NlexWebServiceEndpoint.java
   - id: openwiki-source-abc3caa847f6df96e02360bd
@@ -25,7 +29,7 @@ sources:
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/SitemapsUpdateJob.java
   - id: openwiki-source-d99602b0e3d757ed7e67f39c
     resource: repo://frontend/config/sitemap.ts
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Sitemaps, bulk exports, ECLI crawler and N-Lex
@@ -47,7 +51,7 @@ Apart from the REST API, the backend produces outputs for crawlers and bulk cons
 3. writes an index sitemap per kind,
 4. when all kinds are done, deletes sitemap files older than the job start. Old sitemaps stay online until the new ones exist.
 
-`SitemapController` serves the files from the portal bucket under `/v1/sitemaps/{norms|case-law|literature|administrative-directives}/{file}.xml`. The Nuxt app's `@nuxtjs/sitemap` config (`frontend/config/sitemap.ts`) builds a sitemap of the static pages, leaves out the dynamic document routes, and appends the four backend index sitemaps. Crawlers therefore find everything through the frontend's `/sitemap_index.xml`.
+`SitemapController` serves the files from the portal bucket under `/v1/sitemaps/{norms|rechtsprechung|literature|administrative-directives}/{file}.xml`. The case law segment was renamed from `case-law` to `rechtsprechung` in `ApiConfig`, `DocumentKind` (which also names the sitemap folder in the portal bucket) and the frontend config together, so the old `case-law` path is no longer served. The Nuxt app's `@nuxtjs/sitemap` config (`frontend/config/sitemap.ts`) builds a sitemap of the static pages, leaves out the dynamic document routes, and appends the four backend index sitemaps. Crawlers therefore find everything through the frontend's `/sitemap_index.xml`.
 
 The sitemap job writes sitemaps for all four kinds in every environment, including the kinds whose API controllers are off in production (see [Public REST API](../api/rest-api.md#profile-gated-controllers)).
 
@@ -63,7 +67,7 @@ The sitemap job writes sitemaps for all four kinds in every environment, includi
 
 `BulkExportService.updateLatestZip` streams the archive without buffering it. A worker thread writes a `ZipOutputStream` into a 5 MB `PipedOutputStream`, while the main thread uploads the matching `PipedInputStream` to the destination bucket (`putStream`, a multipart upload on S3). If a source file disappears while the archive is being built, the worker aborts and the job reports an error. When the upload succeeds, older archives with the same prefix are deleted and the job state is saved.
 
-For case law, a key filter keeps the XML and its attachments but leaves out the generated `ABC/ABC.pdf` and `ABC/ABC.html` renditions. `BulkZipLinksController` (`GET /v1/bulk-zip-links`) lists the current archives for clients.
+For case law and literature, the key filter `includeXmlDocumentsAndAttachments` keeps the XML and its attachments but leaves out generated renditions named after their document directory (`ABC/ABC.pdf`, `ABC/ABC.html`). It compares the part before the first dot, so names with several dots are handled too. `BulkZipLinksController` (`GET /v1/bulk-zip-links`) lists the current archives for clients.
 
 ## ECLI crawler feed
 

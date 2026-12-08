@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9a45e10675e50a89f6dacc8c65f077c9cb3bf192918acf6e4340744bcdb6c162",
+  "pageVersion": "sha256:9ce2d07764ebd0311cd79ce08db23fa254a91eeb68f64ea209851779b6989bce",
   "claims": [
     {
       "id": "claim_82b8648c169b41749ca6382c6efa3e25",
@@ -31,12 +31,12 @@
       "statement": "The frontend has no PrimeVue dependency; Combobox and Tooltip are built on reka-ui and input masks use maska.",
       "evidence": [
         {
-          "resource": "repo://frontend/package.json#L22-L36",
-          "version": "repo-lines-v1:sha256:6536d0e6b2e763fb539b09b1d05c2be4577bea677724ef4e0fb121d33560d6db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZGY5YzNmN2YxMjcwYjFkMzg4OTNiZDllMGMyOWZiMjkxMTNlN2M2ZjZhMjJlZTAyMDQ4NmM2MmZlZWE4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZGI4NDBmNjBmYTJlM2FmYmQwMzU5YmMxYWU3Zjc0NzM1NDNlMmEwMzBmZjI3YWU1NDcxMTZiNDRjZTFlYzQifQ"
+          "resource": "repo://frontend/package.json",
+          "version": "repo-file-v1:sha256:3b94ed8151bcfa1ce5083555fc7de3a9ad83864b1cfc6ab312778825e7a1d6db"
         },
         {
           "resource": "repo://frontend/src/components/ui/Combobox.vue",
-          "version": "repo-file-v1:sha256:584ee271c88ae704a4f7430173344624afb3a2ad7150250bab7bd6b47f374b1e"
+          "version": "repo-file-v1:sha256:1ad992c711304c29782eebf361a87795bbc353a8bd22cd5ad816522d69581233"
         },
         {
           "resource": "repo://frontend/src/components/ui/Tooltip.vue",
@@ -49,7 +49,7 @@
       "statement": "Typography utilities come in two layers: fixed ris-* utilities and responsive typo-* utilities composed from ris-* per breakpoint; the body default is typo-body-regular.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/assets/tokens.css#L130-L137",
+          "resource": "repo://frontend/src/assets/tokens.css#L129-L136",
           "version": "repo-lines-v1:sha256:60560636608240a703e367b22626c15266fff7e5a1a4a73b75b250cd9195ff9c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNjMTZhNjNhMGU0ZDc0MmI2MDVjNDNhNTg3NGRlMmFkNTQxZDM4NDI2YTc0NjY5MWFiNjg5OWY2NmNlMGViYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzk2ZWUyNzQ2NGQ2NjFkMTE4Y2ExMGFkODhhOWIzNDg5ZTdhNDYzMjZiM2UxNWRmOTJmMDg4ZDQ5ZDRjYWQ3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTc1NjQyMjFjMDkzNmYwMTIxNTE4MDIxNmMxMTc3NDY1NTc2MjllYzVhNzIwMDhkZjNmOGQ0ZDk3MjA3MzY3MSJ9"
         },
         {
@@ -77,14 +77,28 @@
       "statement": "The tw template tag is a no-op used to get Tailwind IntelliSense and class sorting in script strings.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/utils/tags.ts#L15-L25",
-          "version": "repo-lines-v1:sha256:fc2566d0006f1e56e509f7ed9b8616784a41d12ad71ca1a6059a02b79c92b919:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTcxMDNjZjQ1MDAzNmVkMjJkODQ2Yjk4ZmE2ODFlMTJmMGI0YTU4Y2NkNzc1NTA3ODFiMDc4MGFmNmNmNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MWY3NGU4NTQwMzBhNjU0ZjkxOTE3ZTVlMGVkZjM2ZDdiNjU0Y2EyOWI2M2NmZmMzYjI4NDU3YWQ2ZmNiNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://frontend/src/utils/tags.ts#L14-L23",
+          "version": "repo-lines-v1:sha256:e94d717932458892b7686d34aff63d7ecdc3ff0faa49f7b9760e54279c015c3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NTcxMDNjZjQ1MDAzNmVkMjJkODQ2Yjk4ZmE2ODFlMTJmMGI0YTU4Y2NkNzc1NTA3ODFiMDc4MGFmNmNmNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MWY3NGU4NTQwMzBhNjU0ZjkxOTE3ZTVlMGVkZjM2ZDdiNjU0Y2EyOWI2M2NmZmMzYjI4NDU3YWQ2ZmNiNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5be7e51ebee4fbb80f3619178de6434",
+      "statement": "UiHtmlContent is the portable component for rendering processed HTML, and UiBadge sanitizes its label with processSnippet allowing only mark elements.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/ui/Badge.vue#L60-L66",
+          "version": "repo-lines-v1:sha256:d3f119ad360fe1aeb1c7e28bf0ba117a8cc8046b0be49be59b88b394224f5166:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmODk5Nzk0ZDA3ODQ2MmVlMTA2MjI5NTQ0MDRjOTEzYjE4MDlhOWUyMTBiYjU5MWJmZTQ4NmZiMmJlZmQyNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRjMzkyNzlmNWRmZWIwMDU2NjY0MzdjZTYxYzhjODUyOTQ2MTk1MDg4OTJiNTU3YzZkZWJkOGU1NzExMGU3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjRlN2E2NmU1NGQ2NTBiZDA3MmE4YWQ0OTRiODA1NWU3MjJiYzEyZGFiMmFjNGQwMmJkMTc5MGJhMzhiZTg0NCJ9"
+        },
+        {
+          "resource": "repo://frontend/src/components/ui/HtmlContent.vue",
+          "version": "repo-file-v1:sha256:5ac0698df5fd40e5ab18d87af83920c274b75c07a54db954dc0c9471bd84f0e7"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

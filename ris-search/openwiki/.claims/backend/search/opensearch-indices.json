@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1ccf550879da3df5b8915e18accb7233d439ea68741da4c220c1cad40e67e1c7",
+  "pageVersion": "sha256:de9ae866aac7716c36f4032992b86826ec4d8dc4779b158010be6fe86ffab989",
   "claims": [
     {
       "id": "claim_e9909d18ba1a4f66812fdcaaebcb2b8e",
@@ -101,10 +101,54 @@
           "version": "repo-file-v1:sha256:106e2f9993c5f0a1c274cb9801c1ed6cfab769de4eb827784fd467e22ecd0f4a"
         }
       ]
+    },
+    {
+      "id": "claim_775e40c3e3e4467790fef7504be3e35d",
+      "statement": "Each OpenSearch entity declares its sortable fields as an enum implementing SortableField, restricted to keyword and date fields, with the shared DATUM alias as the default date field.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/Literature.java#L252-L257",
+          "version": "repo-lines-v1:sha256:b9ffc67448b34c9b68e51ef8015d047932615298cc85b66439dfabcd75ab8a88:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWMzMjU0NDhkMjY4M2Y5YjlmNjVmNDI0ZTAxNjM3M2M3OTk3YTg5NGQwNTI2MWQzZTY3Y2Y1MDdmYjA5ZjY0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ4MGY1NjEyYzE1OWQ4MzVmMWM5ZGM2MmIxMzc5MGE0YTQ0NTdhMzhhYWJhZmFiZTk3OTFjYWYxYzNiMDU3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/SortableField.java",
+          "version": "repo-file-v1:sha256:19b72541a2efed296fee3526779160035e4729f6452bcf68ac7ee36ad360d0d2"
+        }
+      ]
+    },
+    {
+      "id": "claim_81d8ad3a5d0347348567a90458b172fb",
+      "statement": "ADR 0031 decides that OpenSearch fields get German names prefixed by document kind (r_, n_, l_, v_) while advanced-search field codes remain unprefixed aliases.",
+      "evidence": [
+        {
+          "resource": "repo://doc/adr/0031-prefix-opensearch-fields-by-document-kind.md",
+          "version": "repo-file-v1:sha256:91f637a412b8b07f6b5cd112038a104e0e9fa4e36d490eca182ff879c89de73f"
+        }
+      ]
+    },
+    {
+      "id": "claim_06a6bce04d5d418699dfc0fe14967b6f",
+      "statement": "The literature index template defines over a hundred field aliases in upper and lower case, including single-letter shortcuts, and keyword subfields for document_number, main_title and documentary_title.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/resources/openSearch/literature_index_template.json",
+          "version": "repo-file-v1:sha256:9228baea8482ad0e38983f6f25ef5fc45514cb59082508092b658d0069a4116b"
+        }
+      ]
+    },
+    {
+      "id": "claim_cef78768e5354520882cf4cd81ffe77c",
+      "statement": "The norms index template maps standangabe and stand_der_dokumentarischen_bearbeitung as text fields with the custom German analyzer.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/resources/openSearch/norms_index_template.json",
+          "version": "repo-file-v1:sha256:04aa2996be23fc2a682807792e04c76379bcaa26ee744b9a1c08ca8bdad23fa6"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T11:56:40.897Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

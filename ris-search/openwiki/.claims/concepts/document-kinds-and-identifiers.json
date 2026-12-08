@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b081b1002aeffa87abe1e542013ff7e102853fd78f171cb4d95e162eb1101e7e",
+  "pageVersion": "sha256:89277d10414932b598c0fcaab5208700b151e23ef94820890680ff56fde0816d",
   "claims": [
     {
       "id": "claim_3331f70ee8c24a7bb50c321aa1174197",
@@ -32,11 +32,11 @@
     },
     {
       "id": "claim_ff86d9a443b4416e8c1299b93af8088e",
-      "statement": "Document IDs are derived from S3 keys per kind: literature and administrative directives strip .akn.xml from the file name, case law strips .xml, and legislation maps the key to its expression ELI.",
+      "statement": "Document IDs are derived from S3 keys per kind: administrative directives strip .akn.xml from the file name, case law and literature strip .xml, and legislation maps the key to its expression ELI.",
       "evidence": [
         {
           "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/DocumentKind.java#L32-L48",
-          "version": "repo-lines-v1:sha256:fb51592c1b0dd3f6250ea81efc41597a805b76ab6cf1bede700577b7ecbe0e49:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NjYzNmYyNGEwNzM3MTk4YzdiNzZlNGMxMWI5MmJkMGM1YjRiZjMxZDJjYWUzZmI1YTVhZGI5MWMyZDc3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYzgzMjMyMjNkZDczY2E2MjFiODk4NDdiZjRhOTQyZDk5MTg2N2JjODIxMDY0NWYwMjk2YTVmYTk2NGE0OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "version": "repo-lines-v1:sha256:aa8a74275254dcf8f56de1673e7f6db188455bd9277293a55ce91f02af9976f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NjYzNmYyNGEwNzM3MTk4YzdiNzZlNGMxMWI5MmJkMGM1YjRiZjMxZDJjYWUzZmI1YTVhZGI5MWMyZDc3ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYzgzMjMyMjNkZDczY2E2MjFiODk4NDdiZjRhOTQyZDk5MTg2N2JjODIxMDY0NWYwMjk2YTVmYTk2NGE0OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -46,7 +46,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/middleware/normsRisAbbreviationRedirect.ts",
-          "version": "repo-file-v1:sha256:e74fa9dbd89a5a26b8fa4e9a9983f71b95345a263c66e5318f123564cd11bcb6"
+          "version": "repo-file-v1:sha256:120a4239c64bf474dd59989aac578320a3a6e67969d4ed67c3d4241bd1a8bafb"
         }
       ]
     },
@@ -69,10 +69,24 @@
           "version": "repo-file-v1:sha256:0903e5243a549deb4cdc9af684a64dd5e80bc98464d75dbc8425a31b77aa78f9"
         }
       ]
+    },
+    {
+      "id": "claim_dc97d959cd844a78bc3f1c9e8dad48f8",
+      "statement": "Literature API responses expose the literature kind as literaturtyp with the values uli or sli, derived from the document number.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/LiteratureTypeMapper.java",
+          "version": "repo-file-v1:sha256:94048d756fe226324b50b7590c797587faa0fe520e80b4dfd1866650d8a32729"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/LiteraturnachweisSchemaMapper.java#L56-L56",
+          "version": "repo-lines-v1:sha256:f242fec076a4cafd235c80b1e16caae996079edd18d051275be5f062fdb658d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI0MmZlYzA3NmE0Y2FmZDIzNWM4MGIxZTE2Y2FhZTk5NjA3OWVkZDE4ZDA1MTI3NWJlNWYwNjJmZGI2NThkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI0MmZlYzA3NmE0Y2FmZDIzNWM4MGIxZTE2Y2FhZTk5NjA3OWVkZDE4ZDA1MTI3NWJlNWYwNjJmZGI2NThkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTY4YzcwZmJhYjJlMDk4ZGQ0NDRkMDQzMmRhMmZjNDQ2N2FlNzE2OTE3OWQ4ODExZTlmYWU2OGMwOWRkY2E1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA0Yzc2ZmI0YjBhZjY2ZTdkM2UxMWZhNzQ4OTBkNDJhMjVlYTYzMWUwZjZmOWFiNjdmODE4ZjQ4ZmU0MGM4OCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

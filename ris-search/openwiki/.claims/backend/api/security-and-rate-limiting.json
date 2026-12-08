@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4a44b0e2c4909ec0c1353f28d02e2bbd75c56b9d3d7e12878ffbef40ab30b72e",
+  "pageVersion": "sha256:913e03d353172146ddf96454ddc8385c22b7ea0554fe402a069d8bf657c75c7e",
   "claims": [
     {
       "id": "claim_5706d89a7406450ca0277b29ca533662",
@@ -38,11 +38,11 @@
     },
     {
       "id": "claim_02e0bf6ac0dd468881a8f414b9f65a2e",
-      "statement": "Rate limiting counts requests per remote IP in an in-memory Caffeine cache with a fixed window from first request, returns 429 at the limit, and skips actuator paths.",
+      "statement": "Rate limiting counts requests per remote IP in an in-memory Caffeine cache with a fixed window from first request, returns 429 at the limit with a Retry-After header of the remaining window seconds (rounded up, at least 1), and skips actuator paths.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ratelimiting/RateLimitFilter.java#L32-L112",
-          "version": "repo-lines-v1:sha256:c1fef000071e344ec1497dca63f932e703a5ae5c1fcd2ce421d9d560b111797f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2YWViMTczNjA3OTNiY2VlNDE2MzFmNzMyMDk5MDY4OGJkOGQ3YjQxNTUxMDEwYTNhYjA2Y2YxM2IzYjhlZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxMmFhNGMxODdiMjU2MzJkNzdiMTVjYjI5MzVjMGEyZjU1ZGUxNGM1MTFiOWQ2ZTcwZDdlN2Q4Zjc1NjE4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ratelimiting/RateLimitFilter.java#L48-L126",
+          "version": "repo-lines-v1:sha256:8912c65f5e2a3d65818fb924beb3b2e62cfc67456527afcadc8525fa68079679:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2OTc0M2ZmZmI1MDQxMWJjY2NiZWJiNGQ0ZGYyNDMxODdjOTk4ZjhlY2UyOTRhZDNlOTk5YjI2MmIxODQzYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkZWVhNGJmMTA4M2Q5NmI2NmMwN2NlYjJmYTlmZDIyNjlhMmQ4NTNiMTZhNGUxYjZjNGYwMWUxNTdmNTBlNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NThhYzA3ZGQ4ZDI3YmY5ZTZlOTJjZWJmMWZmMGY2YTczNDY2ZDc5MWRkNWYyYWZlMDVhMzJjY2MwMzM2NjQifQ"
         }
       ]
     },
@@ -72,8 +72,12 @@
     },
     {
       "id": "claim_854811d10959492aa806a1994ee52aa7",
-      "statement": "The X-RIS-PORTAL header is only used by ApiMetricsFilter to label API-call analytics events as portal traffic; it does not affect authorization.",
+      "statement": "The X-RIS-PORTAL header is only used by ApiMetricsFilter to identify portal traffic, which PostHogClient then excludes from api_call_performed events; it does not affect authorization.",
       "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/client/posthog/PostHogClient.java#L57-L72",
+          "version": "repo-lines-v1:sha256:b137c7790f2fd87f9b864179458b9aaa748280a630a6898fbea96eaaee93b6ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YTRiODI3ZjY0ZTA5YTQxNjMxZjVkYmZmZDVhM2E3ODU2NTdmMDQ1YTVhYmM0NTJiZmJjOWRlNjZmOGYzOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzM2I3N2Y1MThlZmI0NWYxMjQwMjBhMzFkYjBjMTA2Nzk0M2Y5OWZmNjQzMzBlOGJlYTc0NGRmZGZjOTZiMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2YjI4NDIxOTI0NDYyZjdiZjJjZDRkMWI5MmY2MTdjNmVlNDIzMWM2N2I2MWU1NjVhNGUyYzRhN2RkMTFiNDEifQ"
+        },
         {
           "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/ApiMetricsFilter.java#L17-L54",
           "version": "repo-lines-v1:sha256:ae6abd1759bfbee6ef15b1c248cb1e1dccdbb7f0dfb98a02f21ad33918a35dd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZmExZTlmNDQ5NDlmYTg5YTNiNDJiMDQ5MmRkYmRmZmEyZWI3NjQ4NDhkMzU3NzhjOWZiNTNjMjA3ZWJkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5NTIyNDY3ZjhjOWZhN2U0MzI0Mzg1NDhlYmVlMTRlNzMzY2JiODdjMjg0YTFlNTllMGIyYjM3YTFlM2VmMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
@@ -85,18 +89,18 @@
       "statement": "Frontend Nitro routes that redirect back to the referrer validate the target with getSameOriginUrl to prevent open redirects.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/server/api/feedback.post.ts#L11-L22",
+          "resource": "repo://frontend/src/server/api/feedback.post.ts#L5-L16",
           "version": "repo-lines-v1:sha256:95df8e3533db2aa49c80a06511ac9c7c76107f899e97dbe1ef26c8dead07a68d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNTc0YzMxZDBiNzE1NzI5ZDE1ZjhkYzQxNzNhNmIwZWY0ODZiNDgwNTM2Yzc0N2VmMjRkYThlNmFhNzhlZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4Mzg5Mzk0ZTkwNTE4ZjJkMDg5NjRjOWM4YWYzMTlhNTI4ZDU0MTRlODZkZmIyMGVhMjFhYzQ3MGYwNTQ5YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzY2QzZmQ2NTBhZWM5ZDg4YWI4MzE5M2ZiYTlhOWY4NDM4YmNlOTc4NjNkYzI5OTYzYWUxYjVkNGU4NGNiMWMifQ"
         },
         {
           "resource": "repo://frontend/src/server/utils/sameOriginUrl.ts",
-          "version": "repo-file-v1:sha256:0dae45b5ebe2f8b99190f1deef68784e5d27e04bd4d42d4f7997721e46094dbb"
+          "version": "repo-file-v1:sha256:c63608c6641ddab0e673ebbce741eda4bc2de0a6ef2375e96c94f717c1e2c6e1"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

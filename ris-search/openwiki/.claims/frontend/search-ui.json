@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:de91b447d8d366f76883444e45682713206b19161e1c6dcb3d12afbd57dafd73",
+  "pageVersion": "sha256:b9ce61d1615b743e3c344eb32eed83dada3075436ab4fbff790536ad92f285cf",
   "claims": [
     {
       "id": "claim_65dcc4a9b3db44138d2bbecc512d0497",
       "statement": "Simple search state is derived entirely from route query parameters with defaults, and changes are applied through navigateToSearch, which merges parameters and navigates.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/composables/useSimpleSearchRouteParams.ts#L13-L160",
-          "version": "repo-lines-v1:sha256:aa63a43ffa7b1989e4b724582f93a20aa510468081a24af2d7939257d0ae5dfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxZjJlOGEwZTM2MDIxOGMxOTE4NDliODM3MzE1Y2QwMGYzYjZjNTNhZDY0OTFhMzdhZTgyYzFjYjE3NmM1ZGVjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NGU0MjA4Y2Q2ZmZiOGM0YTM1NDdiMmY1NGFkYTE5OTc4YzNmMzY1ZTc4Zjk1MDJlZjUxNDVjZGQyYWE4NTQzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5ZGQ0OTM0NDZlMzgxOWU1OTA3YzM4MWY5MDBmODU3NGMzMmE3YWJiZWY4MmExZTlhYzY5MjRhNzhlNjNlMGY4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNWRhYWQ5NGFiZTRlYjljNTc1OTBmZTk4ZDhmZmY0NzY0N2M5OTI0MThjNGQ1ZTkyMmU5YTA3MjIwZGEyZjExIn0"
+          "resource": "repo://frontend/src/composables/useSimpleSearchRouteParams.ts",
+          "version": "repo-file-v1:sha256:88f39385c4846684d1cce5c1bdd72aefb3407e63cded99b6b22df65f5e352a11"
         }
       ]
     },
     {
       "id": "claim_dd262a7b0ce14f19b968885e057746bf",
-      "statement": "useSimpleSearch selects the endpoint per document kind (/v1/rechtsprechung, /v1/legislation, /v1/literature, /v1/administrative-directive, otherwise /v1/document), adds typeGroup and court only for case law, and always sends mostRelevantOn=today for All and Norm searches.",
+      "statement": "useSimpleSearch selects the endpoint per document kind (/v1/rechtsprechung, /v1/legislation, /v1/literaturnachweise, /v1/administrative-directive, otherwise /v1/document), adds typeGroup and court only for case law, and always sends mostRelevantOn=today for All and Norm searches.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/composables/useSimpleSearch.ts#L42-L113",
-          "version": "repo-lines-v1:sha256:d00fcfde1b356e46d6d8371c656791599f32bedf5bdc07f739290013d6f14b45:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNzk4ODgzMjI2ODZmNjRlNDNkOWQ4ZmQ1OTFhMmRhZGUxMGY1OGZkOWFjZDRmY2ZlNDU1MGFlNTZmZDZjMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YmJmMzQyYmY4M2NjZDhlMzI4MDQ1MjI3YmQwM2I2Y2UyZDc0NzM3ZDJjODJmNTc3MzQ5MGE1YThiMjBjNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZWVmYzczMzI3MDI1ODllMDNiNzg2NDdmNjVmNDdlMjNhNTJlMWVkOTE3ZTA5OGE5OTJmYjlmMWI2NTRhZjAifQ"
+          "resource": "repo://frontend/src/composables/useSimpleSearch.ts#L50-L104",
+          "version": "repo-lines-v1:sha256:912ec03b0dd0a2dc5bf5c7e410345ed05454565aded2dbcb2f6af5e0f43b6765:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMDMzZDUxNzQxNDkxNDQ0OTAwY2Y0ZjdhZTc5YzBjMGY3OGViMTJmZjRhZDg0ZTcxNDE2YThhYzljYjFhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiNjg3NGFkYTE2Mjk2MmMwNWMwZjdkN2I1OThlMWEzN2NkOGEyNzI3MWU4YTYyODEwYjUwZTkwZTJlODgxZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMGQxODhjMDkyMGFmYTJiMmViNGFhM2VmNjA1NWM2ZmQ1MjFjM2MwOTQyYjJkYzFhNGEzNjY2MWMwYjU3ZmIifQ"
         }
       ]
     },
@@ -27,12 +27,12 @@
       "statement": "Search requests are created with watch and immediate disabled; the search pages run them once on load and again whenever the route query changes.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/composables/useSimpleSearch.ts#L115-L126",
-          "version": "repo-lines-v1:sha256:7bf2e35cef6647b9fdc2313bd60f72c4cb293696baaecd4640a966176d4417ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZjQ3ZWJkYjZmNzA2ZGMwMjMwYzJmNzViYmU4YzhjNTA2ZTg4ZjY0ODg5YWM2M2VmMTMzOTI1NGY2Nzc5YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MzA3MWVmNTU0NDIyN2FiMzQzYWI5ZjZjYTJkNmQ4NjhhMGUxNzUzYmM5NGMwOWQ4Nzk4ODYzMWE0MjczMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0YjMwM2E3ZmFmZDljYWNjMDkyNjUzYTc3NmExZTg4NThhZTY0ZTZjMWFlM2IyMjU3MmM2Yjg2ZjQzZDJlZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzMGM1OGE5MTcwNWFhODYzZTdmZDIzOTJkZGE0ZGNhYzM0YjQwODQ0ZjQ2NzgxZGNjOWI2M2VlYTM3ZmRjMmUifQ"
+          "resource": "repo://frontend/src/composables/useSimpleSearch.ts#L106-L115",
+          "version": "repo-lines-v1:sha256:0adb93bfaeb9c75ee73015a03bad1a10ccd65f21dcd72650fb81ec3d2dbdf425:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZTJlY2JjZGE5Mzk2MGQ1YjlhNjkzY2Y3ZWJmNzExNTE3MjhlM2RkYTRkMzBmMmE2NmMwYzgwNGEwMTk5Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZGY1OTVkNDE2MTdjZWIxOGQ4MTExMGExNjQ5MTZkZWU5NTkxYjY1MjkzYTVhNmM2MjlkZjhmODJmMWNlNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0YjMwM2E3ZmFmZDljYWNjMDkyNjUzYTc3NmExZTg4NThhZTY0ZTZjMWFlM2IyMjU3MmM2Yjg2ZjQzZDJlZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4ODY0ZDFjOThiMmYyYWYwMWM1NWYyMWNlMjNhNWI5MmM4OGRhMjkyNjE4M2I4YTFhYmY5ODFiODcwY2Q3MjIifQ"
         },
         {
-          "resource": "repo://frontend/src/pages/erweiterte-suche/index.vue#L179-L188",
-          "version": "repo-lines-v1:sha256:c08a7f09835334106c32fa4a84c942571184974b0771321d6cffd761f255ac0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OTBiYjZkMDI0NjI4MWI1ZmFmZTgwMDhhZTI1MDI2Y2FiZDNlY2M4NGVjZDhhYmZkNDcxODFkYWMzYWYzOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNjBiODcyMmYwNjYxNzk4YjJjNjU2NTMwZmZmOTBmZDhiMzRmNjgxNGEyNmRlMzIyMDNmNjBjZmU2NzA0ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1N2ZlNzBhY2ZmYzhiMDA2MmUzZDc2NjJjZTVlMjFiNGJmNjEzNzlhNjE4MmIwY2M4NjE0ZjZlNzk2MzBmOWEifQ"
+          "resource": "repo://frontend/src/pages/erweiterte-suche/index.vue#L140-L149",
+          "version": "repo-lines-v1:sha256:c08a7f09835334106c32fa4a84c942571184974b0771321d6cffd761f255ac0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OTBiYjZkMDI0NjI4MWI1ZmFmZTgwMDhhZTI1MDI2Y2FiZDNlY2M4NGVjZDhhYmZkNDcxODFkYWMzYWYzOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTY3ZWMxZWQzODM2ZjhlYjE3YWZmMTcyYjViZmVmN2RlNjA0ODVhNDM5YzZjYTExYzU5MWUxNzU1NzM5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMjY1MjE3NjVhNmMyNGMyYjE1ZTljZmQ4NTdiZTBlYjdiYjU3ZTIwNTg2MzhiZTdiNjk5MzdhNTJiMTE4YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1N2ZlNzBhY2ZmYzhiMDA2MmUzZDc2NjJjZTVlMjFiNGJmNjEzNzlhNjE4MmIwY2M4NjE0ZjZlNzk2MzBmOWEifQ"
         }
       ]
     },
@@ -41,7 +41,7 @@
       "statement": "When a result page is empty but totalItems is positive, the search page replaces the route with the last page that has results.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/pages/erweiterte-suche/index.vue#L190-L208",
+          "resource": "repo://frontend/src/pages/erweiterte-suche/index.vue#L151-L169",
           "version": "repo-lines-v1:sha256:85eedea365b930ecc2dd925c6f27d8b10e91dcb2395aebc6cbcef96c2a96808f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOWI4NDNlZjRhODE5ZjRlZTEyYjc2YjBjMGViNzI5MDQwNmM0YTdhNTYzOGM3OGZjMmMwNTNkMTQwNjdjZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5YjgzNjYzOTMyOGZmYmRlMGQ3MDMwNGE3MTc1YjVjNTBkOWE2YTg5MmI5MTM1NjhkMDM5YjIzNzBmMTZmYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwYWE2MTVkMDkwNGZlOTQ2NTlkNjk1MTMzNWY3MTFkNTBlODQ1MmNiMDRlOGExZjI5ZDZiYWQ4MWY1ZTllZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NWI3ZmJlMzgwZGFkZjRmN2RmODY4ZWI4Mzc3OGIxYWYwNzAwY2U1M2VkN2Y4MzU2MDJjNTE2YmY5NDMyOTUifQ"
         }
       ]
@@ -51,8 +51,8 @@
       "statement": "useSearchLoadingIndicator restarts Nuxt's global loading indicator after page:loading:end while the search is pending and finishes it when the search completes, because query-only navigations do not re-create the page.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/composables/useSearchLoadingIndicator.ts#L1-L40",
-          "version": "repo-lines-v1:sha256:bd85212ed83775c7c606677babed6ac050e94702bfa8c3d58732bb5e777fe1dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZGM0ODVjZmZlMDE4MTJhZjI0MzE3ZjJhM2I4MzY4OWMzYzc1NTE1NTA4NGY1OGNhMjk4MTFkY2VhZjc4M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0YzNmOTQyNmI3MTFmODk3YWE3ZmU3MGM5ODc4MmJjZDVhMmNkOTFiNmM3NzZiNzYwMGMyYzM3N2ZiOWIyYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://frontend/src/composables/useSearchLoadingIndicator.ts",
+          "version": "repo-file-v1:sha256:0c54e1713933a42c9ef2a8105a7227012726e60ac0aaaa0b4de4b3ede247cf94"
         }
       ]
     },
@@ -61,8 +61,8 @@
       "statement": "The court filter fetches /v1/rechtsprechung/courts on demand with an optional prefix.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/components/search/CourtFilter.vue#L31-L40",
-          "version": "repo-lines-v1:sha256:2258c18069545999f5b171a0ca939f5c2425c09e8c35a8d999d37a2251596d5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwZjU1ZDY5OTU2NjQyODE0Y2M2YjRlZjFmZTJhNDlhN2NkYTUwNmZlYzRmNGRkYzMxNWU2Njk3OWNlNjgxMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZWUwZDExYzdmZjkwYzA4ZGEwZWUwOWQwNjBiYjAzMjFjOTI2YWZjZTFhYzUyMTBkNGFlYmVkNzJkZDJjMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0M2M1ZWM3NGJiOWFkMTBmOGZjNDhjZDIwZmEzMzAxZDEyMjNhY2Y3MTI4OTg1ZWY3NjQ0ODY1Y2RkMmRkMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMTI5YzI3MzUyYjQ5NTU0OGIwNzFhZTM0YWI5MDgxMTcyODczNDI4ZjZmODdmNTRiNTgwZTUxNTNjOWFhMDIifQ"
+          "resource": "repo://frontend/src/components/search/CourtFilter.vue#L25-L40",
+          "version": "repo-lines-v1:sha256:b71c96b9a6d7882e60ad11911edd37bcf303d8e955a2bfb8fadda17e11a5962e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZGIxYjA0N2E0YzE4OTZhZGU3MDI2MjhlMjE0YWVlMGRhOWYxNjFmOTg1ODhlZDY2ZmFmYmI2YjVjMzU0NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ODZhZmNiNmEyYTk5ZDJiYTE1MjY4ZTlkODVhOWQ1ZWM1NGFkMjE3MjYzMTVjNzhlMzkxNDBkMjJhODkzN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZmNlNTFmNzYzOTM0NGM0NGMxNjk1NWFkZGM0YjNlMWE1Yjg0YmI5NzUzNGI0ZWNmMzUzOGRkNzg4MjhjMzgifQ"
         }
       ]
     },
@@ -71,14 +71,28 @@
       "statement": "Search tracking sends search_submitted events only for non-empty queries that differ in query or document kind from the current search.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/composables/useSearchTracking.ts#L19-L48",
-          "version": "repo-lines-v1:sha256:d73f8478e49d19b4bd025578bbc37ab7d24f50e0fa9376c8df24a837e044bbba:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MWJlZDZkMGNlYjk3MTFhNWVlZjUzNDcyMmI0ZTM1ZjQzYjc3NzI3ZGQ1ZGI0MjA4OTdjMDA1M2NiMWE1NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MDE5MjdjZjA4NTI4ZmFlZGVmNTQ5NDBkYzNmMjRiZTJkZWQ1ZjA2ODU4NjUwOGY0MDVmMDY3ZjA1OTRiYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://frontend/src/composables/useSearchTracking.ts#L19-L45",
+          "version": "repo-lines-v1:sha256:9c7d408e9b56dbeee536351bc47a3252c810e02e14df39231f319a5448188570:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MWJlZDZkMGNlYjk3MTFhNWVlZjUzNDcyMmI0ZTM1ZjQzYjc3NzI3ZGQ1ZGI0MjA4OTdjMDA1M2NiMWE1NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYTBhYWNmYWQ4N2M2YTk4Y2YyYTdjNjNiYWMyMDYzNTkzZDYzOTU5ZTA1M2JjODFlMTA4OWNhYjZkYjliOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwMmNhMGRjYjJlMTQxYmExNDQ4MDJkMDQ4YWE0YThmNGQ3MTA2NDliOTlhOTYyOTczMWUyOGFhZGZhOGM1MjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ab9a7427fac42328f3cfc666b7cbb20",
+      "statement": "Search result highlights are sanitized with processSnippet and the search snippet allowlist before being rendered.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/components/search/NormSearchResult.vue#L95-L110",
+          "version": "repo-lines-v1:sha256:b9b0cd2d444bd39402544bc81a0d2880590dbbf590d8f1998bd7bb0d2475f748:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYWNlNjU5NmM2OTliMTk3ZWFhZTA4YzUzN2RiYjQ0YjZiM2Y1ZDllZWI3MGExODU0OTU1ZmQ4NDUzNzUxODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyN2UwZmZjMjAxM2Y0ODkxZTNlZDFiMzg4ZjllNzU1MWYzMDdkNjg0OWNjYWYwNTBmNTRlODRjZTQxYTlhNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1ZmM0YWE1MmY1YWMyYWU4NTMzYTMzMDFmNDlkMjY5YWE2NTBhYTBlODNjZGYwMzMxZmFlODljNDZjNTg4YTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlZjAyNGRkNWFjYzMzOWI2ZDdhMzE3NGYxYTRlM2QwMjE1NjA2ZTE4MmM3ZGIwMWMxYTVlZTA1YzU4Y2QyNjQifQ"
+        },
+        {
+          "resource": "repo://frontend/src/utils/search/searchResults.ts#L1-L27",
+          "version": "repo-lines-v1:sha256:a3276d50cfe6f5daeac98b6b5328fa13549591602f8eb9344479dd074fdd9a3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NzI2YWE1NDdmNTRjMmRkNzcwMTNhNzg0NDA5OGIwYTk1NzgwMzA0MTg4YTRjZGY1NjAyY2Y3OWJkZTA0Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMmQ3ZDBhNjUwNzcxYjRiNzE4OTEzNzU1MWMyOGFjMjIxOGVjYzJlYjMzMzQ0NDBlMDhmYTZkYTA0Yzk0NTYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

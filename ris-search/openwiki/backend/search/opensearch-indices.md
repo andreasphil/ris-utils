@@ -5,7 +5,7 @@ description: How the backend sets up OpenSearch. Covers index templates and the 
 tags: [backend, opensearch, schema, index-templates, analyzer, aliases, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-17T11:56:40.897Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-6e2282208997e96c7910f678
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/opensearch/OpensearchRetryConfiguration.java
@@ -15,19 +15,27 @@ sources:
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/opensearch/RestClientConfig.java
   - id: openwiki-source-f3296d5c6890a560f62108a2
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/opensearch/RestClientConfigDev.java
+  - id: openwiki-source-3202bac2e8a56d349113e758
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/Literature.java
+  - id: openwiki-source-3a26176b2d048dd25e519a1b
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/SortableField.java
   - id: openwiki-source-b1697ef32dc92aa39c778fa2
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/StatisticsService.java
   - id: openwiki-source-b895ba72b0dfc628a20f2ed5
     resource: repo://backend/src/main/resources/openSearch/case_law_index_template.json
   - id: openwiki-source-20fa505727dbb95b4207fa79
     resource: repo://backend/src/main/resources/openSearch/german_analyzer_template.json
+  - id: openwiki-source-c6bd56e3b1c24254c227eb93
+    resource: repo://backend/src/main/resources/openSearch/literature_index_template.json
   - id: openwiki-source-bd4ab68398fb8c47f46d8562
     resource: repo://backend/src/main/resources/openSearch/norms_index_template.json
   - id: openwiki-source-fc0e281e9b8b8f4e55436527
     resource: repo://backend/src/main/resources/openSearch/README.md
+  - id: openwiki-source-4ce583714d3c139eb05f7e64
+    resource: repo://doc/adr/0031-prefix-opensearch-fields-by-document-kind.md
   - id: openwiki-source-3fffdcbda23c7b5c38cbad7d
     resource: repo://doc/readme/opensearch-index-swap.md
-generated: { by: "claude-code", at: "2026-11-17T11:56:40.897Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # OpenSearch indices and schema
@@ -71,9 +79,21 @@ The thesaurus synonyms are generated from a stakeholder-provided XML file with `
 
 ## Field aliases
 
-Besides the real fields, the templates declare `"type": "alias"` fields. These are the short and German field codes that advanced-search users type: `AZ` → `file_numbers`, `DATUM`/`DAT` → decision or sort date, `KU` → `official_short_title`, `TP` → article `text`, `DOKUMENTNUMMER`, and so on. The case law template alone has about 200. They cost nothing at index time and make up the public query vocabulary, so treat renaming or removing one as a breaking API change.
+Besides the real fields, the templates declare `"type": "alias"` fields. These are the short and German field codes that advanced-search users type: `AZ` → `file_numbers`, `DATUM`/`DAT` → decision or sort date, `KU` → `official_short_title`, `TP` → article `text`, `DOKUMENTNUMMER`, and so on. The case law template alone has about 200. The literature template now has more than 100, each in upper and lower case (`HAUPTTITEL`/`haupttitel`, `DNR`/`dnr`, `NORM`/`norm`, `VERF`/`verf`, …) plus single-letter shortcuts (`t` → `main_title`, `v` → `authors`, `n` → `norm_references`, `fu` → `dependent_references`). They cost nothing at index time and make up the public query vocabulary, so treat renaming or removing one as a breaking API change.
 
-The norms template excludes `article_texts`, `article_names` and `article_fingerprints` from `_source`. They can be searched but are never returned.
+`DATUM` exists in every template and points at the kind's main date (decision date, first publication date, …). The sort code relies on it as the shared default date field.
+
+The norms template excludes `article_texts`, `article_names` and `article_fingerprints` from `_source`. They can be searched but are never returned. It also has `standangabe` and `stand_der_dokumentarischen_bearbeitung` as German-analyzed text, filled from the work-level metadata.
+
+Keyword subfields: fields that need exact matches or sorting carry a `keyword` subfield. In the literature template these are `document_number`, `main_title` and `documentary_title`, which simple search uses for its targeted boosts (see [Simple search](simple-search.md)).
+
+## Sortable fields
+
+Each entity in `models/opensearch/` declares the fields it can be sorted by as an enum implementing `SortableField` (for example `Literature.SortableFields` with `DATUM` and `DOCUMENT_NUMBER` → `document_number.keyword`). Only keyword and date fields belong there, because sorting on analyzed text fails in OpenSearch. The API sort parameters map their accepted names onto these enums, so a sort can only point at a field of the matching index.
+
+## Field naming (ADR 0031)
+
+Index fields still mix English and German, and no template uses a prefixed field yet. ADR 0031 decides that fields get German names with a prefix for the document kind: `r_` (Rechtsprechung), `n_` (Normen), `l_` (Literatur), `v_` (Verwaltungsvorschriften), for example `r_dokumenttyp`. Without the prefix, fields of the same name in different kinds would merge in the `documents` alias and share one mapping and boost. New fields follow the rule; existing fields are renamed index by index with a reindex (see below). The advanced-search codes such as `DATUM` or `NORM` stay unprefixed aliases; the ADR argues they cannot collide because advanced search queries one index at a time, although the all-kinds `/v1/document/lucene-search` endpoint does query the `documents` alias.
 
 ## Index swap (schema changes)
 

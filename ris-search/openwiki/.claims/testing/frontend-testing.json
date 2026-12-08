@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fb46ec7ff7153a273d14206062ba1de503055a0e889c303211a75da80fce4a97",
+  "pageVersion": "sha256:a99b3d6262072982cd3acf3d1b3784ff6951040dbc4c897b92210b79a1fbc449",
   "claims": [
     {
       "id": "claim_5b99df44c9234df6af83397abedfa769",
@@ -21,7 +21,7 @@
           "version": "repo-lines-v1:sha256:4261e42a8488508fd9bf4cdb22314b57a63059ffefb477d2683b2492d97715c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JhYjIxNzZjNjI0MzQ3MzJlYWE2NWZlNmQ5YTQ2OTViOGU4Yzc0ZGJlMDFmN2Y1NGUyMDZiYmU0NDI4YTQ5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDYwZWM3OGJlNmFhOGI4NmY4ZTk0MjQwY2U1YzgyNzZmNzQyMTJhZDgwMmFiMDVlZTNiZjQ3ZmIxYjJiNDMyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk2ZGQwNTY4ZTE0NjAwZmUwYTdlNDk1ZWM4MDRhZTBlZTBmMTBjM2U5ZTc3MGQ2NzQwZTI3Y2M2YmYwMjA5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://frontend/vitest.config.ts#L32-L55",
+          "resource": "repo://frontend/vitest.config.ts#L33-L56",
           "version": "repo-lines-v1:sha256:3aaa88b93fcf273de554d082f4383142c470bd3f7b94b2e813b3d94c8a3561d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NjBmOTExMGM0NmI5NTIwYmY1MDFkNGYxYjA2NmU1MTdmYTQyMjI3YjllMzAyMDUxOTZjNzU4NDMyMzM2ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MWZhOTJjNTJmYzA4Y2UwZDMyM2VhNmI4ODk4YzcyMWJhNzg4ODQ5ZWJiYzg2MjljYTE3M2ViYmU0MTZiNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiM2YzMGQ2MWJmNWFlY2VkNDBmZTZmMzkzMmEyM2E1MGZmNmEzYTc4NmM0MWNmMjI1OGI5MGU2OTJhYjJlN2QifQ"
         }
       ]
@@ -41,8 +41,8 @@
       "statement": "E2E fixtures expose isMobileTest, derived from the project name being mobile, and privateFeaturesEnabled, derived from NUXT_PUBLIC_PRIVATE_FEATURES_ENABLED.",
       "evidence": [
         {
-          "resource": "repo://frontend/e2e/utils/fixtures.ts#L4-L27",
-          "version": "repo-lines-v1:sha256:f9ccfd41a8fb99c6bfee2d464fcc6695498ac0258e50c8900622e2f99dd8999b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNWFmY2Q4NzNmYzgzMjRiMmY0MjliOTUzMWUyMWU1YjlkZWI4MTkyYzU3MmQzODNjZGVmYWVjMDNjMGNkNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwY2M5ZDU5Nzk5OTI5ZWQ1YmViNWRjMzJmYzk0N2I2NWViZjk2YTI4NmZjZGNkYjlkMjU3Yjk3NzlkZmFjMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YzJkMGZhMGEzNTUyMWQ1MWY0NjhjOGJkYWQ4OGNiOGU0NjAxODQwMDc4MWFiMTA5MDRkNTI5YTg5YTU5NWUifQ"
+          "resource": "repo://frontend/e2e/utils/fixtures.ts#L4-L24",
+          "version": "repo-lines-v1:sha256:f419256a39a6c69384b95d5f85f44531d650a8465cfed3032430c97c73bd931b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNWFmY2Q4NzNmYzgzMjRiMmY0MjliOTUzMWUyMWU1YjlkZWI4MTkyYzU3MmQzODNjZGVmYWVjMDNjMGNkNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MzQyZmVkM2VhYTlkZjA1NGQzNTU3ODUyZWY1YzBhYzE0OWRjOGIxOTlhYWM5ZGYwMzM1MWMzZGU0NzE2YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwY2M5ZDU5Nzk5OTI5ZWQ1YmViNWRjMzJmYzk0N2I2NWViZjk2YTI4NmZjZGNkYjlkMjU3Yjk3NzlkZmFjMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMWEwZGQyNGRlYTQwYTgxZjM1Njg0MTJjZjVjNjhhODRiNTQyNmNlZTkwMjAxZDk3NzI5YTA5NmI0MWY1OTIifQ"
         }
       ]
     },
@@ -61,8 +61,8 @@
       "statement": "Accessibility E2E tests scan pages with axe via AxeBuilder.",
       "evidence": [
         {
-          "resource": "repo://frontend/e2e/accessibility.spec.ts#L1-L160",
-          "version": "repo-lines-v1:sha256:1211889cc6bbe3e4030a8b3bd8872d7b771c0327aa7b740942365908a2a2605c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MGNiYjM1ODM5NjFkYzFkYWQ3NGFjMDY2YTlkNTAxOWFlMTEyYjAzMDdlODgxZGEwMWNmZmI2ZGJlM2MzZTIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMWViZDRjN2U1YjA1MWU3ZWM2MjZhM2MxN2VhN2M5NTExMzcwYzIwM2M0YWNmMzZkMTAwYTVmYjYzNGRjMmQxIn0"
+          "resource": "repo://frontend/e2e/accessibility.spec.ts#L1-L157",
+          "version": "repo-lines-v1:sha256:f3de044df7c0d219e1e201a702860bd0b616dc5ea0939516eb7824fd6173f68c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTU3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MGNiYjM1ODM5NjFkYzFkYWQ3NGFjMDY2YTlkNTAxOWFlMTEyYjAzMDdlODgxZGEwMWNmZmI2ZGJlM2MzZTIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMWViZDRjN2U1YjA1MWU3ZWM2MjZhM2MxN2VhN2M5NTExMzcwYzIwM2M0YWNmMzZkMTAwYTVmYjYzNGRjMmQxIn0"
         }
       ]
     },
@@ -75,10 +75,20 @@
           "version": "repo-lines-v1:sha256:01fb3409c9b3119b2eedcc8c6111012a7b64be97d5e8c0bf14f97b9e9e47f7b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MDE5ZWU1YTJiMGEwODQxMGQ3MGI1YjRlMTFhMzkxOTZlMDQyYjQ5ZTlhNWFiNzUyMjhkZTQwYjEyN2QzZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZTliNGU4NDM5OWY0MzJkNjQ0NzRkMWU0YjdiNmIzOTUwNzA5ZmRlNjEzY2UwZGExZDdlZjE2MjAxOGY1YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNGRiNmZjZGM5YmI3OWY0NTU0YTU0YTdmNjYzZTQyZWM0OWI2OWYzYTg5YWRkMzJhYjY3NTQ0NTc5MTU5YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwNDk3NGIxNTdlZmJiOWY1NWQ0ZWJkNzU1OTBiZTAyNmE5YWQ0OTZmNTFmYmRlN2RiMWY3YWRlZWU4ZWU4MDYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_34e9cac9ff964f9884ad042866627ea4",
+      "statement": "The error page E2E spec stubs each document kind's HTML request with a 404 and expects the not-found page after opening the document from search results.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/e2e/errorPage.spec.ts",
+          "version": "repo-file-v1:sha256:371a67e9ade823693e6bb69aae41b68c635d89a5d843e82f342774164e8427bb"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

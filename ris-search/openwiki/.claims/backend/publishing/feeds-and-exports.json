@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bf5b9100c32a5f4af296aa1fad583ff90db75b0b273746612e91118c17bb8b98",
+  "pageVersion": "sha256:9166a87db5fa58ef45fa4ac66850919eef86708a71e1a6451ea07c7857f07244",
   "claims": [
     {
       "id": "claim_70e96077abed4224aaddaec8ecd0cd77",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/config/sitemap.ts",
-          "version": "repo-file-v1:sha256:8e7ed1fbec22cdb832aa30fa33ca49b3b114c74fc141c40ea68a577a6b835ef5"
+          "version": "repo-file-v1:sha256:82cc44bf32943ffc957096b870d686228478e14fec84eba993e0ff5798ecd887"
         }
       ]
     },
@@ -79,10 +79,38 @@
           "version": "repo-lines-v1:sha256:01eae2991a344d246b3c47191c7c720f85337ded3f66260b3a92a50add377ec7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZmYxZDNkM2EzOTEzNDI5ZWE5NDM5NWMxNzQ0ZmJmNjA1MjkxZWRkN2YyMzJmYTA1MjIwMjFhYTA1ZjExYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5Nzg2NGRmNzg1ZDA2ZmM5YzRhMWQxMzY2M2ZiYWRiZGQ2NjhiNzM3ZWIxZmM5NGQ5Y2RkYWUwYWRiZjcwZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhMTQ4YTgwZjU5MmNlYjJiMDM5MzdmNjA2NTY2ZDQ4YTQ3MWM2YzdkNDg2ODk5NGYxNTk3NWMyOTA3M2UwMTcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_3b2445c241f54904a95f1ce86803a458",
+      "statement": "Case law sitemaps are served and stored under the rechtsprechung segment (/v1/sitemaps/rechtsprechung/...), defined consistently in ApiConfig, DocumentKind and the frontend sitemap config.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ApiConfig.java#L55-L60",
+          "version": "repo-lines-v1:sha256:1703a1e326e065283bed38d880bb0cdfbfc952be513c3a4c65de214270c7f709:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTYzNWNjMjZlNzYyYWIyODlmY2IyZjI1YzY3Yzc4MGQyZGE2N2NhZWVmZGM2MDUzYzQ4YTliMWQ2MGU2YzVlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY3NmNiMjAwNTJmMmI1YWIwNzc3ZDA5MmRhZDc0OWYzNTU5YzBmZTIzNjM1MjYyZDRkMTVhM2M4MjZjNTgxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmE3YTU0YzNiMmY3ZTU0NGUyZmFlODU0ODMwNDMxZGE2Y2M1MGRkM2NiM2FkMWZlNzM3NDk1MmZhYWNhNmFhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUxNDE2N2VlMjk4ODQ1MTE0OGQ3NGNmOGE1OGRlMDFkOGMxZmNlZDUzNmMwZjlmNmJiOWFkZTEzODUzYzRjMCJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/DocumentKind.java",
+          "version": "repo-file-v1:sha256:227e450d4e7715be90ce0f7c3c3b8a44afbd581adde90a8376f00f52d8c3a6fc"
+        },
+        {
+          "resource": "repo://frontend/config/sitemap.ts",
+          "version": "repo-file-v1:sha256:82cc44bf32943ffc957096b870d686228478e14fec84eba993e0ff5798ecd887"
+        }
+      ]
+    },
+    {
+      "id": "claim_91327c473ed443149b574c5678a566cf",
+      "statement": "Case law and literature bulk exports use a key filter that keeps XML files and attachments but excludes generated PDF and HTML renditions named after their document directory.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/BulkExportConfig.java#L36-L91",
+          "version": "repo-lines-v1:sha256:63b9ddfbfc88304d5620d123205eb5a1067f0aff084edd45925ba8ad00110588:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYjY2MzcwZDRjNzEwNTdmMWU0NjZkNDE1OTMxMGEzNTFjZGIyYzNhYjg1OWQ2Y2UwZWJmOWExNDM3MmRjNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyOTljNDIzOTM3YzZmODcyNjA1NGQ2MTdjNzliNmQ1NTMxZTg5ZGM0MzE2ZDg2MjYxOWExZDk3OWFiYmQ4YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YzljODdkZGQ5ODk5NTVkY2E2NzUzMDlhNjliNDgwNDg0N2YzODkzZTJjODQxNGRiOTNkYTRmMjVjYjlmN2IifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

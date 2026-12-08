@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:04bd21ea2292aceaa120fc5166b9275840ff5bb86c4f75db5114e50ec46a9ba8",
+  "pageVersion": "sha256:9b20eb8688f662e96ad351e6bb7b200c6e5f924243cbc463dca6437cab35d574",
   "claims": [
     {
       "id": "claim_f0d48bb82aa645118718bcafbcbff6da",
@@ -42,7 +42,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/staging-proxy/run.sh",
-          "version": "repo-file-v1:sha256:ce0aab8c3abebac2d9fb21e296668fe255590661fcb1e01e1a03697c6b85f653"
+          "version": "repo-file-v1:sha256:a827c5340d748caaf1312fc08adca60726807f5db8c268e621a046b933e08cf3"
         }
       ]
     },
@@ -69,6 +69,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

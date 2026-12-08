@@ -1,66 +1,60 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:253297077d78fa648c2399f0b1a6c95c0f64717a08dec9a6b745cb1c447c4ef2",
+  "pageVersion": "sha256:94a53fee212795b011c810c2ee36bc021ea528d2e3cbf1f6d7b42f09b3b0e4b4",
   "claims": [
     {
       "id": "claim_35c2d56fbfac415a9359e8eca8e111af",
-      "statement": "Literature and administrative directive detail pages, like case law, load JSON metadata and the .html rendition in parallel and throw createError on either failure.",
+      "statement": "Literature and administrative directive detail pages, like case law, load JSON metadata with useRisBackend and processed HTML with useDocumentHtml in parallel and throw createPageError on either failure; literature uses /v1/literaturnachweise.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/pages/literaturnachweise/%5BdocumentNumber%5D.vue#L19-L34",
-          "version": "repo-lines-v1:sha256:709f5d96f3c8eeedb3a70b589dee3ef135613d9ce49f8e8e78f0725b27a536cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMDI1MmYyZTQyNDRlNmU5YWJlYWNmOGIxMzBiNTM2ODAwYWMwMjRhNTY5MzU4MmUzNjg5NzAwODU3NTBjMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMmYwZTdiZDE4YjRiNTY2NmQzNzkwZThiZTc5MDUyOGU2NjY0MjYzM2MwNDNiYTk2ZDdhNjQ4Nzc4YWM5YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyNDM1NWQ3NDM4YTBjNjlhNGIyNTEyZWNhZDhkMDRmNTk3MTcxNjQzNTMxYTMwZGZhYTJmYzYxMTE0NDZlM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MjU0MjAzZDBkYjlhYTNmN2NmYTc1YWQwYTZkYzM2YjZlNzMyZDM2YTRkYWUzZGFmMTFkYzY5OGZhOTk1YzUifQ"
+          "resource": "repo://frontend/src/pages/literaturnachweise/%5BdocumentNumber%5D.vue#L17-L32",
+          "version": "repo-lines-v1:sha256:9b9b1e0d91b72fb9c1841c782aee6b7de3f8fd3afdd9b748e0f058701b440201:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZTY1NDA2YTU1NmYyYjQ2OGNjOGEzY2Y5NGM0OWQ2ZWQzMjRjOGQwNmRhZDhlZjY1Yzk0MjIwZmYzZTdkMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NTc4Zjk5NDYwNGMyMDg0ZDU3MDAwYzliM2I1OWI4ZDA5MmJlZDAxZDFkYTQ3ZTE5OGM3NDliODI4YWRlMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkZWZjZGJkM2QwMjk0MDkwNzNiMGJjMGI4N2Q3ODcwOThhODllZGUxMWE1MWRhZGYzZjhlYTUxNmJiYjc2NGQifQ"
         },
         {
-          "resource": "repo://frontend/src/pages/verwaltungsregelungen/%5BdocumentNumber%5D.vue#L19-L32",
-          "version": "repo-lines-v1:sha256:e4f646dfa5172e6b3f5fdc971d71e0f705e5c6ea0cf0ffb8946d16f081c0a25d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMDI1MmYyZTQyNDRlNmU5YWJlYWNmOGIxMzBiNTM2ODAwYWMwMjRhNTY5MzU4MmUzNjg5NzAwODU3NTBjMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMmYwZTdiZDE4YjRiNTY2NmQzNzkwZThiZTc5MDUyOGU2NjY0MjYzM2MwNDNiYTk2ZDdhNjQ4Nzc4YWM5YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4NzUzYzBhMDE2NmRmNDdmYTdiYzE3NzU1MGVlNTVkNDlmZjA5MjIwNGIwODZkZDM4NmM4ODAzZjE5YWRiZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyM2YxMjA1ODM0NDk5N2RiYjRmMDNlNDcyNjhjMDNlYmFiNzY3NmY0MDBjOTNmMjExNDI2ZmI2ZGJkZDQ1MjMifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_ad7f1fdac1ad4ba5b071658a0ab39833",
-      "statement": "parseDocument uses DOMParser in the browser and jsdom during SSR, wrapping HTML fragments in a div when no html/body tag is present.",
-      "evidence": [
-        {
-          "resource": "repo://frontend/src/utils/htmlParser.ts#L15-L28",
-          "version": "repo-lines-v1:sha256:5ddee8626016574e771d88c47081a6f08a9d14367809ea67e053cc3bf10e956d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNmE1MzBjODZiMjg1NmE1MzIzYWJjYzgzYmVhYWFlZWI3NjExYmQ2NjQ3YzRjNmI2ZDExMDcxNmU1M2YwOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3NzhhMmJlZjdhNzdmMThkMTY3MjBhZjBlZmNmZDcyYzgwYjVmZjAwZTJlY2M5OTkwOTAwMGI0ZmVjMmRiYmYifQ"
+          "resource": "repo://frontend/src/pages/verwaltungsregelungen/%5BdocumentNumber%5D.vue",
+          "version": "repo-file-v1:sha256:c7b06162127bf6fa5e3554f8acb6c99fc1e72ada0ad5fb4ba27d5512ea84f72c"
         }
       ]
     },
     {
       "id": "claim_b29f79a199e048bb9a7295db4f209f7e",
-      "statement": "useFetchNormContent loads the expression metadata, resolves the text/html encoding contentUrl, fetches and parses the HTML, and extracts heading, footnotes, table of contents and body in one server-side useAsyncData call.",
+      "statement": "useFetchNormContent loads the expression metadata, resolves the text/html encoding contentUrl, fetches the HTML and processes it with processHtml, taking out the Dokumentenkopf parts (titel, amtliche and nichtamtliche Fussnoten, besondererHinweis, inhaltsuebersicht) in one server-side useAsyncData call.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/composables/useFetchNormContent.ts#L216-L228",
-          "version": "repo-lines-v1:sha256:eb602020e43767345ed4cf552b45c9a288e045bf6d32ed0df4ddb0b62d6c9174:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5YmZkZDAxNWQ1YmU5OTdlYTljNjhmYzZhMTk1NjQwZjNhN2E5MzA5N2EwNWIwY2Y3MmMyMDFkZjBkMDc0MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NGVjYWFmZmM1NzA2NTBiOGZjY2JmZGU4ZThjMmRhZmI1N2ZmNDcyMGEzNTQ4YjkxNjcxNmZmOTdkY2RkOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2OWQ4NGU4YTIyMmJmMGFjYjVhMDcxMDJiMDU5YjVhNGQyNWM5ZDllYjVjMWQ3NzVmODMwOWU3MjdjNzkzODYifQ"
+          "resource": "repo://frontend/src/composables/useFetchNormContent.ts#L144-L156",
+          "version": "repo-lines-v1:sha256:53526b42edc6c78418a3d83feff756710c2352a2796a0caba141c3eab59d02f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5YmZkZDAxNWQ1YmU5OTdlYTljNjhmYzZhMTk1NjQwZjNhN2E5MzA5N2EwNWIwY2Y3MmMyMDFkZjBkMDc0MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZjQ3NDhjNDIwNzliYjljNjMyMWVjNWRmMjNiOTMyNTY4NGJmZmI0N2M5NzU3MWNiODM3YzA1ZWQyYTViYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://frontend/src/composables/useFetchNormContent.ts#L38-L79",
-          "version": "repo-lines-v1:sha256:585859d29eac2a9692fe0ae57b0cb8a6a7912b761eb9f6cc8efb4c136337bc7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZWE1ODdmZjFmODJjNDAxNzM3OGRiYjkxMmI4ZDk2NTliNGRlZTdiZjEwNjA2YzUxNGVhNTQzNjYyZjAzY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YjE1NWQyMmExMTc5YmMxMzlmZGEyOWRkMTIzMjQ2N2NmNmE1YWJiMGJjMDNjZTA4ZWU1YzVhYzRhZWMwZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYzIzNmZlNmI1MzcyNmQ0MTZmYWQ5ZTc4MGU1ZDg1MjU3NTM2NmI3NzViOGM0NjBhZjNhYjRjMGM3YmRjYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlY2M1MmQwZDMwMjE5MzExNWUxZGYyZjRmY2M3NDg4NTVlMjI5NTFmOTk3M2U1ZWQ4Y2NiNDE1Y2FhNGE4NzgifQ"
+          "resource": "repo://frontend/src/composables/useFetchNormContent.ts#L36-L94",
+          "version": "repo-lines-v1:sha256:f75e7a0af49aca8cb8bc6976665c4b701fae78e2fbb2cd7daf2aab44782c5453:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZGExNjc4M2JlMGRhMWFmYWQ4M2I3Y2RhZGI1ZGIxNzI1NTlkNzNjMTI1MmMxZmQ4MmM2OGM2NzFlNmVjNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwZDE0ZjVhNDY3OTAyNzMxZTZjMzRmMzRhYjgwNDBkNWE4YzdlMWE4Y2M0MGJmM2EyOTk2MmEzMDYzY2I1NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxYThkMDQxNjZmNzIyODhmNDgyMzJlMTg4MjI3NDE5ODgwYmZiYWQ5NjIyYTM2MzNlZTYzZDI0MzQ4YjRjMzUifQ"
         }
       ]
     },
     {
       "id": "claim_1cfac6dad34b4e4d9d67f570c2cd3f2a",
-      "statement": "The norm expression page rewrites backend Einzelnorm links to portal article routes and propagates the from query parameter on same-origin links; leaving the page during loading throws an AbortError instead of a server error.",
+      "statement": "The norm expression page rewrites backend Einzelnorm links to portal article routes via rewriteNormLink and propagates the from query parameter on same-origin links; leaving the page during loading throws a non-fatal AbortError instead of a page error.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/pages/gesetze/eli/%5Bjurisdiction%5D/%5Bagent%5D/%5Byear%5D/%5BnaturalIdentifier%5D/%5BpointInTime%5D/%5Bversion%5D/%5Blanguage%5D/index.vue#L25-L64",
-          "version": "repo-lines-v1:sha256:bce31bcd59458439de47f585047c854108c4813f070855cda27993fd39838c72:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTRhM2FlOGU1Y2FhYjVjNGU0OGJjNTE4YTNmOTYzMzdmZTUyNmNiNjA5Nzc4NTE4YmIzNDUwMjQ5MDNhMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjODhhMWIwNDE2MzIxMjFiMTI2NjBjOWY5YmIwNTViY2E0ZWNiMjdlYjU2YWE3MWZmMjkxNTBhOTYzN2EzZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYTk1OTkzMjVjNTFhMDAwOGVlYWU1ZWY1YmUxMTQwYjRmMjZlMzdmYWU3NmIxNzllOTAzOGNlMGFiZjVlOTgifQ"
+          "resource": "repo://frontend/src/pages/gesetze/eli/%5Bjurisdiction%5D/%5Bagent%5D/%5Byear%5D/%5BnaturalIdentifier%5D/%5BpointInTime%5D/%5Bversion%5D/%5Blanguage%5D/index.vue#L25-L47",
+          "version": "repo-lines-v1:sha256:10515cb47be377de84beb5ffb1b1794327e64c58e601d2f3e934323a0f2d2e58:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMmI5YjgxMDc1ZGZkNTQ1NTM3YTAyZWNjZDY2OGUwNzE3YzE5Zjk4MWQzNmU5M2Q2NDY1NzdiODA3ZWJlYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2NTQyYWIyZmU3MDM1ODRlM2Q1NjhiNGYzNWIzZTcxNmJkZWU5MTI5M2I3ZGI1YzU3YTRlOWE3MjZmY2I4YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmN2Y2YjdmNjZiMmRmYzk1ZTgxNmVjN2RiMTdmNGMxNDlkMWFhZjZlNmMzNmJjMzk2ZTY4OGRmZTIzYTFkMmIifQ"
+        },
+        {
+          "resource": "repo://frontend/src/utils/norm.ts#L105-L126",
+          "version": "repo-lines-v1:sha256:05f7754d940be6ba271977e25c28413e6e997c71fa16b5b70b6c9ed40ee9d3dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOWJiYTQ0YzZkNjE2N2RmMWY1Y2U2YTBjYWJmOWM1MDBiNGRjZmM0YjYzNDQ1NTI5ZWRlMDFhMmVhZDA0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMWYzZmRiZDg3MTU4YzdlOGMwMjY3NjZiZTVlOWUyZWI3YTE4OGRmOTdhZmIxZjQ2NGYwYzk1NjE5ZjEyNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjMDVmZjNkODIyNzI3MTdmNDk4Mjg3NjMzNTgzMjhkZmQxYjE2YzFiOTlmNTYxY2I1ZDQwYzU2MDllMGJjNDcifQ"
         }
       ]
     },
     {
       "id": "claim_c5b8615b1f32498cb14c8724bd93de22",
-      "statement": "The norm work route redirects to the most relevant expression of the work (first InForce expression, otherwise date-based) and returns 404 when the work has no expressions.",
+      "statement": "The norm work route redirects to the most relevant expression of the work and returns 404 when the work has no expressions.",
       "evidence": [
         {
           "resource": "repo://frontend/src/pages/gesetze/eli/%5Bjurisdiction%5D/%5Bagent%5D/%5Byear%5D/%5BnaturalIdentifier%5D/index.vue",
-          "version": "repo-file-v1:sha256:04934041bb981c31f0daed439d402316e4754bd063597d539ea5b3e42191ebe6"
+          "version": "repo-file-v1:sha256:2abd29ee6a22ce2cda3603bd258b5f49427fc07ab245347caeb205656f07cc13"
         },
         {
-          "resource": "repo://frontend/src/utils/norm.ts#L149-L165",
-          "version": "repo-lines-v1:sha256:19a0df3e2af3b6a2c4cbda247f78fa3fda6fea312e7b54251b53b821318b3ae6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMWY2OTg3OTNkYjUwNTdhMmNlODI3ZTAyODRhZjk2OWQ5ZWJjZDRjZWY3ODgwZmRiMGQ0NWZhYjNlYTkxNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMzJmZjQxYjc1MWRhOGU3ZGM5NzUyODUxMTExNDE4MjE2Mjg4YWU5ZjQzNzBjOTNiYjAzMDNjZWNmZDkxYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNzRiNzNmMDA0YjQzNGQ3ODlmZmI2NjI0ZjNjNWQzNjgxMWRlODYzNmU2OTc0NjEzNjI5ZjczZmQ4OGRjYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyMGJhNDQ2YjEzMzExN2FhYWNmMjdiMTIxY2NjNDFhM2IxNGY1NjE2Y2E0Y2FlYWM3ZDdkMDVjZjBkMThkYjEifQ"
+          "resource": "repo://frontend/src/utils/norm.ts#L149-L170",
+          "version": "repo-lines-v1:sha256:966f3755b4d3acbbb2e05026fb192a9060b7201376400a81e084b9135f034478:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMWY2OTg3OTNkYjUwNTdhMmNlODI3ZTAyODRhZjk2OWQ5ZWJjZDRjZWY3ODgwZmRiMGQ0NWZhYjNlYTkxNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNzRiNzNmMDA0YjQzNGQ3ODlmZmI2NjI0ZjNjNWQzNjgxMWRlODYzNmU2OTc0NjEzNjI5ZjczZmQ4OGRjYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZmUwNTYwM2ViY2M0YTI3OWRmMTcxZTgyNGMzMWJhMzBlNjIyZTcxYjBkZmFlZDIwM2M3NjM2M2E3YzUwYTAifQ"
         }
       ]
     },
@@ -79,8 +73,8 @@
       "statement": "The Zitierungen tab on case law pages is shown only when the private features flag is enabled.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/pages/gerichtsentscheidungen/%5BdocumentNumber%5D.vue#L49-L57",
-          "version": "repo-lines-v1:sha256:58c79f5c152cca205683f0737aba9712f80e85c1dfc80be56daf8b75ac45d9f6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRlNmYzMjBiZDk5ZjQ5YjJhNDBhNDZlZGUxZWRlZmFhZWU3ZWM3YTZjMGUxNjQ2YjRkNDc2ZWJhOTlhZGVjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY0NzU1ZTdiY2UyYzIzNjA1MzQxNTM0NzdmYTk0MWI0MDEyNmVjZmYwMDdkNDEyMjBjNzYxOGI0NzVkMzYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTZjM2JiY2E1NTM2MDcyMDdhY2MzMmZkNWM2ODZlNDFmMGQwOThmNTgyYmI5MDFmMWRkOTg1NGM1Mzc0N2Q3YyJ9"
+          "resource": "repo://frontend/src/pages/gerichtsentscheidungen/%5BdocumentNumber%5D.vue#L39-L67",
+          "version": "repo-lines-v1:sha256:9c163d2c3db147f094af4d85b69c73f361d65b43b1a14324c8e2788cd024f2dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZTZmMzIwYmQ5OWY0OWIyYTQwYTQ2ZWRlMWVkZWZhYWVlN2VjN2E2YzBlMTY0NmI0ZDQ3NmViYTk5YWRlYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYzQ3NTMyMThiNWUzNjBkMDY4MzFiMDQ0ZTY1ZGIyYjQ1N2JjNDVmZWZkZjk2MTRhYjRkNWZkZTQ0YmUzNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2ZDhhZTNjMzI3NGE5YjlmMzZkYzIwZmU5ZjNlMmRhMTk0MDUxOTgxNTMwZjY0NTcxMTVmZGUxZGViOTRhNWMifQ"
         }
       ]
     },
@@ -89,12 +83,12 @@
       "statement": "Case law Zitierungen are built from the API metadata lists rather than the document HTML, grouped into active case law, passive case law and passive literature (SLI before ULI), and formatted per citation type.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/pages/gerichtsentscheidungen/%5BdocumentNumber%5D.vue#L49-L53",
-          "version": "repo-lines-v1:sha256:7ddb3ed78edb6de013b40eac5eef6b370c13d72bb7ec8d709e0a66b6e83e2968:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRlNmYzMjBiZDk5ZjQ5YjJhNDBhNDZlZGUxZWRlZmFhZWU3ZWM3YTZjMGUxNjQ2YjRkNDc2ZWJhOTlhZGVjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY0NzU1ZTdiY2UyYzIzNjA1MzQxNTM0NzdmYTk0MWI0MDEyNmVjZmYwMDdkNDEyMjBjNzYxOGI0NzVkMzYxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE4ZTVjZGMzYzIyZmJjZWU2NTVjNjA0MjUwNTc3ZjBjYmM1Y2M3NjljYTFlYTU3MTUwOGNhYWFmOTYwYTBkNyJ9"
+          "resource": "repo://frontend/src/pages/gerichtsentscheidungen/%5BdocumentNumber%5D.vue#L39-L43",
+          "version": "repo-lines-v1:sha256:7ddb3ed78edb6de013b40eac5eef6b370c13d72bb7ec8d709e0a66b6e83e2968:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRlNmYzMjBiZDk5ZjQ5YjJhNDBhNDZlZGUxZWRlZmFhZWU3ZWM3YTZjMGUxNjQ2YjRkNDc2ZWJhOTlhZGVjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRjNDc1MzIxOGI1ZTM2MGQwNjgzMWIwNDRlNjVkYjJiNDU3YmM0NWZlZmRmOTYxNGFiNGQ1ZmRlNDRiZTM1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODcwZWZmZjY0NmI5YzRlNDAwNjZkNjE1YzZmZDI5NzhhM2M4ZTEzYTQzNjYxYmFjMGRiYjU4YWFiYjc3YWJlZiJ9"
         },
         {
-          "resource": "repo://frontend/src/utils/zitierungen.ts#L1-L147",
-          "version": "repo-lines-v1:sha256:18ea5bce113a589bf54f8cb9ed66991deb77ead4ddfc6d9dcfc033bade1a8341:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjMWI3ZjkwNzhlOWU0ZTFhNDlkYmQ5ODJmYmZiMWFlOWZlZTM1OTQ5YTY4YTU3YjdhYjVhODRhOWQ3MmUwNTJiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://frontend/src/utils/zitierungen.ts",
+          "version": "repo-file-v1:sha256:bb4196dcff902517afc8ac3bb5ea5c42a338307ef2112c4d76def610ceb51106"
         }
       ]
     },
@@ -110,17 +104,27 @@
     },
     {
       "id": "claim_c9a2e27a9a52446b93f77c0acd5b21a0",
-      "statement": "The norm expression page shows the Vollzitat from the API's fullCitation field instead of extracting it from the rendered HTML.",
+      "statement": "The norm expression page shows Vollzitat, Stand and Hinweis zum Stand from the API fields fullCitation, standangabe and standDerDokumentarischenBearbeitung instead of extracting them from the rendered HTML.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/pages/gesetze/eli/%5Bjurisdiction%5D/%5Bagent%5D/%5Byear%5D/%5BnaturalIdentifier%5D/%5BpointInTime%5D/%5Bversion%5D/%5Blanguage%5D/index.vue#L105-L112",
-          "version": "repo-lines-v1:sha256:f7cffecfe5574611cf24f8cfbb508205bf7a2da0876bf0e6b86ac8f718d79f49:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODViNzU2NzEwZjVmMGRiMmJiMWFlMjFjOTk1NTJlZWM2OWZlZmE1NWY5YzczOTYzODlmZTEzNjhlNjc5YmVlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjExMWYyMzlhYzY1YzlmZWNkNGY3OTc1ZDRlZTBjNjc3YjU4YThlYTY3ODUyZWEyNWQyNzkyMzkyNTE4ZDJmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTA5NmNhZTAyMTFjNDM0YWZhZmJhMzk0MmY2NDhiYmUyODc5NDIzNzYwNTIzZjA2NDA5MGFjZGE5ZDFhNDQ0ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTY5ZGQwYmI0MGI2ZjQ3ZTFmOWE1NDU1NGQzOWZhNDBjYjgxZmFjMjcyMWJkMzc5MTljMTU4OWUxZDhjNzY3ZiJ9"
+          "resource": "repo://frontend/src/pages/gesetze/eli/%5Bjurisdiction%5D/%5Bagent%5D/%5Byear%5D/%5BnaturalIdentifier%5D/%5BpointInTime%5D/%5Bversion%5D/%5Blanguage%5D/index.vue#L67-L90",
+          "version": "repo-lines-v1:sha256:2c78de740717dd1531917a984ae577da5961a191710e35c554a52dac064dfc61:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMzk2MDk4NTFiOTIzYTE3M2RjMjIxMTI0OGRlYjhlZjQxMjQ1MDRhY2NiMjBmOTQ4YmZiOWM0MjllZWIxYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNDljOWRkMDY1MTBkNDFkM2FkYmMzZGUxNDZhOTFlMmY4YjYyMjcyYWEyY2FhMzcwNDUyYzU2NzYyOGE2OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyZmFjOGYwYWU0MDI1YzVkNjMzMjUxNDJmZjJjMDFjY2MwOGQwMDlhMGQ3YWE4MjYwZGQ4Yjc4NWQ3YTU4ZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ef5c75249a44f26bf6f0c1030a3b642",
+      "statement": "The single-article (Einzelnorm) page shows the norm's Vollzitat in a collapsed accordion under the heading when fullCitation is present.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/src/pages/gesetze/eli/%5Bjurisdiction%5D/%5Bagent%5D/%5Byear%5D/%5BnaturalIdentifier%5D/%5BpointInTime%5D/%5Bversion%5D/%5Blanguage%5D/%5BeId%5D.vue#L280-L302",
+          "version": "repo-lines-v1:sha256:3100b90e56ca1c6e80af3a6a21bf2229fdcc6de555b1bbbeca8a3ccdb22daefc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYTBlOWVkMThkZGFhMWFmZjY4OTEyZTg2YjM1ZDVhNWUzMDY2YmU2YTdiZTFlY2I0YjM5NGE5YzY1NjE0NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NjA2ZDdmOWQzZjY1MWNkYWM0YmFhMjJjYzA5MTE1ZmEyZTc4OWU3MGI4ZGVkZmQwNDYzOTllNGM3NjhiYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiYThkNzdiM2JmNTJjMjIyNzJkZGJjNDlmNjIyZDEwODU4MGQyNTA2YTQzYmFiNTE2OTg4NzhiZGZkZWY3YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhOTdjOGY0YzI0ZDczNDc4YTAxMTEwMDg5YmNmMDM5YjczNmFmYzNkNWZhYzViNzY3YzAxYmYwZDM0ZTc0NzIifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-16T12:00:25.961Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

@@ -5,7 +5,7 @@ description: How documents get from the per-kind S3 buckets into OpenSearch. Cov
 tags: [backend, import, indexing, s3, opensearch, changelog, jobs]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-16T12:00:25.961Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-9062d36d23ad19ae845f4ac6
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/obs/ObsConfig.java
@@ -15,17 +15,27 @@ sources:
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/importer/ImportTaskProcessor.java
   - id: openwiki-source-86fc8dedd6fc27551d1cee7e
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormWorkMetadataMapper.java
+  - id: openwiki-source-38f66d4bbc27d9aaa1d40672
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/repository/objectstorage/LiteratureBucket.java
+  - id: openwiki-source-4891a62c865d8cb5a3a2e251
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/repository/objectstorage/ObjectStorage.java
   - id: openwiki-source-2404f6e9caacd064838fc3f5
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/BaseIndexService.java
   - id: openwiki-source-fb98151f24d2d6204c8e2f48
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/ChangelogService.java
+  - id: openwiki-source-0d8e8e120fa93093fab088b6
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexLiteratureService.java
   - id: openwiki-source-46b05a199a0ea89edb4757d7
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java
   - id: openwiki-source-fcc78ac82273c923f8c5d419
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexSyncJob.java
   - id: openwiki-source-db2757287c6f4c4297cfb95a
     resource: repo://backend/src/main/resources/application-e2e.yaml
-generated: { by: "claude-code", at: "2026-11-16T12:00:25.961Z" }
+  - id: openwiki-source-ba2c7d98f9d061ad75a1f360
+    resource: repo://backend/src/main/resources/application-production.yaml
+  - id: openwiki-source-040a32c14b0ae8607cb792a7
+    resource: repo://backend/src/main/resources/application-staging.yaml
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # S3-to-OpenSearch index sync
@@ -92,7 +102,7 @@ flowchart TD
 
 ## Indexing mechanics (`BaseIndexService`)
 
-Case law, literature and administrative directives share `BaseIndexService<T>`:
+Case law, literature and administrative directives share `BaseIndexService<T>`. For literature, `IndexLiteratureService` rejects files whose document number has no known literature type (ULI or SLI) and maps both types with the single `LiteratureLdmlToOpenSearchMapper`:
 
 - **Incremental (`indexChangelog`)**: `.xml` keys from `changed` are fetched in batches of 100, mapped by the subclass's `mapFileToEntity` and written with `saveAll`. `deleted` keys are turned into document IDs (`getIdFromFilename`) and removed with `deleteAllById`.
 - **Full (`reindexAll(startTimestamp)`)**: every `.xml` key outside `changelogs/` is indexed, then the method deletes every entity whose `indexedAt` is before `startTimestamp`, or null. This is a mark-and-sweep: whatever was not rewritten in this run must be gone from the bucket. A full reindex is always safe to run.
@@ -106,7 +116,7 @@ Case law, literature and administrative directives share `BaseIndexService<T>`:
 
 1. The changed and deleted paths are mapped to their **work ELI** with `EliFile.fromString`. Paths that are not ELI files are ignored.
 2. For each affected work, all keys under `<workEli>/` are listed again. Each expression is parsed and stored in the `norms` index, and its articles in the `articles` index.
-3. The work's full citation (*Vollzitat*) is read from the work-level `<workEli>/metadaten.xml` (`NormWorkMetadataMapper.parseVollzitat`) and set on every expression of the work. If the file is missing, unreadable or has no citation, the expressions simply get none.
+3. The work-level `<workEli>/metadaten.xml` is unmarshalled with JAXB into `NormWorkMetadata` (`NormWorkMetadataMapper.parse`). Its full citation (*Vollzitat*), `standangabe` and `standDerDokumentarischenBearbeitung` (trimmed, blank entries dropped) are copied onto every expression of the work. If the file is missing, unreadable or can't be parsed, the expressions simply get none of these values and the work is still indexed.
 4. `addTimeRelevanceWindows` gives the expressions of a work consecutive, non-overlapping validity windows (`timeRelevanceStartDate`/`EndDate`), based on entry into force and expiry. A work with only one expression gets an open window from year 1 to 9999.
 5. Expressions and articles of the work that were indexed before this run's start are deleted (`deleteByWorkEliAndIndexedAtBefore`).
 
@@ -120,6 +130,8 @@ So a deletion needs no special handling: if a work's files are gone, re-processi
 - `dev`, `e2e`: `LocalFilesystemObjectStorageClient`, rooted at `local.file-storage`: `backend/.local-storage` for `dev`, `backend/e2e-data` for `e2e`.
 
 Typed wrappers (`NormsBucket`, `CaseLawBucket`, `PortalBucket`, …) inject the right client into the services.
+
+The document buckets (norms, case law, literature, administrative directives) also take a **version prefix** from `s3.file-storage.<kind>.versionPrefix`. `ObjectStorage` prepends it to every key it reads or lists and strips it from the keys it returns, so services and changelogs keep working with unprefixed keys. The default is empty. Staging and UAT read case law, norms and literature from `V1/`, production reads case law and norms from `V1/`.
 
 ## E2E data import
 

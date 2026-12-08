@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c7d4bb358ecfdec984aea6bd453c0fb9a83cd65c03ebfb170ae5bc92459393db",
+  "pageVersion": "sha256:b231fd0bf4c4c522747d0a8a748078a1efebc0376f4976b4de21602c2f6eaf8f",
   "claims": [
     {
       "id": "claim_2c3cbae7dafd408a81486070a189b002",
@@ -71,8 +71,8 @@
       "statement": "Norms are reindexed per ELI work: all files of each affected work are re-read, expressions and articles are saved, and the work's entries indexed before the run start are deleted, so deletions and unreadable expressions disappear from the index.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L77-L185",
-          "version": "repo-lines-v1:sha256:a9e7c89259ea6ac99c79d7def5ec97d7095f902a1d31f0e0af6e1af5eaae08e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYmQ1Njk0OTRmZDQ1YzI5MjgxY2NmYWJhZTcyMmYwMzlkMTUwMDRiZmJkOTZkYzBjMjQ3YmU3N2MwNzBmY2QwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMTY3MTE5YTZhY2Y0MGRjZTc1YTNiMTJjYzIxNGNhZTZmNTg5OWM1YzgwYmE5ODg2OTI5YmM0ZDY3MGUzZGYwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkODg1OGNmY2U4NmNkZTNmMWE0ZDI2YWQxZDMwOGU5MzFkOWQ0ZjU5MGVhZWI4NDRmMTUwZTZjNmI2MTc5MTRhIn0"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L79-L186",
+          "version": "repo-lines-v1:sha256:222ac1d58217e93c8fb244b6241fd86b2f0467a9a5c3ad1f5994a53fa49450ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYmQ1Njk0OTRmZDQ1YzI5MjgxY2NmYWJhZTcyMmYwMzlkMTUwMDRiZmJkOTZkYzBjMjQ3YmU3N2MwNzBmY2QwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxMTY3MTE5YTZhY2Y0MGRjZTc1YTNiMTJjYzIxNGNhZTZmNTg5OWM1YzgwYmE5ODg2OTI5YmM0ZDY3MGUzZGYwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkODg1OGNmY2U4NmNkZTNmMWE0ZDI2YWQxZDMwOGU5MzFkOWQ0ZjU5MGVhZWI4NDRmMTUwZTZjNmI2MTc5MTRhIn0"
         }
       ]
     },
@@ -81,7 +81,7 @@
       "statement": "Norm expressions of a work receive consecutive non-overlapping time relevance windows; a work with a single expression gets the open window from year 1 to 9999.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L187-L214",
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L188-L215",
           "version": "repo-lines-v1:sha256:b487b13f388ba734d8e5e34ae6b77fa49f8bd2997f33474adf2b443bb9539b57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMTY4NTFhMzFhYzRlM2E5YjQ2NWZhOGUwMTE5NDQxYTMwYWFiZjVjYTQ1MDU2NGIyMDNhY2NiZTAyZWQ4NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NGZjZmEwOTAyOWFhMjQzZDlmYTE2NmYwZTdjZDZmYmY2MDRjNDllMjdmMzc0ZWJkZmIxMmEwODkyNTBhZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4YjFiOTM5ZjYzODE4NmIyOWMyZTBkZjc3YTZlNDkzMDJjZWE4ZmNlYTU4OGIxNDhjZmU4NWZmMjVjNDQ1NGIifQ"
         }
       ]
@@ -112,25 +112,57 @@
     },
     {
       "id": "claim_5406c5ce8a0f4c18aae1691d284d675a",
-      "statement": "During norm indexing the work's Vollzitat is read from <workEli>/metadaten.xml and set on all expressions of the work; a missing or unreadable file results in no full citation rather than a failure.",
+      "statement": "During norm indexing the work-level <workEli>/metadaten.xml is parsed into NormWorkMetadata and its Vollzitat, Standangabe and Stand der dokumentarischen Bearbeitung are set on all expressions of the work; a missing or unparseable file leaves these values empty rather than failing the work.",
       "evidence": [
         {
           "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormWorkMetadataMapper.java",
-          "version": "repo-file-v1:sha256:b191dee75b27ac71c34e6bafd7a96c005af5a5c3f5e8681e4316b3bea6f5d550"
+          "version": "repo-file-v1:sha256:c28e32f1f1a9bf6fe3d109d678680d4501630c7755cb0b7f094bf6b40ea2b2c8"
         },
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L170-L175",
-          "version": "repo-lines-v1:sha256:cb4e22d282ef1d4cdfa74c83d101c3916bebbe3907fd14021d91f08985ba9c8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVjMjI1OGY5MTNiNmEyZDVhMzYwMmU4MTIwODM5MTE0ZWE1Y2FlNGU3ZTRiMWFlZmI1NjU1OTQ1MjIzYmIyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVlN2M1ZDU5MDAzMzcxMWNiNmNkNGRiMDE0OTUzN2VlZWY5YWUwZWNmZGRkZjMxMDVkMmJmODcwMTE4YTQ0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk2YjRlMTY0OGY5MDg0NjM3YzA2YjBlMDljYjk0NWNkYWM3Nzg2NGI5OGZlODg4YmZjZmQ1OGM4YjlhZDMwZCJ9"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L172-L176",
+          "version": "repo-lines-v1:sha256:4dd8692fc2a79c9a88455b9a8fb24fed9a44ccb1ebe8b7dcc850f9a0fabb8139:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVjMjI1OGY5MTNiNmEyZDVhMzYwMmU4MTIwODM5MTE0ZWE1Y2FlNGU3ZTRiMWFlZmI1NjU1OTQ1MjIzYmIyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjVlN2M1ZDU5MDAzMzcxMWNiNmNkNGRiMDE0OTUzN2VlZWY5YWUwZWNmZGRkZjMxMDVkMmJmODcwMTE4YTQ0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk2YjRlMTY0OGY5MDg0NjM3YzA2YjBlMDljYjk0NWNkYWM3Nzg2NGI5OGZlODg4YmZjZmQ1OGM4YjlhZDMwZCJ9"
         },
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L253-L270",
-          "version": "repo-lines-v1:sha256:0888e35f91d428468c4a36d313a9cf5d6680beb6e5743ef25698afefd64521bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZDU5YWRjNjQ0ODJjYjczNGY3ZTU2OTIzNTg4YzIzMmMyMjM2ZDBkNjI4ODE0NzIzNTEwMmVmNzM2YzBjYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMzQ5OWJjY2I3OTA0ZWY5NjgwYmI5MzA0ZjZkZjFhODczMjhiMTQxOTFmYTM2NWY1MGJlYTUxMWQwYjEyMjEifQ"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexNormsService.java#L254-L298",
+          "version": "repo-lines-v1:sha256:f62f6192001e4a48abac57a3eac322148675c085d3445fcd0e9ba88556ff1da0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZDU5YWRjNjQ0ODJjYjczNGY3ZTU2OTIzNTg4YzIzMmMyMjM2ZDBkNjI4ODE0NzIzNTEwMmVmNzM2YzBjYjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMzQ5OWJjY2I3OTA0ZWY5NjgwYmI5MzA0ZjZkZjFhODczMjhiMTQxOTFmYTM2NWY1MGJlYTUxMWQwYjEyMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c0f6fd5c4c24821ba038008859942a8",
+      "statement": "Document buckets read and list keys under a configurable version prefix (s3.file-storage.<kind>.versionPrefix) that ObjectStorage prepends to and strips from keys; it is empty by default and V1/ in staging, UAT and production for selected kinds.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/repository/objectstorage/LiteratureBucket.java",
+          "version": "repo-file-v1:sha256:9c189b474c6134283944fd64eb56c6e3afe55a6ea34bdda5277dfae6ca4b57eb"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/repository/objectstorage/ObjectStorage.java#L35-L83",
+          "version": "repo-lines-v1:sha256:6fcaf305965fa41ee576b33d92dbc035bda387f39d45b2e572306d84ad27170b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMThmOTI5NzViZTdhOGI3ZGU3ODkxMjUzZWNhZDhhOGJkZTY4NGYwNGRjZDRjNGI3ZTFmOWU3ODIyOWVlODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0N2U3NTNmZTk1OTY3YjQ2YzJmOTAwYzZlNDM5OTliNWUyNWE0MDZjMjJmZGI4NTdjZWU2OWQ1ZWIyOWZiNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZmFjZWU1MDQ3MDIwM2ZmMWQ1MDlhNjBlYWRhOWU3MjAyOTQxZWQzNTc0YzcyZmJhMzc4YThkNWVjMTUwNzkifQ"
+        },
+        {
+          "resource": "repo://backend/src/main/resources/application-production.yaml",
+          "version": "repo-file-v1:sha256:3d838f4313758754371934ed817f566ad8d890649a8837c6b9cc22d570c8b9e8"
+        },
+        {
+          "resource": "repo://backend/src/main/resources/application-staging.yaml",
+          "version": "repo-file-v1:sha256:07d036ae2d7e82b43c37f74c959687a28511f1ed36c0789c26fa288236268f78"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c6acc230a1542788ab1078fc591f892",
+      "statement": "IndexLiteratureService maps both selbstständige and unselbstständige literature with LiteratureLdmlToOpenSearchMapper and skips files whose document number has an unknown literature type.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexLiteratureService.java#L35-L48",
+          "version": "repo-lines-v1:sha256:5a88f920f0940fd372f8f5ed6e220688feb876539ad9275d900946c479fe55bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5Yjg5OTY5OTEyYjEzYmI4N2U0YTI2ZTc5MmZlN2RlNDQ2MTQyYThjNjIwYjJlN2NmYjdjMTk4MjkyMmVmNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-16T12:00:25.961Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

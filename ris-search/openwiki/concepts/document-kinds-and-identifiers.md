@@ -5,10 +5,14 @@ description: The portal's domain model. Covers the four document kinds (legislat
 tags: [domain, concepts, eli, frbr, ecli, legislation, case-law, literature, glossary]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-5486fc2ed3662c285b6de82d
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/TranslatedLegislationController.java
+  - id: openwiki-source-5179fe178db59f04b01a6a27
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/LiteratureTypeMapper.java
+  - id: openwiki-source-dedbc40db0cecefe818639ec
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/LiteraturnachweisSchemaMapper.java
   - id: openwiki-source-0587f4c335034659a928a6d9
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/DocumentKind.java
   - id: openwiki-source-e609c628a7885d64696bbb34
@@ -23,7 +27,7 @@ sources:
     resource: repo://doc/adr/0024-use-german-for-domain-specific-terms-in-code.md
   - id: openwiki-source-1f2641df6b5260fff95f5246
     resource: repo://frontend/src/middleware/normsRisAbbreviationRedirect.ts
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Document kinds and identifiers
@@ -34,7 +38,7 @@ The portal publishes four **document kinds** (*Dokumentarten*), plus English tra
 | --- | --- | --- | --- | --- | --- |
 | Legislation | *Gesetze und Verordnungen*, Normen | ELI (expression level) | `eli/…/{pointInTimeManifestation}/{subtype}.{format}` → expression ELI | `/v1/legislation/eli/…` | `/gesetze/eli/…` |
 | Case law | *Rechtsprechung*, Gerichtsentscheidungen | document number, e.g. `STRE201770751`. ECLI as alternative ID | `{dokNr}/{dokNr}.xml` → `{dokNr}` | `/v1/rechtsprechung/{dokNr}` | `/gerichtsentscheidungen/{dokNr}` |
-| Literature | *Literaturnachweise* | document number with `LU` (ULI) or `LS` (SLI) at characters 3–4 | `…/{dokNr}.akn.xml` → `{dokNr}` | `/v1/literature/{dokNr}` | `/literaturnachweise/{dokNr}` |
+| Literature | *Literaturnachweise* | document number with `LU` (ULI) or `LS` (SLI) at characters 3–4 | `{dokNr}/{dokNr}.xml` → `{dokNr}` | `/v1/literaturnachweise/{dokNr}` (older: `/v1/literature/{dokNr}`) | `/literaturnachweise/{dokNr}` |
 | Administrative directives | *Verwaltungsvorschriften / Verwaltungsregelungen* | document number | `…/{dokNr}.akn.xml` → `{dokNr}` | `/v1/administrative-directive/{dokNr}` | `/verwaltungsregelungen/{dokNr}` |
 | Translations | *Übersetzungen* | file name / ID from `translations/data.json` | portal bucket `translations/…` | `/v1/translatedLegislation` | `/translations`, `/translations/{id}` |
 
@@ -66,11 +70,11 @@ LegalDocML.de follows the FRBR model, and the portal addresses norms with **ELI*
 
 ## Literature
 
-Literature references come in two kinds that use different LDML schemas: **ULI** (*unselbständige Literatur*, published as part of something else, such as a journal article) and **SLI** (*selbständige Literatur*, standalone publications). The kind is encoded in the document number, see [LDML to OpenSearch mapping](../backend/ingestion/ldml-mapping.md#literature-uli-vs-sli).
+Literature references come in two kinds: **ULI** (*unselbständige Literatur*, published as part of something else, such as a journal article) and **SLI** (*selbständige Literatur*, standalone publications). The kind is encoded in the document number. Both now share one LDML schema and are stored like case law, one folder per document (`{dokNr}/{dokNr}.xml`), see [LDML to OpenSearch mapping](../backend/ingestion/ldml-mapping.md#literature-uli-and-sli). In API responses the kind shows up as `literaturtyp` (`uli`/`sli`).
 
 ## Language in code (ADR 0024)
 
-Domain terms that have no exact English equivalent stay German in code, for example `Rechtsprechung`, `Zitierungen`, `Fassung`, `Aktenzeichen`, `Normenkette`, `vorabdokument`. Older code uses English translations (`CaseLaw…`, `fileNumber`). These are renamed when the code is touched anyway, not in bulk, so both styles exist side by side, for example `/v1/rechtsprechung` replacing `/v1/case-law`.
+Domain terms that have no exact English equivalent stay German in code, for example `Rechtsprechung`, `Zitierungen`, `Fassung`, `Aktenzeichen`, `Normenkette`, `vorabdokument`. Older code uses English translations (`CaseLaw…`, `fileNumber`). These are renamed when the code is touched anyway, not in bulk, so both styles exist side by side, for example `/v1/rechtsprechung` replacing `/v1/case-law` and `/v1/literaturnachweise` next to `/v1/literature`. ADR 0027 extends this to all API paths and response fields, and ADR 0031 to OpenSearch field names.
 
 `doc/readme/glossary.md` lists the `ris:` LDML metadata elements with German and English descriptions and the XSD each comes from. It is the reference for the meaning of fields such as `ris:aktenzeichenListe` or `ris:dokumenttyp`.
 

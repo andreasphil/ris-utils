@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:267652adafb19eb910f15260d5682abecfb4ef40b65f1f1468e6295869c03a7b",
+  "pageVersion": "sha256:df5057f905c716128899a87ac116fd60ab0f52de40f2ca811a812976e7084646",
   "claims": [
     {
       "id": "claim_43d3d1a2761f457faa9d9bd335d6d511",
@@ -31,14 +31,14 @@
       "statement": "The frontend is a Nuxt application whose dependencies include nuxt, nuxt-security, reka-ui, @sentry/nuxt and @posthog/nuxt, with no PrimeVue dependency.",
       "evidence": [
         {
-          "resource": "repo://frontend/package.json#L22-L36",
-          "version": "repo-lines-v1:sha256:6536d0e6b2e763fb539b09b1d05c2be4577bea677724ef4e0fb121d33560d6db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZGY5YzNmN2YxMjcwYjFkMzg4OTNiZDllMGMyOWZiMjkxMTNlN2M2ZjZhMjJlZTAyMDQ4NmM2MmZlZWE4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZGI4NDBmNjBmYTJlM2FmYmQwMzU5YmMxYWU3Zjc0NzM1NDNlMmEwMzBmZjI3YWU1NDcxMTZiNDRjZTFlYzQifQ"
+          "resource": "repo://frontend/package.json",
+          "version": "repo-file-v1:sha256:3b94ed8151bcfa1ce5083555fc7de3a9ad83864b1cfc6ab312778825e7a1d6db"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

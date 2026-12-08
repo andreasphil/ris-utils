@@ -5,7 +5,7 @@ description: How the NeuRIS portal is put together. A Nuxt SSR frontend calls a 
 tags: [architecture, overview, backend, frontend, opensearch, s3]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-16T12:00:25.961Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-be8c685dad6210b8df6c87f6
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/Application.java
@@ -19,11 +19,19 @@ sources:
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/IndexStatusService.java
   - id: openwiki-source-ff58418d5e9f3eab053f1f75
     resource: repo://backend/src/main/resources/application.yaml
+  - id: openwiki-source-a7ad58952c173f018d817dab
+    resource: repo://doc/adr/0029-no-api-versioning-until-go-live.md
+  - id: openwiki-source-5bce948b2f1f360a85e52e47
+    resource: repo://doc/adr/0030-html-processing-in-the-frontend.md
   - id: openwiki-source-1047363cf615000e4c9bb694
     resource: repo://frontend/package.json
+  - id: openwiki-source-c824fb61979c6ffdd104fb8f
+    resource: repo://frontend/src/composables/useDocumentHtml.ts
   - id: openwiki-source-0c3768b5e008f9c3a7ba48e6
     resource: repo://frontend/src/plugins/risBackend.ts
-generated: { by: "claude-code", at: "2026-11-16T12:00:25.961Z" }
+  - id: openwiki-source-18f836753d27ac5bdf614638
+    resource: repo://frontend/src/utils/html/parse.ts
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # System overview
@@ -39,8 +47,7 @@ This repository holds the public portal of NeuRIS (rechtsinformationen.bund.de):
 
 ## Containers and data flow
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
-```text
+```mermaid
 flowchart LR
   subgraph upstream[Upstream RIS systems]
     caselaw[RIS Caselaw]
@@ -48,18 +55,18 @@ flowchart LR
     other[Literature / directive sources]
   end
   subgraph s3[S3 object storage]
-    buckets[(Per-kind buckets:<br/>XML + changelogs)]
-    portal[(Portal bucket:<br/>status files, sitemaps,<br/>bulk exports)]
+    buckets[("Per-kind buckets: XML + changelogs")]
+    portal[("Portal bucket: status files, sitemaps, bulk exports")]
   end
   subgraph search[ris-search]
-    api[Portal API<br/>Spring Boot]
+    api["Portal API (Spring Boot)"]
     os[(OpenSearch)]
-    fe[Portal frontend<br/>Nuxt SSR]
+    fe["Portal frontend (Nuxt SSR)"]
   end
   caselaw --> buckets
   norms --> buckets
   other --> buckets
-  buckets -- "import jobs<br/>(--task …)" --> api
+  buckets -- "import jobs (--task …)" --> api
   api -- index --> os
   api -- read status --> portal
   fe -- "HTTPS/JSON" --> api
@@ -74,6 +81,8 @@ Upstream editorial systems (RIS Caselaw, RIS Norms and the others) never call th
 The API answers search queries from OpenSearch. For full renditions (HTML, original XML, ZIP, attachments) it goes back to the S3 buckets and transforms the XML on the fly. See [Public REST API](../backend/api/rest-api.md).
 
 The frontend never talks to OpenSearch or S3. It calls the API through one `$fetch` instance from the `risBackend` plugin, which points at `NUXT_PUBLIC_RIS_BACKEND_URL`, marks each request with the `X-RIS-PORTAL: true` header and, on the server side only, adds HTTP basic auth when `NUXT_BASIC_AUTH` is set. See [Frontend application architecture](../frontend/app-architecture.md).
+
+Document text reaches the browser as HTML that the backend renders from the LDML XML with XSLT. Since ADR 0030 the frontend runs all of that HTML through one processing pipeline (parse with jsdom on the server or `DOMParser` in the browser, transform, extract parts, sanitize) inside `useAsyncData`, so each document is processed once (on the server or the client) and not parsed again during hydration. See [Frontend HTML processing pipeline](../frontend/html-processing.md).
 
 ## One backend binary, two modes
 
@@ -117,3 +126,8 @@ Locally, `docker compose up -d` starts a single-node OpenSearch 2.11 with the se
 - 0024: German for domain-specific terms
 - 0025: Java 25
 - 0026: frontend analytics with PostHog
+- 0027 (proposed): valid JSON-LD everywhere, German paths and fields, schema.org mappings in the context
+- 0028: responses only carry the fields the portal needs; full data stays available as LDML from the `.xml` endpoints
+- 0029: no API versioning until go-live; `/v1` stays as a prefix and `/v1/context.jsonld` is the single JSON-LD context
+- 0030: one HTML processing pipeline in the frontend, the only place that sanitizes backend HTML
+- 0031: OpenSearch fields get German names with a document-kind prefix (`r_`, `n_`, `l_`, `v_`); advanced-search field codes stay unprefixed aliases

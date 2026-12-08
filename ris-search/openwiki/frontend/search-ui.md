@@ -5,10 +5,12 @@ description: How the /suche and /erweiterte-suche pages work. The URL query is t
 tags: [frontend, search, nuxt, composables, filters, routing, tracking]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-06ef26486d6e85df2d753e9f
     resource: repo://frontend/src/components/search/CourtFilter.vue
+  - id: openwiki-source-0cd6f44c831f0a4cdace9043
+    resource: repo://frontend/src/components/search/NormSearchResult.vue
   - id: openwiki-source-483268e70c73a7dfa1dbcb48
     resource: repo://frontend/src/composables/useSearchLoadingIndicator.ts
   - id: openwiki-source-6fddce47efac7e2e2f50f4ca
@@ -19,7 +21,9 @@ sources:
     resource: repo://frontend/src/composables/useSimpleSearchRouteParams.ts
   - id: openwiki-source-e41b87724585cb2a501a2902
     resource: repo://frontend/src/pages/erweiterte-suche/index.vue
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+  - id: openwiki-source-7f95d98aae9e179a0bd5ee61
+    resource: repo://frontend/src/utils/search/searchResults.ts
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Search UI
@@ -49,7 +53,7 @@ await submitSearch();                              // initial load, also during 
 watch(() => route.query, () => submitSearch());   // every later URL change
 ```
 
-- `useSimpleSearch` picks the endpoint from the document kind: `/v1/rechtsprechung`, `/v1/legislation`, `/v1/literature`, `/v1/administrative-directive`, or `/v1/document` for "All". It builds `searchTerm`, `size`, `pageIndex`, `sort`, and the date range from the date filter. For case law it adds `typeGroup` (unless it is `all`) and `court`. For "All" and norms it always sends `mostRelevantOn=<today in Germany>`, so each law shows only its currently relevant version.
+- `useSimpleSearch` picks the endpoint from the document kind: `/v1/rechtsprechung`, `/v1/legislation`, `/v1/literaturnachweise`, `/v1/administrative-directive`, or `/v1/document` for "All". It builds `searchTerm`, `size`, `pageIndex`, `sort`, and the date range from the date filter. For case law it adds `typeGroup` (unless it is `all`) and `court`. For "All" and norms it always sends `mostRelevantOn=<today in Germany>`, so each law shows only its currently relevant version.
 - `useRisBackend` is called with `watch: false, immediate: false` (and `dedupe: "defer"` for advanced search). The page decides when to search, because Nuxt's default watching reloads too eagerly.
 - **Page clamping.** If a page comes back empty while `totalItems > 0`, for example after a larger page size, the page navigates (with `replace`) to the last page that has results.
 - **Loading indicator.** A query-only navigation doesn't re-create the page component, so Nuxt would end its global loading bar right away. `useSearchLoadingIndicator(status)` starts it again on `page:loading:end` while the search is `pending`, and ends it when the search is done. `isSearching` also drives the search button's loading state. These two pages are the documented exception to "fetch only at page level" (see [Frontend application architecture](app-architecture.md#data-loading-convention)).
@@ -67,7 +71,7 @@ Advanced search works the same way. It additionally loads `/v1/statistics` for d
 | `SortSelect`, `SortOptionsRadioGroup`, `ItemsPerPageRadioGroup` | Sort and page size (desktop selects, mobile radio groups) |
 | `MobileActionDrawer` | Filter and sort drawers on small screens |
 | `DataFieldPicker`, `DataFieldList`, `OperatorsHelp` | Advanced search: insert field codes (`queryableDataFields`, for example `AZ:`), explain the operators |
-| `SearchResult` + `NormSearchResult`, `CaselawSearchResult`, `LiteratureSearchResult`, `AdministrativeDirectiveSearchResult` | One component per kind. They show the highlighted `textMatches` (`<mark>`), and for norms the matching articles |
+| `SearchResult` + `NormSearchResult`, `CaselawSearchResult`, `LiteratureSearchResult`, `AdministrativeDirectiveSearchResult` | One component per kind. They show the highlighted `textMatches` (`<mark>`), and for norms the matching articles. Highlights are sanitized with `processSnippet` and `SEARCH_SNIPPET_ALLOWLIST` (`b`, `i`, `mark`) and rendered with `UiHtmlContent`, see [Frontend HTML processing pipeline](html-processing.md#snippets-processsnippet) |
 | `SearchResultHeader` | Result count and sort |
 
 Sub-filters (court, type groups) are only shown for case law, administrative directives and literature. `useSearchResultSections` and `utils/search/searchResults.ts` group and format results, and `useSearchBackLink` lets detail pages link back to the exact result list.

@@ -5,8 +5,12 @@ description: What the portal reports and where. Covers Sentry in the Nuxt app (n
 tags: [observability, sentry, posthog, analytics, logging, prometheus, grafana, privacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
+  - id: openwiki-source-be639bdf576a7cfa2e9b93b2
+    resource: repo://.github/workflows/backend.yml
+  - id: openwiki-source-ba745d6763ecb9e9c03b6f85
+    resource: repo://.github/workflows/frontend.yml
   - id: openwiki-source-02bdf89eda9e8b2d02a583f0
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/client/posthog/PostHogClient.java
   - id: openwiki-source-55aed900fad05afa08ac3e64
@@ -31,7 +35,7 @@ sources:
     resource: repo://frontend/src/utils/sentry.ts
   - id: openwiki-source-db9ed9cc58281d720119342e
     resource: repo://grafana/jobFrequencyCheckProd.json
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Observability and analytics
@@ -46,10 +50,14 @@ generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
 
 ## Sentry
 
-**Frontend.** Sentry is enabled in production builds (`config/sentry.ts`, `enabled: isProduction`). Source maps are generated hidden and uploaded only when `SENTRY_UPLOAD_SOURCEMAPS=true` and `SENTRY_AUTH_TOKEN` are set. The client SDK starts only if `NUXT_PUBLIC_SENTRY_DSN` is set (`sentry.client.config.ts`). The server SDK is preloaded with `node --import sentry.server.config.mjs` (see [Frontend application architecture](../frontend/app-architecture.md#build-and-runtime)). Noise is filtered in two places:
+**Frontend.** Sentry is enabled in production builds (`config/sentry.ts`, `enabled: isProduction`). Source maps are generated hidden and uploaded only when `SENTRY_UPLOAD_SOURCEMAPS=true` and `SENTRY_AUTH_TOKEN` are set. The client SDK starts only if `NUXT_PUBLIC_SENTRY_DSN` is set (`sentry.client.config.ts`). The server SDK is preloaded with `node --import sentry.server.config.mjs` (see [Frontend application architecture](../frontend/app-architecture.md#build-and-runtime)). Noise is filtered in three places:
+
+- `thirdPartyErrorFilterIntegration` with the application key `ris-search` (also set as `applicationKey` in `config/sentry.ts`, so the build marks our own code): errors whose stack contains frames from third-party code, such as browser extensions or injected scripts, are dropped (`drop-error-if-contains-third-party-frames`).
 
 - `ignoreErrors`: chunk-load failures after a deployment (Nuxt reloads the page on its own), background failures fetching Nuxt's build manifest, and Microsoft Safe Links scanner errors.
 - `beforeSend` → `shouldSuppressSentryEvent` (`utils/sentry.ts`): drops `AbortError`s, including ones wrapped in up to five `cause` levels, which happen when users leave a page while it's loading. It also drops 3xx/4xx Nuxt error pages, such as `createError({ status: 404 })`, including errors serialized from the server. Plain non-Nuxt `Error`s are always reported.
+
+**Releases.** Frontend and backend share one Sentry project and one release, named after the commit SHA. Only the frontend workflow creates it, on `main`, before the build so the source map upload can attach to it. It installs the `sentry` CLI (pinned with `SENTRY_CLI_VERSION`, 4.0.0) and runs `sentry release create` and `sentry release set-commits --local`, which reads the commits from the full-depth checkout. The backend workflow only bakes `SENTRY_RELEASE=<sha>` into the image.
 
 **Backend.** `application.yaml` sets the release and environment from `SENTRY_RELEASE` and `SENTRY_ENVIRONMENT`, a 1% trace sample rate, and `minimum-event-level: error`. `SentryConfig` returns a trace sample rate of 0 for `/actuator/**`, so health checks and Prometheus scrapes create no transactions. Exceptions that `ControllerExceptionHandler` maps to 500 are logged at error level and therefore reach Sentry through the logback integration.
 
@@ -62,7 +70,7 @@ Principles from the ADR, as implemented:
 - **Consent.** PostHog stores the decision in its own cookie (`CONSENT_COOKIE_NAME`). `useConsent()` reads that cookie during SSR, so the banner (`ConsentBanner`) renders correctly before hydration. It calls `opt_in_capturing`/`opt_out_capturing` on change. Without JavaScript, the banner posts to `/api/consent`, which writes the same cookie format (see [Frontend application architecture](../frontend/app-architecture.md#server-side-nitro)).
 - **Typed custom events.** `useTracking()` can only send events declared in `TrackingEvents`. Right now that's only `search_submitted { query, document_kind }`, with document kinds named after the frontend routes (`gesetze`, `gerichtsentscheidungen`, …). See [Search UI](../frontend/search-ui.md#tracking-and-seo).
 - **Anonymous feedback.** The feedback form (`FeedbackForm.global.vue`, `useFeedback`, or the no-JS fallback `/api/feedback`) posts to the backend's `POST /v1/feedback`. `PostHogClient.submitFeedback` captures it without a user ID, linked to the configured survey ID. The feedback controller and service exist only in the `test` and `prototype` profiles, and so does the real PostHog client bean.
-- **API usage events.** When `posthog.track-api-calls=true`, `ApiMetricsFilter` sends one event per `/v1/**` request (CORS preflights excluded) with the path, the user agent and whether `X-RIS-PORTAL: true` was set. Events are sampled with `posthog.api-calls-sample-rate`, and each event carries its `sample_rate` so totals can be scaled back up.
+- **API usage events.** When `posthog.track-api-calls=true`, `ApiMetricsFilter` sends one `api_call_performed` event per `/v1/**` request (CORS preflights excluded) with the path and the user agent. Requests from the portal itself (`X-RIS-PORTAL: true`) are dropped in `PostHogClient.submitApiEvent`, so the events only measure external API clients. Events are sampled with `posthog.api-calls-sample-rate`, and each event carries its `sample_rate` so totals can be scaled back up.
 
 ## Metrics and logs
 

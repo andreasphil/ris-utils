@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2da29574ed5798d8d0e58bbff200f30d346e9f0997f87929450cd059debe503f",
+  "pageVersion": "sha256:80cf3f3ed24db9fe1eb15f83cba3802319a6c66630ebbed105319e706c845a6d",
   "claims": [
     {
       "id": "claim_010c402d83fb406bbf4470857b6050ae",
-      "statement": "Frontend Sentry is initialized only when a DSN is configured and drops chunk-load, Nuxt build-manifest and Safe Links scanner errors as well as events matched by shouldSuppressSentryEvent.",
+      "statement": "Frontend Sentry is initialized only when a DSN is configured, drops errors containing third-party stack frames via thirdPartyErrorFilterIntegration, and ignores chunk-load, Nuxt build-manifest and Safe Links scanner errors as well as events matched by shouldSuppressSentryEvent.",
       "evidence": [
         {
+          "resource": "repo://frontend/config/sentry.ts",
+          "version": "repo-file-v1:sha256:133903f1170c1a9457a9fc0af659d8a86d9f8e015ab4daceb4ce4f2898cbe3d4"
+        },
+        {
           "resource": "repo://frontend/sentry.client.config.ts",
-          "version": "repo-file-v1:sha256:b5d8556b51df76c3660a0863bbb6522b46f9122b00fb3a7447a8d3f8026b6aa2"
+          "version": "repo-file-v1:sha256:58f034087b714e33dcf1f39e200f0d2940922de7745a8e02975d37de825b6afb"
         }
       ]
     },
@@ -17,8 +21,8 @@
       "statement": "shouldSuppressSentryEvent suppresses AbortErrors (also when nested in causes) and 3xx/4xx Nuxt error-page errors, but keeps plain non-Nuxt Errors.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/utils/sentry.ts#L1-L40",
-          "version": "repo-lines-v1:sha256:5e027f3c8273a813ed8ca9a8df8bbff7cad91012eac170bbba290808e34482b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhM2VmNGZhMzYxN2NhY2QzNDVkYzkxZWQzZmNiY2Q2ODg2YTVhNjJlYmQ3NmI5YjQwOGFmMGZkZTA0YjI0MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZWM5M2QxMzhlZWY5Y2M3NjhjMzlkMzI1YjgzY2I3ZTViNzY3NmU2ZWNhNmEzZDkxYjcyYTkwNDk5MDU4ODEifQ"
+          "resource": "repo://frontend/src/utils/sentry.ts#L1-L38",
+          "version": "repo-lines-v1:sha256:c798a8a811a1f7ef9282a0ded255e65d388ea5856c526e1f7e8eef21eb3da99e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhM2VmNGZhMzYxN2NhY2QzNDVkYzkxZWQzZmNiY2Q2ODg2YTVhNjJlYmQ3NmI5YjQwOGFmMGZkZTA0YjI0MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZWM5M2QxMzhlZWY5Y2M3NjhjMzlkMzI1YjgzY2I3ZTViNzY3NmU2ZWNhNmEzZDkxYjcyYTkwNDk5MDU4ODEifQ"
         }
       ]
     },
@@ -28,7 +32,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/config/sentry.ts",
-          "version": "repo-file-v1:sha256:7407ee0893482bf8c68674e9e5da17f60facc903102317f2dc2b998681471b35"
+          "version": "repo-file-v1:sha256:133903f1170c1a9457a9fc0af659d8a86d9f8e015ab4daceb4ce4f2898cbe3d4"
         }
       ]
     },
@@ -48,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/config/posthog.ts",
-          "version": "repo-file-v1:sha256:11c55b137290c7c26c109422ef53306509bbf6f159449837441fa3179e066f7e"
+          "version": "repo-file-v1:sha256:f066666de0eb569838cf72b8d8c8fa8a37deb138945a6d7be5f67cd2d2966e41"
         }
       ]
     },
@@ -57,8 +61,8 @@
       "statement": "Consent state is read from PostHog's consent cookie during SSR and changes call opt_in_capturing or opt_out_capturing; the banner is shown only when PostHog has a key and no decision exists.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/composables/useConsent.ts#L6-L46",
-          "version": "repo-lines-v1:sha256:443248544b66224d1291a491b82f81af085597eeba0fbad11333864dc977d4ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZjVmZTJmMjkzMjk5MjkzY2FhNTc4ZTI4OGNlZWRmMjQzNWRlZTJjOWNmNjMwODUyMzE1ZGQ2NzNlY2E1ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyYmE4Mjk0ZDNlMTk4OGIwZmU5MGQ0MzAyODk0ZTdlNjVlZGVhZmRmMTE1YWE2NmUyNzA5YTRiODNjMGFmMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://frontend/src/composables/useConsent.ts",
+          "version": "repo-file-v1:sha256:a48169ae4702e1368a627086cc86d75b12d4e9821ead9a457be14319b589967a"
         }
       ]
     },
@@ -67,22 +71,22 @@
       "statement": "Custom analytics events must be declared in the typed TrackingEvents interface; currently search_submitted is the only event.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/composables/useTracking.ts#L1-L40",
-          "version": "repo-lines-v1:sha256:74d3f595c55a97d1052e270703a6a623018bb909f55c556931325a37e6ff5b41:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYjFlZDU3NjNjMmJhY2YxNTQzOTE5OTM2ODBmM2M4MWIxNTEwZmM2NTgzMjQxYTA3NGFlOTkyOTM5MWE1NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNzExMjdmN2Y1ZjE3MTdiOTZlN2U5NzY5MGE3ZDE4MWE1MDcyMzdmY2FkMTg4NDBiYmIwOTM0MDIyYTkyMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5Y2M1ODI2NzdlZWUzYjdjOWE2NmU3NmZiYTkwNjI4MDQ1NGI4NzA2ZDVmYWFkZGE2NmQ2NDg1MWYwNjcwNGYifQ"
+          "resource": "repo://frontend/src/composables/useTracking.ts",
+          "version": "repo-file-v1:sha256:761cbfdf31d57e944d8d2bea770a770c27247ed70e1578a925ff859071ea8005"
         }
       ]
     },
     {
       "id": "claim_da9db340b1fb42e1a001e1bc3b8c8b51",
-      "statement": "The backend PostHog client bean exists only in the prototype profile, uses the hardcoded EU host, and samples API-call events by api-calls-sample-rate, attaching the rate to each event.",
+      "statement": "The backend PostHog client bean exists only in the prototype profile, uses the hardcoded EU host, samples API-call events by api-calls-sample-rate attaching the rate to each event, and drops portal requests.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/client/posthog/PostHogClient.java#L50-L75",
-          "version": "repo-lines-v1:sha256:b1c0f98563a1189eb78ab361b73196a60088c445dcaef365c922d72599612e99:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZTU5YTQzZjJmOGEyOWVhY2E2ZTU4OGI1MjJjYjgwZjE3ZDQ5ZGRmMDI0ZmE4YjZiODQxNmFhOWJjODU5ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYjQ0MjZkMmE4YzgzZTE3YWNiODkxMjA3YTcyNzhkZThlMTViMzUzZjlkNjlmNGZjZmU4OTBiOTE2M2I4ZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhOTI5M2ZkODA1NGI2ZTQ3MjQ4MzczZjM5ZjRkZDc3ODAwMTA1ZWI3NTgzNDg2ODcyNTQyODVjZDEyODJiNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNzZkOGY1OTQzY2VhYzFjOTA3MjgzODljYmRiYjBlODAyNWI3OWM1ZGE4OWIxZDRiNmExZDMwODYxMDY0MzEifQ"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/client/posthog/PostHogClient.java#L49-L72",
+          "version": "repo-lines-v1:sha256:5dd87151e05b00a3e6f8b28440b39aec7cb69cd09344e3a5c3dc74c12dfcbe29:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkOTQ3ZmE1YmQ3MTY0MTIzOTcxY2Y0M2ZkMzNmZmUxOThhZjM5ZWJiNGQwYjQ2NTUwNWFlNTk1NjFkNzNjYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2YjI4NDIxOTI0NDYyZjdiZjJjZDRkMWI5MmY2MTdjNmVlNDIzMWM2N2I2MWU1NjVhNGUyYzRhN2RkMTFiNDEifQ"
         },
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/posthog/PostHogConfig.java#L13-L42",
-          "version": "repo-lines-v1:sha256:c7aa2d064aa2c8c3eaae2bf704640456ed8fe77227d7e24392caed57fcd309a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyODg4ZTQzNWI5ZTNjYWI3OWNhYTgyY2MwZTg0ZWY2MWRlMTMxNGRlODRhM2ZlYjYwMWI1MzY0ZWI3ZjBiNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0ZGI2Y2U2ZWEyZDZjM2ZhYmYwYzljNTZkZTQwZDM1NzA5ZDY3MmMyNDk2MDRhNjRlMTI1Y2U1YWQ5YTNjY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/posthog/PostHogConfig.java",
+          "version": "repo-file-v1:sha256:5cc464c236a12ae32e949991b213da24aacac4e78bb50f77c8bda485f6f70ea5"
         }
       ]
     },
@@ -109,10 +113,24 @@
           "version": "repo-file-v1:sha256:b742f0469a4715dd1014a780e171c41a6e185cd80845a6df02da071999fedf2b"
         }
       ]
+    },
+    {
+      "id": "claim_1a30070c57524799a5efe2017459e7ae",
+      "statement": "The Sentry release is created only by the frontend workflow on main, using the sentry CLI with set-commits --local before the build, and the backend only bakes the commit SHA in as SENTRY_RELEASE.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/backend.yml#L249-L262",
+          "version": "repo-lines-v1:sha256:bf6052460ccba7d2254924c23f0fc5f5d9464dc97d44635ee3739587e477a287:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZTJkZDA3ZTdjODA4MWY3ZjBjNmJmM2Q1OTE3ZTNiYzg2MWVkZTMxNTU4NzZlNGM2ZTlmYzQwZTJjZWI5YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0OTBlYTNhY2FjZDU5NTNhYTQxMzFlM2Q4Y2E2YWM4MmRhOTYyMDVhNTVkZDQ1MjIwODRmN2IzZDczZWFkZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZDAyODgxZDZlZDg2MDRkNjdlMDJmOTBhYWE5OWFlZTljOWM3M2NkMjg2MGEyNWJmMmZhM2JjNzA0ODEwYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNjdkOTQ3MjE0ZjcyMzA4ZTBiMTc5MDI3Zjg2MmE3YzZkY2YwNzQ3Njg2ZDRmYzU1MWE2ZTljZmM3OGQwZDYifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/frontend.yml#L245-L262",
+          "version": "repo-lines-v1:sha256:4b36adf6267ec5b6fa2932df72d7ea28a3d60e6b1d49d0c5ec1104243a67f596:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZjAyYzUxZmMzNDFiZWUwYjEyNThjYjA4MjlkNjZjNTg2Y2U2MjE4YjU5MDdjNWE1MjZhNWU1NjA3ZGEwNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNDk1ZTBmODhkMWY1MDBmZWI1OTA2N2FhNjdiMjEwMjkxNDM2M2IwNGZkMTZlZjg4YzBkYzA0MzE0YjFiZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwMGJjZDBjZTM1ZjU0YWU4ZmZhYmU4ZTFkODdlYjA1YzI0YjFlMGVmM2JlMzcwNzJhODY3YWU4YjkzMDI1YjQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

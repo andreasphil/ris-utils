@@ -5,7 +5,7 @@ description: How the frontend renders one document. Covers norm routes (work red
 tags: [frontend, nuxt, documents, norms, case-law, seo, html]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-16T12:00:25.961Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-e5af539c3a0ac66edbed4f3e
     resource: repo://frontend/src/composables/useFetchNormContent.ts
@@ -13,6 +13,8 @@ sources:
     resource: repo://frontend/src/composables/useSeo.ts
   - id: openwiki-source-d93c635299e7be7b738de5a1
     resource: repo://frontend/src/pages/gerichtsentscheidungen/%5BdocumentNumber%5D.vue
+  - id: openwiki-source-5473f8da3192539d78a9aad5
+    resource: repo://frontend/src/pages/gesetze/eli/%5Bjurisdiction%5D/%5Bagent%5D/%5Byear%5D/%5BnaturalIdentifier%5D/%5BpointInTime%5D/%5Bversion%5D/%5Blanguage%5D/%5BeId%5D.vue
   - id: openwiki-source-0325491b9fb3e8b40935e7b3
     resource: repo://frontend/src/pages/gesetze/eli/%5Bjurisdiction%5D/%5Bagent%5D/%5Byear%5D/%5BnaturalIdentifier%5D/%5BpointInTime%5D/%5Bversion%5D/%5Blanguage%5D/index.vue
   - id: openwiki-source-c7835437328390169fb2c950
@@ -23,39 +25,38 @@ sources:
     resource: repo://frontend/src/pages/verwaltungsregelungen/%5BdocumentNumber%5D.vue
   - id: openwiki-source-e25f66f3ce808c353bcff082
     resource: repo://frontend/src/utils/documentLink.ts
-  - id: openwiki-source-1e3c0bf2f7f775dd746b8c16
-    resource: repo://frontend/src/utils/htmlParser.ts
   - id: openwiki-source-6b089c08bd830fab3c22a47a
     resource: repo://frontend/src/utils/norm.ts
   - id: openwiki-source-845afac86de182d2624d4a97
     resource: repo://frontend/src/utils/zitierungen.ts
-generated: { by: "claude-code", at: "2026-11-16T12:00:25.961Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Document detail pages
 
-Every detail page follows the same pattern. It loads the **JSON-LD metadata** and the **HTML rendition** from the API, parses the HTML into a DOM, takes out the parts the layout needs, and renders everything with shared components from `components/documents/`. The backend does the actual LDML-to-HTML rendering with XSLT (see [Public REST API](../backend/api/rest-api.md#how-responses-are-built)). The frontend never transforms XML.
+Every detail page follows the same pattern. It loads the **JSON-LD metadata** and the **HTML rendition** from the API, runs the HTML through the shared processing pipeline, which takes out the parts the layout needs (see [Frontend HTML processing pipeline](html-processing.md)), and renders everything with shared components from `components/documents/`. The backend does the actual LDML-to-HTML rendering with XSLT (see [Public REST API](../backend/api/rest-api.md#how-responses-are-built)). The frontend never transforms XML.
 
 ## Case law, literature, administrative directives
 
 `pages/gerichtsentscheidungen/[documentNumber].vue`, `pages/literaturnachweise/[documentNumber].vue` and `pages/verwaltungsregelungen/[documentNumber].vue` are built the same way:
 
 ```ts
-const [{ data: meta, error: metadataError }, { data: html, error: contentError }] =
+const [{ data: rechtsprechung, error: metadataError }, { data: html, error: contentError }] =
   await Promise.all([
     useRisBackend<Rechtsprechung>(`/v1/rechtsprechung/${documentNumber}`),
-    useRisBackend<string>(`/v1/rechtsprechung/${documentNumber}.html`, {
-      headers: { Accept: "text/html" },
-    }),
+    useDocumentHtml(`/v1/rechtsprechung/${documentNumber}.html`),
   ]);
-if (metadataError?.value) throw createError(metadataError.value);
-if (contentError?.value) throw createError(contentError.value);
+if (metadataError?.value) throw createPageError(metadataError.value);
+if (contentError?.value) throw createPageError(contentError.value);
 ```
+
+Literature loads from `/v1/literaturnachweise/{documentNumber}` (type `Literaturnachweis`, German field names) and administrative directives from `/v1/administrative-directive/{documentNumber}`. `createPageError` makes the error fatal, so the error page also shows after client-side navigation (see [Frontend application architecture](app-architecture.md#data-loading-convention)).
 
 Then:
 
-- `parseDocument(html)` (`utils/htmlParser.ts`) returns a `Document`. It uses `DOMParser` in the browser and jsdom during SSR, and wraps HTML fragments in a `<div>` first.
-- Helpers in `utils/caseLaw.ts`, `utils/literature.ts` and `utils/administrativeDirective.ts` pull sections and the table of contents out of the DOM. `isDocumentEmpty` decides whether `IncompleteDataMessage` is shown.
+- `useDocumentHtml` returns processed data, not raw HTML: the `body` to render with `UiHtmlContent`, `isEmpty`, and `text.sections` (id and first `<h2>` of every `<section>`, for the table of contents) and `text.firstParagraph` (for SEO). Pages no longer parse HTML themselves.
+- `isEmpty` decides whether the text tab is shown or `IncompleteDataMessage` appears.
+- Literature distinguishes ULI and SLI by `literaturtyp` and shows different detail items (`getUliLiteratureDetailItems`, `getSliLiteratureDetailItems` in `utils/literature.ts`).
 - `TabsLayout` shows the document text, a details tab (`DetailsList`, `Metadata`) and, for case law, *Zitierungen*. The citations tab only appears when `usePrivateFeaturesFlag()` is set.
 - **Zitierungen come from the API metadata, not the HTML.** `getZitierungen(rechtsprechung, from)` (`utils/zitierungen.ts`) reads the `zitierungen…` lists of the case law response and builds three groups: active case law citations, passive case law citations, and passive literature (SLI first, then ULI). Each entry is formatted by type:
   - case law: `<Art> <Gerichtstyp> <Gerichtsort>, <Datum> — <Aktenzeichen>`
@@ -85,16 +86,20 @@ Norm routes follow the ELI levels (see [Document kinds and identifiers](../conce
 
 1. `GET /v1/legislation/eli/{expressionEli}`, the metadata.
 2. From `metadata.encoding`, it picks the `text/html` entry's `contentUrl` and fetches the rendered manifestation. A missing `contentUrl` is an error.
-3. It parses the HTML and extracts the parts the layout places separately: heading, official and unofficial footnotes, the official table of contents, the preface note, *Standangaben*, and the body. The *Vollzitat* is not taken from the HTML: the page shows `metadata.fullCitation` from the API. It also notes whether the body is empty.
-4. **Link rewriting.** The backend emits cross-references relative to the API (`{subtype}/{eId}.html`). The page's `rewriteLink` turns those Einzelnorm links into portal article routes (`<current path>/<eId>`), keeps anchors as they are, and adds the `from` parameter to same-origin links so the back link still works. External links are left alone.
+3. It processes the HTML (`processNormHtml`) and takes out the parts of the *Dokumentenkopf* that the layout places separately, using German names: `titel`, `amtlicheFussnoten`, `nichtamtlicheFussnoten`, `besondererHinweis` and `inhaltsuebersicht`. The rest of the Dokumentenkopf and the `akn-proprietary` block are removed, and what remains is the `body`. A transform puts consecutive `(+++ … +++)` blocks in the unofficial footnotes on separate lines. Emptiness is checked with a norm-specific rule.
+4. **Link rewriting.** The backend emits cross-references relative to the API (`{subtype}/{eId}.html`). The `rewriteLinks` transform calls `rewriteNormLink` (`utils/norm.ts`), which turns those Einzelnorm links into portal article routes (`<current path>/<eId>`), keeps anchors as they are, and adds the `from` parameter to same-origin links so the back link still works. External links are left alone.
 
-Leaving the page while the norm is loading cancels the request. Nuxt then resolves with status `idle`, and the page throws an `AbortError`, which is not reported to Sentry. Any other missing data throws the HTTP status, or 500.
+The **Vollzitat**, **Stand** (`standangabe`) and **Hinweis zum Stand** (`standDerDokumentarischenBearbeitung`) are not taken from the HTML. The details list shows them from the API metadata, which the backend fills from the work-level `metadaten.xml`. `Dokumentenkopf.vue` renders the title (falling back to the title from the metadata) and the official footnotes, which `DokumentenkopfFussnoten.vue` collapses when they are long (`text.amtlicheFussnotenLength`).
+
+Leaving the page while the norm is loading cancels the request. Nuxt then resolves with status `idle`, and the page throws a non-fatal `createError` with an `AbortError` cause, which is not reported to Sentry. It must not be fatal, or the error page would appear on the page the user navigated to. Any other missing data throws a fatal page error with the HTTP status, or 500.
 
 The page also loads the related information: the English translation link (if `/v1/translatedLegislation` knows the abbreviation), the list of versions (`useNormGesamtausgaben`, `GesamtausgabenList`), and version warnings (`VersionWarning`) when the shown expression is not the one currently in force. Components for this live in `components/documents/norms/`.
 
 ### Article page
 
-`[eId].vue` loads the article HTML (`useFetchNormArticleContent`) and, in parallel, the article's versions (`useArtikelFassungen`, using `/v1/article/…`) and the valid versions of the norm. `ArticleVersionWarning` and `ArtikelFassungenList` show how this article changed over time. If any of these requests fails, the page throws.
+`[eId].vue` loads the article HTML (`useFetchNormArticleContent`, which takes the `h2.einzelvorschrift` heading out as `ueberschrift`) and, in parallel, the article's versions (`useArtikelFassungen`, using `/v1/article/…`, whose Fassung HTML also goes through `processHtml`) and the valid versions of the norm. `ArticleVersionWarning` and `ArtikelFassungenList` show how this article changed over time. If any of these requests fails, the page throws a page error.
+
+If the norm has a `fullCitation`, the article page shows it under the heading in a collapsed "Vollzitat" accordion, and as plain text when printing.
 
 ## Translations
 
@@ -106,5 +111,5 @@ Each kind has a composable (`useCaselawSeo`, `useNormSeo`, `useArticleSeo`, `use
 
 ## Tests
 
-- Unit tests next to each page, composable and component (`*.spec.ts`), for example `useFetchNormContent.spec.ts`, `htmlParser.spec.ts`, `components/documents/**/*.spec.ts`.
-- E2E: `gesetze.spec.ts`, `normArticle.spec.ts`, `normVersions.spec.ts`, `normRisAbbreviation.spec.ts`, `gerichtsentscheidungen.spec.ts`, `literaturnachweise.spec.ts`, `verwaltungsregelungen.spec.ts`, `translation*.spec.ts`. They run against the backend's E2E data (see [Frontend and E2E testing](../testing/frontend-testing.md)).
+- Unit tests next to each page, composable and component (`*.spec.ts`), for example `useFetchNormContent.spec.ts`, `useDocumentHtml.spec.ts`, `utils/html/*.spec.ts`, `components/documents/norms/Dokumentenkopf.spec.ts`.
+- E2E: `gesetze.spec.ts`, `normArticle.spec.ts`, `normVersions.spec.ts`, `normRisAbbreviation.spec.ts`, `gerichtsentscheidungen.spec.ts`, `literaturnachweise.spec.ts`, `verwaltungsregelungen.spec.ts`, `translation*.spec.ts`, `errorPage.spec.ts`. They run against the backend's E2E data (see [Frontend and E2E testing](../testing/frontend-testing.md)).

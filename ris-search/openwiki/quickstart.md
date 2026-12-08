@@ -5,7 +5,7 @@ description: Entry point to the ris-search (NeuRIS portal) wiki. Says what the r
 tags: [quickstart, overview, navigation, onboarding]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-3faa2b7bad407fd5927e0131
     resource: repo://backend/build.gradle.kts
@@ -15,7 +15,7 @@ sources:
     resource: repo://frontend/package.json
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Quickstart
@@ -56,6 +56,7 @@ You need a GitHub Packages token in Gradle for two private dependencies, and the
 | Understand the Nuxt app layout, data loading, config, feature flag | [Frontend application architecture](frontend/app-architecture.md) |
 | Work on `/suche` or `/erweiterte-suche` | [Search UI](frontend/search-ui.md) |
 | Work on a norm, decision, literature or directive page | [Document detail pages](frontend/document-pages.md) |
+| Show, transform, extract or sanitize HTML from the backend | [Frontend HTML processing pipeline](frontend/html-processing.md) |
 | Build or change a reusable component, typography or icons | [UI components and styling](frontend/ui-components.md) |
 | Touch Sentry, PostHog, consent, feedback, metrics or alerts | [Observability and analytics](integrations/observability-and-analytics.md) |
 | Write or run backend tests | [Backend testing](testing/backend-testing.md) |
@@ -66,9 +67,11 @@ You need a GitHub Packages token in Gradle for two private dependencies, and the
 
 - **One backend binary, two modes.** Without arguments it serves the API. With `--task import_norms` and similar it runs a job and exits. Kubernetes CronJobs outside this repository schedule the jobs.
 - **Import state lives in S3**, as status files in the portal bucket, not in OpenSearch as ADR 0015 says. The index can always be rebuilt from the buckets.
-- **Production exposes less.** In the `production` profile `/v1/**` needs an API key, and the literature, administrative directive and Rechtsprechung controllers are not registered.
+- **Production exposes less.** In the `production` profile `/v1/**` needs an API key, and the literature (`/v1/literaturnachweise`, `/v1/literature`), administrative directive and Rechtsprechung controllers are not registered.
+- **The API is not versioned yet.** Until go-live, paths and fields are renamed to German and trimmed to what the portal needs in place (ADRs 0027–0029). `/v1` is only a prefix.
 - **Field codes are index aliases.** `AZ:`, `TP:` and friends are defined in the OpenSearch templates, and they are part of the public query vocabulary.
 - **Templates apply to new indices only.** A mapping change needs a new dated index and an alias switch.
 - **Domain terms stay German** in code (ADR 0024), mixed with older English names.
-- **The frontend fetches at page level** with top-level `await` and `createError`. The search pages are the documented exception.
+- **The frontend fetches at page level** with top-level `await` and `createPageError` (a fatal `createError`, so the error page also shows after client-side navigation). The search pages are the documented exception.
+- **Backend HTML is never rendered raw.** It goes through `processHtml`/`processSnippet` and `UiHtmlContent` (ADR 0030). Document HTML is not sanitized yet; each use case opts out explicitly until its allowlist exists.
 - **The frontend uses no component library.** `components/ui/` is custom (reka-ui under two components) and must stay free of Nuxt so Storybook can render it.

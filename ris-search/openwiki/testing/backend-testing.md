@@ -1,11 +1,11 @@
 ---
 type: testing
 title: Backend testing
-description: How the backend is tested. Covers the three Gradle JVM test suites (test, integrationTest with Testcontainers OpenSearch and S3Mock, dataTest for search quality against a data set), the shared testFixtures (the `test` profile, XSDs, LDML samples, NormTestDataBuilder), the E2E fixtures in backend/e2e-data, and how to run each suite.
+description: How the backend is tested. Covers the three Gradle JVM test suites (test, integrationTest with Testcontainers OpenSearch and S3Mock, dataTest for search quality against a data set), the shared testFixtures (the `test` profile, XML validators backed by the ris-xml-schema grammars, LDML samples, NormTestDataBuilder), the E2E fixtures in backend/e2e-data, and how to run each suite.
 tags: [testing, backend, junit, testcontainers, opensearch, fixtures, gradle]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-16T12:00:25.961Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-3faa2b7bad407fd5927e0131
     resource: repo://backend/build.gradle.kts
@@ -19,13 +19,17 @@ sources:
     resource: repo://backend/src/testFixtures/java/de/bund/digitalservice/ris/builder/NormTestDataBuilder.java
   - id: openwiki-source-8832452ed1c21552a3086202
     resource: repo://backend/src/testFixtures/java/de/bund/digitalservice/ris/builder/NormWorkMetadataTestDataBuilder.java
+  - id: openwiki-source-000524a5277309e11a905a47
+    resource: repo://backend/src/testFixtures/java/de/bund/digitalservice/ris/utils/LiteratureXmlValidator.java
+  - id: openwiki-source-937e93801fb8cda10588635b
+    resource: repo://backend/src/testFixtures/java/de/bund/digitalservice/ris/utils/NormXmlValidator.java
+  - id: openwiki-source-f9444f090e8083d9f9bb2c1d
+    resource: repo://backend/src/testFixtures/java/de/bund/digitalservice/ris/utils/XmlValidator.java
   - id: openwiki-source-ba5af929d63be22e6045b710
     resource: repo://backend/src/testFixtures/resources/application.properties
-  - id: openwiki-source-713f11cb9373adaa909a72e9
-    resource: repo://backend/src/testFixtures/resources/Grammatiken/Norms/norm-work-metadata.xsd
   - id: openwiki-source-0917eab84cccd3695b3418b4
     resource: repo://doc/adr/0023-norm-test-data-builder.md
-generated: { by: "claude-code", at: "2026-11-16T12:00:25.961Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Backend testing
@@ -61,10 +65,10 @@ Running locally needs Docker. The tests are CPU-heavy. Stop other OpenSearch con
 | Source | Contents | Used by |
 | --- | --- | --- |
 | `src/testFixtures/java/.../builder/NormTestDataBuilder` | Fluent builder that generates valid norm LDML, creates GUIDs and eIds automatically, and validates the result against the norm XSDs (ADR 0023) | Norm mapper, indexing and search tests. Use it instead of raw XML or templates |
-| `src/testFixtures/java/.../builder/NormWorkMetadataTestDataBuilder` | `buildMetadatenXml(vollzitat)` builds a work-level `metadaten.xml` with JAXB and validates it against `norm-work-metadata.xsd`. The full citation lives there, not in the expression LDML | Norm indexing tests that need a *Vollzitat* |
+| `src/testFixtures/java/.../builder/NormWorkMetadataTestDataBuilder` | `buildMetadatenXml(vollzitat[, standangabe, standDerDokumentarischenBearbeitung])` marshals the production `NormWorkMetadata` JAXB model into a work-level `metadaten.xml` and validates it against `schema/norm-work-metadata.xsd`. The full citation and the Stand values live there, not in the expression LDML | Norm indexing tests that need a *Vollzitat* or Stand |
 | `src/testFixtures/resources/templates/case-law/` | Pebble template for case law LDML | Case law tests |
 | `src/testFixtures/resources/data/LDML/…` | Sample literature (`XXLU…`, `XXLS…`) and administrative directive files | Mapper and integration tests |
-| `src/testFixtures/resources/Grammatiken/` | XSD and Schematron grammars for norms and literature | `CaseLawXmlValidator`, `LiteratureXmlValidator`, builder validation |
+| `ris-xml-schema` (GitHub Packages dependency, also on the `testFixtures` classpath) | XSD grammars for norms, case law and literature, loaded from the classpath under `schema/…` (for example `schema/norm-regelungstext.xsd`, `schema/literature-uli.xsd`, `schema/caselaw-decision.xsd`). They replaced the copies that used to live in `src/testFixtures/resources/Grammatiken/` | `NormXmlValidator`, `CaseLawXmlValidator`, `LiteratureXmlValidator`, builder validation |
 | `src/testFixtures/java/.../LoadXmlUtils`, `ZipTestUtils`, `SharedTestConstants` | Helpers | Various |
 | `backend/e2e-data/{norm,caselaw,literature,administrative-directive,portal}` | Bucket layout used by the `e2e` profile | Imported at backend startup for Playwright tests (see [Local development](../operations/local-development.md#backend-profiles-locally)) |
 

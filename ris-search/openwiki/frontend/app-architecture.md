@@ -5,12 +5,14 @@ description: How the Nuxt portal frontend is structured. Covers the src/ layout,
 tags: [frontend, nuxt, vue, architecture, data-loading, ssr, config]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-16T12:00:25.961Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-fffeb0bedc741a5bdec1d9e7
     resource: repo://frontend/config/runtimeConfig.ts
   - id: openwiki-source-cc3f1d0259a2efebbe62cecf
     resource: repo://frontend/Dockerfile
+  - id: openwiki-source-9a8f3285e8869abc774cbc65
+    resource: repo://frontend/e2e/errorPage.spec.ts
   - id: openwiki-source-072fde324c5e2db471beefc4
     resource: repo://frontend/nuxt.config.ts
   - id: openwiki-source-1047363cf615000e4c9bb694
@@ -31,9 +33,11 @@ sources:
     resource: repo://frontend/src/server/routes/robots.txt.get.ts
   - id: openwiki-source-a3e8f63586275fb42c898b18
     resource: repo://frontend/src/types/api.ts
+  - id: openwiki-source-17d7a2c02c5595ab768e3939
+    resource: repo://frontend/src/utils/pageError.ts
   - id: openwiki-source-a898904f84c5914efef69e35
     resource: repo://frontend/start.sh
-generated: { by: "claude-code", at: "2026-11-16T12:00:25.961Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Frontend application architecture
@@ -48,7 +52,7 @@ The portal frontend (`frontend/`) is a server-side rendered Nuxt app written in 
 | `layouts/` | `default`, `document` (detail pages), `breadcrumbPage`, `markdownPage` |
 | `components/` | `app/` (header, footer, menus, skip links), `search/`, `documents/`, `analytics/` (consent and feedback), `staticContent/` and `prose/` (components usable from Markdown), and `ui/` (portable components, see [UI components and styling](ui-components.md)) |
 | `composables/` | `useRisBackend`, search state, SEO per kind, tracking, consent, … |
-| `utils/` | Pure helpers per document kind (`caseLaw.ts`, `norm.ts`, …), HTML parsing (`htmlParser.ts`), search helpers (`utils/search/`), formatting |
+| `utils/` | Pure helpers per document kind (`caseLaw.ts`, `norm.ts`, …), the HTML processing pipeline (`utils/html/`, see [Frontend HTML processing pipeline](html-processing.md)), page errors (`pageError.ts`), search helpers (`utils/search/`), formatting |
 | `types/` | `api-generated.d.ts` (generated from OpenAPI) and `api.ts` (hand-written aliases and generics on top) |
 | `middleware/` | `normsRisAbbreviationRedirect` |
 | `plugins/` | `risBackend` (`$fetch` instance) |
@@ -85,9 +89,11 @@ Document pages are described in [Document detail pages](document-pages.md).
 
 ### Data loading convention
 
-Pages load their data **at the top level of `<script setup>` with `await`**. Independent requests run in parallel with `Promise.all`, and the page calls `throw createError(...)` as soon as a fetch fails. The page therefore renders only once its data exists, and needs no loading states or missing-data branches. The case law page, for example, loads the JSON metadata and the `.html` rendition in parallel and throws on either error.
+Pages load their data **at the top level of `<script setup>` with `await`**. Independent requests run in parallel with `Promise.all`, and the page calls `throw createPageError(...)` as soon as a fetch fails. The page therefore renders only once its data exists, and needs no loading states or missing-data branches. The case law page, for example, loads the JSON metadata with `useRisBackend` and the `.html` rendition with `useDocumentHtml` in parallel and throws on either error. `useDocumentHtml` and its siblings fetch and process the HTML inside `useAsyncData` and return plain data, so the page never parses HTML itself.
 
-Components fetch their own data only when there is a reason to. The documented exceptions are the court filter (`components/search/CourtFilter.vue`), which loads suggestions on demand, and the two search pages. Those re-run searches without navigating, so they imitate a page load with `useLoadingIndicator()` and a loading state on the search button. Errors from `createError` end up in `src/error.vue`, which shows a not-found or generic error view with a search box.
+`createPageError` (`utils/pageError.ts`) wraps `createError` and marks the error as `fatal`. Nuxt only shows the error page for a non-fatal error during server rendering. Thrown on the client, for example after navigating from search results to a document that fails to load, a plain `createError` left a blank page. The detail pages and the translation page use `createPageError` for their fetch errors for that reason. `e2e/errorPage.spec.ts` opens each document kind from the search results with its `.html` request stubbed to 404 and expects the not-found page.
+
+Components fetch their own data only when there is a reason to. The documented exceptions are the court filter (`components/search/CourtFilter.vue`), which loads suggestions on demand, and the two search pages. Those re-run searches without navigating, so they imitate a page load with `useLoadingIndicator()` and a loading state on the search button. Errors from `createPageError`/`createError` end up in `src/error.vue`, which shows a not-found or generic error view with a search box.
 
 ## Server side (Nitro)
 

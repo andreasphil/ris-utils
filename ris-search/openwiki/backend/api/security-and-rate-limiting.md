@@ -5,8 +5,10 @@ description: Who may call the backend API in which environment. Covers the per-p
 tags: [security, backend, api-keys, cors, csp, rate-limiting, frontend]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
+  - id: openwiki-source-02bdf89eda9e8b2d02a583f0
+    resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/client/posthog/PostHogClient.java
   - id: openwiki-source-2154834ff89c941d00ac8e4f
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/CorsConfig.java
   - id: openwiki-source-73ac12375e8bd85f13135edc
@@ -27,7 +29,7 @@ sources:
     resource: repo://frontend/src/server/api/feedback.post.ts
   - id: openwiki-source-361f96a4905c2b7d4bd4f5e5
     resource: repo://frontend/src/server/utils/sameOriginUrl.ts
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # API security and rate limiting
@@ -68,7 +70,7 @@ An `AuthenticationManager` bean is declared only so that Spring Boot does not cr
 
 ## Rate limiting
 
-`RateLimitFilter` is a `OncePerRequestFilter` that counts requests per client IP (`request.getRemoteAddr()`) in a Caffeine cache. Each entry expires a fixed time after it was created, so the window is fixed and starts with the first request; later requests do not extend it. Once the count reaches the limit, the filter answers `429` until the entry expires. Requests under the actuator base path are never limited.
+`RateLimitFilter` is a `OncePerRequestFilter` that counts requests per client IP (`request.getRemoteAddr()`) in a Caffeine cache. Each entry expires a fixed time after it was created, so the window is fixed and starts with the first request; later requests do not extend it. Once the count reaches the limit, the filter answers `429` until the entry expires. The 429 carries a `Retry-After` header with the seconds left in that IP's window, rounded up and at least 1, so a client that waits that long is not limited again. Only the initial dispatch is counted (async and error re-dispatches are skipped), and requests under the actuator base path are never limited.
 
 `WebMvcConfig` registers two instances:
 
@@ -83,7 +85,7 @@ The counters live in memory in each pod. They are not shared across replicas and
 
 ## The portal header is not a credential
 
-The frontend sends `X-RIS-PORTAL: true` with every API call. The backend reads it only in `ApiMetricsFilter` (active when `posthog.track-api-calls=true`), to label API usage events as portal or external traffic. It grants no access and does not bypass rate limiting. See [Observability and analytics](../../integrations/observability-and-analytics.md).
+The frontend sends `X-RIS-PORTAL: true` with every API call. The backend reads it only in `ApiMetricsFilter` (active when `posthog.track-api-calls=true`), to leave portal traffic out of the API usage events: `PostHogClient.submitApiEvent` drops every request marked as a portal request, so the sampled `api_call_performed` events only count external clients. It grants no access and does not bypass rate limiting. See [Observability and analytics](../../integrations/observability-and-analytics.md).
 
 ## Frontend side
 

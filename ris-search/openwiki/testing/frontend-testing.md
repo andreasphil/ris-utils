@@ -5,12 +5,14 @@ description: How the frontend is tested. Covers Vitest unit tests in the Nuxt en
 tags: [testing, frontend, vitest, playwright, e2e, accessibility, storybook]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-ca04911f6e4b45f5834a6f2e
     resource: repo://.github/workflows/e2e.yml
   - id: openwiki-source-1e9596d9a6d0353dac6c41ba
     resource: repo://frontend/e2e/accessibility.spec.ts
+  - id: openwiki-source-9a8f3285e8869abc774cbc65
+    resource: repo://frontend/e2e/errorPage.spec.ts
   - id: openwiki-source-bba4613cf630522096870800
     resource: repo://frontend/e2e/utils/fixtures.ts
   - id: openwiki-source-1047363cf615000e4c9bb694
@@ -21,7 +23,7 @@ sources:
     resource: repo://frontend/sonar-project.properties
   - id: openwiki-source-f6ccde2440cc497427ba6702
     resource: repo://frontend/vitest.config.ts
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Frontend and E2E testing
@@ -75,6 +77,7 @@ Import `test` and `expect` from `./utils/fixtures`, not from `@playwright/test`:
 | `suche`, `erweiterteSuche` | [Search UI](../frontend/search-ui.md) |
 | `gesetze`, `normArticle`, `normVersions`, `normRisAbbreviation`, `translation`, `translationsList` | Norm and translation pages |
 | `gerichtsentscheidungen`, `literaturnachweise`, `verwaltungsregelungen` | Other [document pages](../frontend/document-pages.md) |
+| `errorPage` | Opens each document kind from the search results with its `.html` request stubbed to 404 (`page.route`) and expects the not-found page, which checks the fatal page errors after client-side navigation |
 | `accessibility` | `@axe-core/playwright` (`AxeBuilder`) scans of a list of pages, which must have no violations |
 | `skipLinks`, `robotsTxt`, `cookieEinstellungen`, `feedback`, static pages | Cross-cutting features |
 

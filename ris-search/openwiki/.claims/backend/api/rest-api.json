@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a465cb041d6113da0a170af51960336085e7ca44374c0561975e55910ff9623d",
+  "pageVersion": "sha256:d18a1df0e5f5b98be2ffb45b168eda52d99e6dfa896dac2f7bb9e45d58279de3",
   "claims": [
     {
       "id": "claim_e58f33a8bfee4cc8ab5474ae51bb0a1f",
       "statement": "All public API paths are defined as constants under the /v1 base in ApiConfig.Paths, including per-kind resources, changelog, lucene-search, sitemaps, statistics, bulk zip links and the JSON-LD context.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ApiConfig.java#L18-L66",
-          "version": "repo-lines-v1:sha256:8eac65b76a2c0f5b647280093219c2ab6cd1cac67b4721a2434fea93530299e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODJmYjZlNjllZTRlZDBjZGQyY2YyZjMyYzU0MTBhZTYwY2NmMTYwMjRjMzliYzE0NjBlOTU3ZWVmMmQ0NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNjQ5MTU3YmFkZmFlZWE2YzQ3ZDE2OGFmYTc2NmU1NzJmODI5NDBhOTEyZTJkOGJiMzY4YTVmNjc3NTg2MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYWU0YThmNmE1OWRhMmYzNTg3ZDI4OGQ4M2Q0NTIxNjQxYzU3M2IxMzEyYjhjNzJiNmYzYzUxZjBlMDlkMWUifQ"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ApiConfig.java#L18-L68",
+          "version": "repo-lines-v1:sha256:62723a6f604c74503045bd26af3788717595fc8319419f7a76a6def02fc7dc89:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODJmYjZlNjllZTRlZDBjZGQyY2YyZjMyYzU0MTBhZTYwY2NmMTYwMjRjMzliYzE0NjBlOTU3ZWVmMmQ0NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkNjQ5MTU3YmFkZmFlZWE2YzQ3ZDE2OGFmYTc2NmU1NzJmODI5NDBhOTEyZTJkOGJiMzY4YTVmNjc3NTg2MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYWU0YThmNmE1OWRhMmYzNTg3ZDI4OGQ4M2Q0NTIxNjQxYzU3M2IxMzEyYjhjNzJiNmYzYzUxZjBlMDlkMWUifQ"
         }
       ]
     },
@@ -17,7 +17,7 @@
       "statement": "A case law decision is served as JSON-LD metadata from OpenSearch, as XSLT-rendered HTML and raw XML from object storage, as a streamed ZIP of all its files, and image attachments fall back to a placeholder PNG when missing.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/RechtsprechungController.java#L168-L350",
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/RechtsprechungController.java#L167-L349",
           "version": "repo-lines-v1:sha256:804671c878133f19fbfe4b0d1d34b0f7e5ba8197b4f130e25e48eb9b5ae3215e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyY2MxYjAyZGI4M2M1NGIyYTBkMDNlZDkyZDM3MzM1NGMyZGQ4N2I5YTJlMDVjZDBmYTU5MWQ0NjQyYzE2NDZkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0YWYyMzBhYTAzMWQzOTAxMjFjNDViZjQ2ZTdiZmQxOGYxYTg5Mjk2ZWM5MjRmYzhmMDVjODZiN2MwNDc4ZWJhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YjQ5YTI1OGZjN2I2MDViMDk5NDk4ZGRhMWM4NTRiZWU0Zjg3ODM4ZDIzMmNmNGEzMmNmNjg2ZDA1ZWJhMGQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NjUyMGNkODU3YTAyMDNkZDQ3MzRmYjk0NjE0YjcxYTk0Mjk3ODljZTM1Y2Y0N2FkNDJkODdkOTgxMTM3MWNiIn0"
         }
       ]
@@ -31,8 +31,8 @@
           "version": "repo-lines-v1:sha256:697f6505ccd2a376c858079bc89f60faddbfbe1638aecfcb7288680b846ebfd2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk3ZjY1MDVjY2QyYTM3NmM4NTgwNzliYzg5ZjYwZmFkZGJmYmUxNjM4YWVjZmNiNzI4ODY4MGI4NDZlYmZkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk3ZjY1MDVjY2QyYTM3NmM4NTgwNzliYzg5ZjYwZmFkZGJmYmUxNjM4YWVjZmNiNzI4ODY4MGI4NDZlYmZkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmQ5ZmM3YzlmZjY3OTEwOTYyNjUxNDgwM2EzZmRiNGVmMDE0NzU5ZDZkZTkwNTBkODEwMDVjYWQ4MWUxZWRmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I0ODJlZDk5YmI5OWFiZDk3MDgyZmZmZjZmZjE0NDljZDA4ZjkxOGNkYzk3MzI4MmVmZmY4MzRlYTIxNWNlYyJ9"
         },
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/LiteratureController.java#L5-L6",
-          "version": "repo-lines-v1:sha256:1a9dad4f4d39f8d21ff9e1a4d37df647b67fa4a3bf8bc00dafcb8a51e00ef50b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY5OWI4ODk2ZDhlMDIyNTRjZDgzODlmNmUzNjU2MDE2Njc1M2Y5NDFhZjQxZGI1NzJhYjBkYmYxODcxMTI1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzMmM5NWM1ZjI1ZDFkM2I1ZWU2MmU0ODQxOWI2Y2E0NWYyYzIxYmNmZjExOWE2ZDFkYzNhYjU1ODBjMTEzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJhYTA4N2FjOGRkNWFmZGEyOTkzY2MzZTJkZTVjY2FlOWRmZGFjMWMzODg4MzgyNmVjMzRhMTU0M2VkYjIzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzBkNThjNjAxZjE0MmEwNWQ1ZTE3ZjVlYzYyYjJjZjQ4YmE3YTc3ZTdjMmZhYjU2NDhjODc0Zjc3OWI1MzQ5YiJ9"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/LiteraturnachweiseController.java#L5-L6",
+          "version": "repo-lines-v1:sha256:ba5d3acfdc78052ac15383ea80bc35545e1388e2bd46a4662075bb6f30e70461:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBiNzM0OGM0NzVjNmYyY2FmMmJlNTNhYjM0YTgwNTg5ZmQ5NTQ4NWM4M2Y1NGRkODA0YTg4MWZhMTRkMWViMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE1MzViNWIxOWJmZTMzYTI0MzlmNDRkZWZkODRlNWQwZjU2OGM0OTM1Yzc1OGE0NzMwMTQxZmM0ZjVmNDQ5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJhYTA4N2FjOGRkNWFmZGEyOTkzY2MzZTJkZTVjY2FlOWRmZGFjMWMzODg4MzgyNmVjMzRhMTU0M2VkYjIzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzBkNThjNjAxZjE0MmEwNWQ1ZTE3ZjVlYzYyYjJjZjQ4YmE3YTc3ZTdjMmZhYjU2NDhjODc0Zjc3OWI1MzQ5YiJ9"
         },
         {
           "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/NormsController.java#L29-L29",
@@ -115,12 +115,12 @@
       "statement": "Legislation expression responses include a fullCitation field mapped from the indexed norm.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormSchemaMapper.java#L60-L63",
-          "version": "repo-lines-v1:sha256:f5780afbd45b0c75915c9c6b6325ceea7a56c0b74297bcb977d9b4fb7b5dc2f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVjMWY2Y2JmNjgyMTY1ZDQ3MWEyN2VhODM5YzZiNmRkMmRmMTFjNzZiMDIwOGVkNWQ2MDUzNGJhYmIyYmZjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxZGI3N2NjZTJjYTg4YmE2ZGIxOWMyNDUzMmFmN2EzNzNlMTVlYzUyYmMzMzg3MTUwYzQ4NmE3MDVjMjA3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTlmYThiZGY2MGUzM2EwNDIwOWMyYTVkOWJkNTdhMjQ0Y2M2OWY1ZmEzYjA0YzNkNzQ4YTNkZGY4MjI5ZjFjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJiMTFlYWY1YzBkYWNhMjZiZmY5ZGE4Zjc5ZGQ0ZjgxZjhlYjMxOTYzOGMyMjUzMjM5Mzg1MTI3MjRiMmZkYSJ9"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/NormSchemaMapper.java#L60-L65",
+          "version": "repo-lines-v1:sha256:5d147a5fe0ca6956bac8287447c6e1944f24b9b4d5ea19bbb0fab1a414568f67:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVjMWY2Y2JmNjgyMTY1ZDQ3MWEyN2VhODM5YzZiNmRkMmRmMTFjNzZiMDIwOGVkNWQ2MDUzNGJhYmIyYmZjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxZGI3N2NjZTJjYTg4YmE2ZGIxOWMyNDUzMmFmN2EzNzNlMTVlYzUyYmMzMzg3MTUwYzQ4NmE3MDVjMjA3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTlmYThiZGY2MGUzM2EwNDIwOWMyYTVkOWJkNTdhMjQ0Y2M2OWY1ZmEzYjA0YzNkNzQ4YTNkZGY4MjI5ZjFjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJiMTFlYWY1YzBkYWNhMjZiZmY5ZGE4Zjc5ZGQ0ZjgxZjhlYjMxOTYzOGMyMjUzMjM5Mzg1MTI3MjRiMmZkYSJ9"
         },
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/schema/LegislationExpressionSchema.java#L45-L52",
-          "version": "repo-lines-v1:sha256:6205020629d5ddee0a95fdac3c7a7e8d5188ca2fb7424957bf2ba7e01c66b232:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODJiYTIwNjZkNTA2M2FiN2ExNzM2MTJmNjllNTEzNWI5ODhlYzhmMmEzMzE1MGFiNWVlOTU0YTU0YWQ5MjVjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA0ZDkxYTFlYTFhMTRlYmYyOTc2MjA3ZGJjOTA3YTc1ZDEzODYyZmRhNzg4NjY1M2NlYWM4NzFlNDM1YmFhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVlZjUzOTkzMDIzNDkzZTM1ZTM4ODk1M2Y3ZDUyOWMyNDkwNGMwN2ZlZjcxNzU2ZjVhNjllYmIxOGE2YTZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzY4Yzc5MzI5MTBkNTU0YjU1MzM4ZTZlZjI5ZTM4MDgxZDhlYzYzZTdkYzliYWIzNWM0OTdmMGMzODA0ZGY5MyJ9"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/schema/LegislationExpressionSchema.java#L45-L64",
+          "version": "repo-lines-v1:sha256:ed40c1f7227d715dd1940ed8d95b703210a88e7fb2e642328c2d91587d4ce9f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYmEyMDY2ZDUwNjNhYjdhMTczNjEyZjY5ZTUxMzViOTg4ZWM4ZjJhMzMxNTBhYjVlZTk1NGE1NGFkOTI1YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNGQ5MWExZWExYTE0ZWJmMjk3NjIwN2RiYzkwN2E3NWQxMzg2MmZkYTc4ODY2NTNjZWFjODcxZTQzNWJhYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZWY1Mzk5MzAyMzQ5M2UzNWUzODg5NTNmN2Q1MjljMjQ5MDRjMDdmZWY3MTc1NmY1YTY5ZWJiMThhNmE2ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2OGM3OTMyOTEwZDU1NGI1NTMzOGU2ZWYyOWUzODA4MWQ4ZWM2M2U3ZGM5YmFiMzVjNDk3ZjBjMzgwNGRmOTMifQ"
         }
       ]
     },
@@ -133,7 +133,7 @@
           "version": "repo-lines-v1:sha256:48c241bb1e48e6c7061beb0dc5cabc49f65035561bdd25deda4559f5ee753ea2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMGM4YTA2NGQxOTU3NzQwNWUzZjNiMDczMzRmNTk5YTViNTE0N2E3ZWMxYTI2Y2RjY2I0NTMwODc1ODZhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2MTkzNjliZGQ4NDVkYWExY2Q4OTYwN2U3ZGIzNDJjNTY5YzMzNGU4NjQ4OGM5MGYxZDM0ZDJlOTllZDkyMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/zitierungen/Fundstelle.java#L9-L14",
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/opensearch/zitierungen/Fundstelle.java#L11-L16",
           "version": "repo-lines-v1:sha256:62d6c043169053cdfac393276c8f9acb549d65948861315bd1772d37010602a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIwMTExYjMxMWM4ZTVjOTU5YzZlZTQ4NjFmZjIxYzBlZTY4ZTBiOGMxMTUxN2M0YzJhYjdiOTE3MmFkNmI1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJjMTQ1MWNiZjA1NDIwNTA4OWRmM2ZmYmQ3ODExMDRkYzY3OGQ3NmE1OTRhOTRkMWFkZTA4NGE2MTdhYWQ5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzRjM2ZiYzc3MzI4YjkyZjg0NGYwZmZlZjA0ZjBmYzFiMDJjYWRjMjg0MDVhMjYyZmQ5ZTM5NDMyZGU1M2Q3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThhNDc0Yzk4YzAwNzllZDUzNDM2ZjI0MmQ5NDE1ODEyMWQyZTczYTI3MDc5OTE1NDk0YjYxZDg4NDQ1MTc1YyJ9"
         },
         {
@@ -141,10 +141,46 @@
           "version": "repo-lines-v1:sha256:fe467877e329d29fad7e539e4d366cafea467fe8e89807d784d100fa36cac3c7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1NWU3NDdhZTI3NjViZDJkY2JlZjNkZGQ3OWFmMDgzYjQxOWIxMmVjN2EwZTRmZTBjMTQxMTRjYTViNTA2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNlZTBkYjVkNDVmMGY2OWM4N2MxNWZkNzdhOTY3ODFkNzVjMTczZjRjNTVjNjZjZDE4MjJhZWY1OGY4MjJjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI2MWM5NzBjNDUyOWZhN2YyZjczOWM5YjA4OWU4ODA4NzFmN2NiMjkzOGQyMDA4Njg3MTM0MmFlMTE4OGEzNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI1YWIyMzA1M2JiNTk2Zjk4Yzc5ODY4NzRhZWEzMmRmNzc3ODhhNjAxNGQ2NzY4YmZhOTZhNjBkMWJmN2MwMiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_de62962868b14969b1e814f7f1be912e",
+      "statement": "Literature is served under /v1/literaturnachweise by LiteraturnachweiseController with a German-named LiteraturnachweisSchema, while the older /v1/literature endpoint remains registered; both are excluded from the production profile.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/config/ApiConfig.java#L30-L33",
+          "version": "repo-lines-v1:sha256:3372d13b49934caad61b773efd535a0574979bc7c81da074c0d4d90ad3ee4829:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZlMDdmY2UzZGJlMTY2OTRjNTg1Y2Y2YWZkOTU0NDAwNTFiZTFkNjQ3NmM3MWQ3M2M0MzBmZmY3MGNkNDM0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYxOTUwNTcyOTY4YjEwMDY3Y2EwOTRkZjRjNTM2N2M1ODEwM2QxZjc3NGJmNTRhYmQ5ZTE4N2RjYmFkN2E2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQ5YjU0YjQxNzE2N2IzZDYzOTE2YjBjN2Q4N2MxNzM1MjU5NjE2OGJmMmExYjZhNzgzOTJjOGIyNjBiOTY5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNmMTJhY2MyNTFiYTU3MGU5MGQ4ZjIzNTg5YjU4YTI5MjMzMjM4YWY5MDJkZWJkZGM2ZGM5ZmViNjM5ZDA5NSJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/LiteratureController.java#L58-L59",
+          "version": "repo-lines-v1:sha256:532312cc53432520b04a11745d78c1b43a398c3441dfdb7f80090d7625ff5513:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjRiZDFiYTVmZWI3YWZlMjY0NzNmMDY2NjcwOTJmODMwZDAzYTk5YzIzYWZiMjYzMTk5YmE1MzAxZWMwMGI4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZmMjk5NmM3MDM4MDVmYTA5Nzg5NjhiMGU1M2RiOTQ4OWMwZjQxNDJlMTVmMGY5MDQ1YzhlMmQ1YzlmOTJmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI4NzU0NDZmZWY2OTBhZTc1MTRiNzFjMDcxNmY2M2IxOWEwNGVmMGIxYjQxY2VmNmVhOGFhYmIyZWRkOTYwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFhOTE3ZWFmOTdiZGM3YWFmNmYyNmFlZTJiMGJmMmE3NzM5MjAzODc4ZmExNTE3MzIzYzdjMGFhMTM0YzhlNyJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/controller/api/LiteraturnachweiseController.java#L54-L59",
+          "version": "repo-lines-v1:sha256:14bd6e6d1f06e1a16e90575410f6c6b1170f55e6f25d9f6c2085b68a64437a98:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDhlMzczMWU0NDg5MzU4MTI2M2QyZDUyZjczOGFkZjM1NWU4MmQ1YjE4Yjg0MmFhZDAwYzJmNmMwMTNiYjI5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVmZjdkODk3MzcyYzZlOTA3NGY1OTczZDgyZWFjYmFlYmRkNGU0YjlmZTdkYzllODE3NjFlY2E1ZTQ3OThiYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmMzZDQ4NDc1ZDU1NDdmMWJiNDZkZTI3YTRiNmE0MDBiOGY2NjUyMWZhMDUzN2M3ZDgwMWY2ZjA2MmFlZTA1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWFlMjI0ZTBiMTU4NTc4ZDJjMGE0NGUyMzRkNjc3MDBjNmI5ZTUxYjMzYzBmMWU5MDcyMzM5MzRjZjkyNDQ1MiJ9"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/schema/LiteraturnachweisSchema.java",
+          "version": "repo-file-v1:sha256:f2e804e9c1acf3b2eebe5be2ce59813b15f9da85e005970a188843b2099ce9e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_5701f800908642179d1ac6e2e047234c",
+      "statement": "Citation-like response objects such as ZitierungRechtsprechungSchema carry two JSON-LD types, the common Verweis type plus the target kind, via MultiTypedJsonldResource.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/schema/MultiTypedJsonldResource.java",
+          "version": "repo-file-v1:sha256:bc9a2760cb21eaccf06ae0583a33548b043966454bc625f685f0bba77f55c2bb"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/schema/ZitierungRechtsprechungSchema.java",
+          "version": "repo-file-v1:sha256:00d2db3cda198c4a5de95fb459f5942f265581497057f777199f703966beda62"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-16T12:00:25.961Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

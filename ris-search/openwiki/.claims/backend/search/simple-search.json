@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8b3138497f726eaeacb9106d6b15d1311d859475cf9ea96ef84a12ba42cabdbe",
+  "pageVersion": "sha256:2669287720167f48e5550646cb2a01530fed6d374a0b05c055cdf25b38d44494",
   "claims": [
     {
       "id": "claim_df89313b2c354759a10e2e53c616b94c",
@@ -27,8 +27,8 @@
       "statement": "Field boosts are expressed as ranks mapped to weights (rank 1 = 5.0, rank 2 = 1.8 down to rank 9 = 1.1); unranked fields default to 1.0.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/CaseLawSimpleSearchType.java#L24-L64",
-          "version": "repo-lines-v1:sha256:6684fc8a9c376ea7d5aac64c478e2152dda5125c2c6baa8664eeb3e6dfb1a3c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMzcwY2VhODcyMDUxMDI3ZjNmZGRlNmU1MDE5MmM5YmFjZWYwNmRjMjdmMDg0NmQ0YTk2OTg0MDgwOTVlNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NTgwNmJmMzA2YmE2Nzk0MTQ4OGM3MmFkNTMzYjYwNDUzZDA5MTUwNTc0ZjFmMmM3MjhhNzVkNjgzNGRlNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMDQ4M2MxMWFiMTZlODk3NWU0YmZkNjViYmY5MDIyMjM2MGIyOWFkZGE0M2JlZTRkMTM3NmVkNDM3NjZmNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYzAxOWJjOWNlYmVhNDYxNmJlN2U5NWFiNzk5ZDk2ZDQ0ZDVjMzJmYTM1M2M1ZTNlMDBmZTU2MzdlYTdjYTMifQ"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/CaseLawSimpleSearchType.java#L24-L67",
+          "version": "repo-lines-v1:sha256:28a1c0b8b015ebcb06ddf62ff87c7b84a9d0643c8c78b144bb782317ee33d201:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMzcwY2VhODcyMDUxMDI3ZjNmZGRlNmU1MDE5MmM5YmFjZWYwNmRjMjdmMDg0NmQ0YTk2OTg0MDgwOTVlNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NTgwNmJmMzA2YmE2Nzk0MTQ4OGM3MmFkNTMzYjYwNDUzZDA5MTUwNTc0ZjFmMmM3MjhhNzVkNjgzNGRlNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMDQ4M2MxMWFiMTZlODk3NWU0YmZkNjViYmY5MDIyMjM2MGIyOWFkZGE0M2JlZTRkMTM3NmVkNDM3NjZmNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYzAxOWJjOWNlYmVhNDYxNmJlN2U5NWFiNzk5ZDk2ZDQ0ZDVjMzJmYTM1M2M1ZTNlMDBmZTU2MzdlYTdjYTMifQ"
         },
         {
           "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/SimpleSearchQueryBuilder.java#L153-L166",
@@ -41,7 +41,7 @@
       "statement": "Each search type contributes should-clauses that boost exact keyword matches of identifiers (case law: CELEX, document number, ECLI, file numbers at 10; norms: ELIs, titles, abbreviation and article fingerprints at 10).",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/CaseLawSimpleSearchType.java#L158-L171",
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/CaseLawSimpleSearchType.java#L161-L174",
           "version": "repo-lines-v1:sha256:db353684bd72622ebfac3ad9545bcb8b57dc40718ef024cdb751bcaf2b58f222:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZDg2MzJlNTRlOTI5OGFiYjk1ODcyN2UyZDUxNDA4YWJhZjEzNjYwMzUzNzkxMDE0MGFiZjY1YjMwYWI2MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NTYzZTVkMWRlY2Q5MmFhYzEyYzk4MWNmMWY1ZTI3NmE4MDIwMDMxNmRlZDcwNWYwMTg5MDI2NTk2YTZkMjEifQ"
         },
         {
@@ -96,11 +96,19 @@
     },
     {
       "id": "claim_5e2c2e0d9dea4cfeb6bf5d122c1198a2",
-      "statement": "Default sorting is by _score descending then DATUM descending; an explicit sort field (prefix '-' for descending) is mapped through MappingDefinitions and followed by _score.",
+      "statement": "Default sorting is by _score descending then DATUM descending; an explicit sort name (prefix '-' for descending) is mapped to an OpenSearch field by the endpoint's SortParam implementation and followed by _score, and unknown names throw IllegalArgumentException.",
       "evidence": [
         {
-          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/SortParamsConverter.java#L28-L56",
-          "version": "repo-lines-v1:sha256:e1ec275149e28bb9b9dca1850e219fd5dedb1b0a71bed86151280a43c9b3b986:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNWIwZmVkOThhNWY3ODgzNjBkNmVhZDc1MTY1ZGIxYTA0MzhkMTVjMDA1OWM4MmE4NDQ0MjY1MmJjNThmZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4N2MxOTBiOTM5ODAyODQ1NjdjMzM2MWI5NzJhZjQyM2QxZDdhM2Y5ZWUzMmMwZDIyMjU5YjBiMmQxNGQxZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/mapper/SortParamsConverter.java",
+          "version": "repo-file-v1:sha256:615650eee92f6c815f26990f62bf849392067c4319b55467bacf9420c876464f"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/api/parameters/CaseLawSortParam.java",
+          "version": "repo-file-v1:sha256:f381831ec867d57d3ae769c04e6c72ec151a0fef5aef958d4cde7f046d40e433"
+        },
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/models/api/parameters/SortParam.java",
+          "version": "repo-file-v1:sha256:b4150c3f61842a6db6765577071902ee5153d9fe3fa84cd134a71c60ea7de9a2"
         }
       ]
     },
@@ -113,10 +121,20 @@
           "version": "repo-lines-v1:sha256:be309f3f237885ac5dbaebb334f1b394ac1dc84aaf70077e4b414585e24f0289:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YjE0MGU2OGM5NjdjYmI2ZmZiMTY0ZmRhY2Q4MjcxMzViYzAzOThlOWUzOTFkYmI4NjhmNWQzNmViOTVmMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwZDNmNzQ3NzhjMTZhOTRjNjM5MTUxNWQyNjFlZGFiMmE1YzM1MWViZmYzOGRhMjRjMTRkMmEyODZkZjVkMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkY2MzODJmNmYxN2QxNDVhYzkzMzAxM2FmNDc4NTZhZjBiOWVmOTYzMGNhZjZkYWZjYThlYWVhNDRkYTYyNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3MzBlNDM4MjliMjI5OGY3N2Y1ZWQyYmI2OTZiZjM0YjA3MGU4NDQzNGU2MjA4MWE3ZDBjZTQxZmRmODdjMjQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_8e52fc938c7e401a86165fc926fe2c8c",
+      "statement": "Literature simple search ranks fields with ordering-based boosts (main title and authors highest) and adds a boost-10 targeted multi_match over the keyword subfields of document number, main title and documentary title.",
+      "evidence": [
+        {
+          "resource": "repo://backend/src/main/java/de/bund/digitalservice/ris/search/service/LiteratureSimpleSearchType.java",
+          "version": "repo-file-v1:sha256:b839b3f59d75056f183badf8263b21f494f96f377dd59fe6f3d4677a454452e6"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-13T13:58:05.755Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

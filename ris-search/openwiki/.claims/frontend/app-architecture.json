@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6732c51f325cd9ae608616d2fc3c49d4728bc45e4ca44458c2953e868db17bbe",
+  "pageVersion": "sha256:68b602d654058f5773e8d0e7d6d8fa9016d353cc07b60853eccb4aba2f089986",
   "claims": [
     {
       "id": "claim_49777257dbab4730bc600409fffc9aac",
       "statement": "The Nuxt app uses src/ as source directory and src/server as Nitro server directory, and composes its config from modules in frontend/config.",
       "evidence": [
         {
-          "resource": "repo://frontend/nuxt.config.ts#L1-L50",
-          "version": "repo-lines-v1:sha256:490e1b977c701274dbf0f20e8356541d31527b7fccf55c6ce76f1247ea303927:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYTI5OGEwMmFjODdhYjllYTdlMjRkY2MzMDhiYzcwNzc0MDUzNmUyYjBiYjg1ODBlOWVhY2QyMTQ1YjhhMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNzA0YTk0YzE0MTVjZDExY2U4NjNhMTE3NDg1ZjlhNzRkYThiMTdlMjNhYmUzODE4MTZmZjVjNzA3OThiNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1Y2I5MjM4NzllNjJkNmI1ZjUwMjlhN2Q0YmU1ZGY1MDljNzNiNDg0NzdkY2RjZTA1OTEwOGRmM2JmOTY4YjEifQ"
+          "resource": "repo://frontend/nuxt.config.ts#L1-L47",
+          "version": "repo-lines-v1:sha256:4706de4f3f17fa203ff0cc8c83284e72038e57839d9175320df79a656f7eabb2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYTI5OGEwMmFjODdhYjllYTdlMjRkY2MzMDhiYzcwNzc0MDUzNmUyYjBiYjg1ODBlOWVhY2QyMTQ1YjhhMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNzA0YTk0YzE0MTVjZDExY2U4NjNhMTE3NDg1ZjlhNzRkYThiMTdlMjNhYmUzODE4MTZmZjVjNzA3OThiNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1Y2I5MjM4NzllNjJkNmI1ZjUwMjlhN2Q0YmU1ZGY1MDljNzNiNDg0NzdkY2RjZTA1OTEwOGRmM2JmOTY4YjEifQ"
         }
       ]
     },
@@ -28,11 +28,11 @@
     },
     {
       "id": "claim_01eb306e1f5b4354b9064494e0ff44a2",
-      "statement": "Detail pages load data with top-level await, fetching independent resources in parallel with Promise.all and throwing createError as soon as a fetch fails.",
+      "statement": "Detail pages load data with top-level await, fetching metadata and processed HTML in parallel with Promise.all and throwing a fatal page error as soon as a fetch fails.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/pages/gerichtsentscheidungen/%5BdocumentNumber%5D.vue#L18-L34",
-          "version": "repo-lines-v1:sha256:8e37b9e3e494a00ef1452616e37a3efb01ef9481689dc3a231c8f27429b6800d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YmQ5YWE2YjY2MTU4NGI0ZWQ4ODExNWM2OTljYWU2MTYyMzY5MzFmMTFhODcyN2VlYWI4ZDQ5ODlhYmRmNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMmYwZTdiZDE4YjRiNTY2NmQzNzkwZThiZTc5MDUyOGU2NjY0MjYzM2MwNDNiYTk2ZDdhNjQ4Nzc4YWM5YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMWEwZGQyNGRlYTQwYTgxZjM1Njg0MTJjZjVjNjhhODRiNTQyNmNlZTkwMjAxZDk3NzI5YTA5NmI0MWY1OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ZjM2YjJkYzBiYWQ4MTI1MGExOTQ5YTZiZWQ5MTg5M2ZmYmE1NWRlYzNlODljNDFmZDA2MGNlNmNmNDQyNDkifQ"
+          "resource": "repo://frontend/src/pages/gerichtsentscheidungen/%5BdocumentNumber%5D.vue#L18-L30",
+          "version": "repo-lines-v1:sha256:62df52ac70b00746d755ebb3ad8962c187950ab048040ec4dbc83498313c6158:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YmQ5YWE2YjY2MTU4NGI0ZWQ4ODExNWM2OTljYWU2MTYyMzY5MzFmMTFhODcyN2VlYWI4ZDQ5ODlhYmRmNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxNWQwYWY0YzI1ODZlYjk4MmQ3NDQ0MTdlNWNkM2FkNDVjOTEwZTVhMTg5NTJlMTRkMTRjMWZhODAxMTMxMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMWEwZGQyNGRlYTQwYTgxZjM1Njg0MTJjZjVjNjhhODRiNTQyNmNlZTkwMjAxZDk3NzI5YTA5NmI0MWY1OTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZmIwNDMzOTViNDYxMTE3ZDk5NDU0NDM3ZThkN2JjZTg5ZDBiN2ZjNjVlYzE2YzAxNGEwNTJmMDdmMDAzOTUifQ"
         }
       ]
     },
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/src/server/routes/robots.txt.get.ts",
-          "version": "repo-file-v1:sha256:7e7a1c6274e852067a95ea3d9a34fd420f6635a845573e7d2b200e236f0dcc4c"
+          "version": "repo-file-v1:sha256:b880181005bd62159b86e3160c4791ceea8309865264ab4d66645ed94b60bbcc"
         }
       ]
     },
@@ -62,7 +62,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/config/runtimeConfig.ts",
-          "version": "repo-file-v1:sha256:c89fa20e4a46218cd392137948c9447504f5c96332f9f3920d7768698fca1503"
+          "version": "repo-file-v1:sha256:c81a18271d1f4300b0f7ebb865a135450aced510d4af272f76c11e91f66722c1"
         },
         {
           "resource": "repo://frontend/src/composables/usePrivateFeaturesFlag.ts",
@@ -75,8 +75,8 @@
       "statement": "The consent endpoint is a no-JavaScript fallback that sets the same consent cookie as PostHog and only redirects to same-origin paths.",
       "evidence": [
         {
-          "resource": "repo://frontend/src/server/api/consent.post.ts#L1-L40",
-          "version": "repo-lines-v1:sha256:794feb6241310744a08f0e4f2255de967efee62b4b6d8edd5fd372093a759ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNTYyZDE2ZmEzZjcwOTFiODIyZGJlMzIzN2Y3NWQ2NmE2MDhkNzhjZGQ2MDlhOTRjYmJjZmRlNThmODhiNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyOTU1MjUxNjU3ZWRiYjFiNGRhMmEwYTMxZGFiNjIzZDFjY2EwMDQ0YTRkOGQzZTJkOTRmNDgxODE2Y2ViZjYifQ"
+          "resource": "repo://frontend/src/server/api/consent.post.ts#L1-L36",
+          "version": "repo-lines-v1:sha256:d0bad9222f8a8b190ed222c25f3c9ba6825364ea00643f45557e0dc3893c04d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MjAwOTY0YTk3ODYzNTUyMmIyYWIwOTBjNjUwNjVkOGVmOGU4NWM0NzMwYmIyZWIwNDYwZDM0YzY3N2RkYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNTYyZDE2ZmEzZjcwOTFiODIyZGJlMzIzN2Y3NWQ2NmE2MDhkNzhjZGQ2MDlhOTRjYmJjZmRlNThmODhiNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyOTU1MjUxNjU3ZWRiYjFiNGRhMmEwYTMxZGFiNjIzZDFjY2EwMDQ0YTRkOGQzZTJkOTRmNDgxODE2Y2ViZjYifQ"
         }
       ]
     },
@@ -86,7 +86,7 @@
       "evidence": [
         {
           "resource": "repo://frontend/Dockerfile#L20-L34",
-          "version": "repo-lines-v1:sha256:5da3366542ea5b10583674ce86b897eb70be3227452526bc17df37b303a385e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2YWY4ZWNiMzVjZGFmZGM1MjllY2Y5ZDY2ZTFjMmJlZTBjYzJjZDk2YTVhZmRmYzYyY2EzY2JmMjhiYzExZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMDUwMmNlMjJiNTVmOTUzM2EyNDAzY2I0NjM5N2VlMmJlNDM2ODA3YjI2MGY5NTY3YThjYzFhMjI0M2U3ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzNTRkOTZkZmVmOGU4YzRjNWIzZDdmNDgzZTAwNDAwNGQyMTM2ZjMwZjkzMGE0OGQxNzM5OTUwMDE5N2RkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:c3be7d1ae8e2705304862015ebd83284323376e6cb138fd0ac07d0df7365e138:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZDZlZTdkOGZlMDJkYmJjZDcyZjFkNWNkZDNlMDgzNTUzMTY3YTE5YTIxNzdlNThmNWM3ZTZhYjNlYzg4MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMDUwMmNlMjJiNTVmOTUzM2EyNDAzY2I0NjM5N2VlMmJlNDM2ODA3YjI2MGY5NTY3YThjYzFhMjI0M2U3ZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzNTRkOTZkZmVmOGU4YzRjNWIzZDdmNDgzZTAwNDAwNGQyMTM2ZjMwZjkzMGE0OGQxNzM5OTUwMDE5N2RkZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://frontend/start.sh",
@@ -113,14 +113,28 @@
       "statement": "The frontend has no third-party component library dependency such as PrimeVue; UI components are implemented in the project.",
       "evidence": [
         {
-          "resource": "repo://frontend/package.json#L22-L36",
-          "version": "repo-lines-v1:sha256:6536d0e6b2e763fb539b09b1d05c2be4577bea677724ef4e0fb121d33560d6db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmZGY5YzNmN2YxMjcwYjFkMzg4OTNiZDllMGMyOWZiMjkxMTNlN2M2ZjZhMjJlZTAyMDQ4NmM2MmZlZWE4ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZGI4NDBmNjBmYTJlM2FmYmQwMzU5YmMxYWU3Zjc0NzM1NDNlMmEwMzBmZjI3YWU1NDcxMTZiNDRjZTFlYzQifQ"
+          "resource": "repo://frontend/package.json",
+          "version": "repo-file-v1:sha256:3b94ed8151bcfa1ce5083555fc7de3a9ad83864b1cfc6ab312778825e7a1d6db"
+        }
+      ]
+    },
+    {
+      "id": "claim_20eec0917fca46b385861549590828f7",
+      "statement": "createPageError wraps createError and marks it fatal, because Nuxt otherwise shows no error page for errors thrown during client-side navigation.",
+      "evidence": [
+        {
+          "resource": "repo://frontend/e2e/errorPage.spec.ts",
+          "version": "repo-file-v1:sha256:371a67e9ade823693e6bb69aae41b68c635d89a5d843e82f342774164e8427bb"
+        },
+        {
+          "resource": "repo://frontend/src/utils/pageError.ts",
+          "version": "repo-file-v1:sha256:748636c63ba7831ea2d54dff150f06843c34a3479437a5f34ebb333a5725fd29"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-16T12:00:25.961Z"
+    "at": "2026-12-08T12:57:25.389Z"
   }
 }

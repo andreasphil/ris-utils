@@ -5,7 +5,7 @@ description: How to run the portal on a workstation. Covers OpenSearch with Dock
 tags: [operations, local-development, docker, gradle, pnpm, profiles, setup]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-60c2060eb5a72bb62d6355a2
     resource: repo://backend/src/main/java/de/bund/digitalservice/ris/search/repository/objectstorage/LocalFilesystemObjectStorageClient.java
@@ -21,7 +21,7 @@ sources:
     resource: repo://frontend/staging-proxy/run.sh
   - id: openwiki-source-72b816a72bb5f72d95b334ea
     resource: repo://lefthook.yml
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Local development
@@ -71,7 +71,7 @@ Running a task locally works like in production:
 To work on the frontend with real data, you can point it at the staging API instead of a local backend:
 
 1. Keep `NUXT_PUBLIC_RIS_BACKEND_URL=http://localhost:8080` in `frontend/.env`.
-2. Run `frontend/staging-proxy/run.sh`. It starts an nginx container on `127.0.0.1:8080` that forwards to staging and adds the basic-auth header, which it reads from 1Password with `op`.
+2. Run `frontend/staging-proxy/run.sh`. It starts an nginx container (image pinned by digest to 1.31.9) on `127.0.0.1:8080` that forwards to staging and adds the basic-auth header, which it reads from 1Password with `op`.
 
 Don't run the local backend at the same time, because both need port 8080. E2E tests need the local backend with E2E data and fail against staging.
 

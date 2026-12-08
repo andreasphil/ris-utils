@@ -5,7 +5,7 @@ description: How code gets from a commit to production. Covers the GitHub Action
 tags: [operations, ci, cd, github-actions, docker, trivy, sonar, argocd, deployment]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-13T13:58:05.755Z
+    at: 2026-12-08T12:57:25.389Z
 sources:
   - id: openwiki-source-be639bdf576a7cfa2e9b93b2
     resource: repo://.github/workflows/backend.yml
@@ -29,7 +29,7 @@ sources:
     resource: repo://backend/src/main/resources/application-production.yaml
   - id: openwiki-source-040a32c14b0ae8607cb792a7
     resource: repo://backend/src/main/resources/application-staging.yaml
-generated: { by: "claude-code", at: "2026-11-13T13:58:05.755Z" }
+generated: { by: "claude-code", at: "2026-12-08T12:57:25.389Z" }
 ---
 
 # Build, CI and deployment
@@ -53,7 +53,7 @@ flowchart LR
 | Workflow | What it does |
 | --- | --- |
 | `backend.yml` | Gradle wrapper validation, `spotlessCheck`, `checkstyleMain/Test`, `checkLicense` (licence report artifact), `./gradlew sonar` (runs tests with JaCoCo) plus the SonarCloud quality gate, `integrationTest`, then image build/push and `scan-attest-sign-image.yml` |
-| `frontend.yml` | `pnpm run prepare`, `style:check`, `coverage` (Vitest), SonarCloud and quality gate, `audit:licences`, Storybook build (artifact), Trivy file scan, image build/push (with `SENTRY_AUTH_TOKEN` for source maps) |
+| `frontend.yml` | `pnpm run prepare`, `style:check`, `coverage` (Vitest), SonarCloud and quality gate, `audit:licences`, Storybook build (artifact), Trivy file scan, on `main` creating the Sentry release with the `sentry` CLI (see [Observability and analytics](../integrations/observability-and-analytics.md#sentry)), image build/push (with `SENTRY_AUTH_TOKEN` for source maps) |
 | `e2e.yml` | Builds nothing. Runs the backend (`./gradlew bootRun`, `SPRING_PROFILES_ACTIVE=e2e`) and the frontend dev server inside the Playwright container with an OpenSearch 2.11 service, then `playwright test --project <browser>` for **chromium, firefox and mobile** × **private features off/on** (`prototype`/`private`). Uploads reports, traces and backend logs |
 | `deploy.yml` | `digitalservicebund/argocd-deploy` sets the image tag (commit SHA) for the app `ris-search-<env>` (production: `ris-search-production`). The actual manifests live in a separate GitOps repository |
 | `smoke-tests.yml` | Playwright project `smoke-tests` against staging, with basic-auth secrets |
@@ -102,4 +102,4 @@ Each `application-<profile>.yaml` overrides environment-specific values such as 
 ## Code quality gates
 
 - **Backend**: Spotless (Google Java Format), Checkstyle, JaCoCo coverage, SonarCloud project `digitalservicebund_ris-search-backend`. Config, e2e importer and some infrastructure classes are excluded from coverage.
-- **Frontend**: oxlint and oxfmt (`pnpm lint`, `pnpm fmt`, `style:check`), Vitest coverage, SonarCloud, and type checking during `nuxt build`.
+- **Frontend**: oxlint and oxfmt (`pnpm lint`, `pnpm fmt`, `style:check`; frontend and api-docs use oxfmt's default print width (the former 80-column limit was removed)), Vitest coverage, SonarCloud, and type checking during `nuxt build`.
