@@ -90,7 +90,7 @@ run = "./gradlew spotlessApply"
 
 [tasks."backend:api-types"]
 dir = "backend"
-run = "./gradlew integrationTest --tests 'de.bund.digitalservice.ris.search.integration.SwaggerIntegrationTest'"
+run = "./gradlew integrationTest --tests 'de.bund.digitalservice.ris.search.miscellaneous.SwaggerIntegrationTest'"
 
 # Infra ---------------------------------------------------
 
