@@ -8,7 +8,7 @@ JDK_JAVA_OPTIONS = "-XX:MaxRAMPercentage=10"
 NUXT_HOST = "0.0.0.0"
 PLAYWRIGHT_MCP_BROWSER = "chromium"
 SONARQUBE_CLI_KEYCHAIN_FILE = "{{ env.HOME }}/.sonar/keychain.json"
-_.file = { path = "{{ env.SANDBOX_REPO}}/sandbox/.env.sandbox", redact = true }
+_.file = "{{ env.SANDBOX_REPO}}/sandbox/.env.sandbox"
 
 [tools]
 claude = "latest"

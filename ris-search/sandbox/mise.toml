@@ -111,3 +111,10 @@ run = """
     {{ vars.sandbox_name }} \
     mise exec -- claude agents --permission-mode auto --allow-dangerously-skip-permissions
 """
+
+[tasks.backend]
+run = 'container exec -it --user developer {{ vars.sandbox_name }} mise run backend'
+
+[tasks.frontend]
+run = 'container exec -it --user developer {{ vars.sandbox_name }} mise run frontend'
+

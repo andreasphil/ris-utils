@@ -9,3 +9,7 @@ You are running inside a sandbox container. This changes some of the project ins
 - `.git` is read-only and there are no credentials in the sandbox, you can't commit, push, or branch
 - Edits on the host don't trigger file watchers, so my changes might not be picked up
 - You have access to all tools listed in the repos `mise.toml`
+- Some tools that are available (all in read-only mode); use when asked to:
+  - `gh`, e.g. for checking the PR and actions status
+  - `sonar`, for listing SonarCloud validation errors (use with PR ID to read detected issues)
+  - `sentry`, for checking production errors
