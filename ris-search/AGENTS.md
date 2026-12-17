@@ -15,3 +15,9 @@ This project is a mono-repo including both the backend and frontend for the NeuR
   - Usually prefix of the branch name, e.g. `risdev-1234-feature-name`
   - `RISDEV-0000` is used as a dummy when no ticket is available
 - Personal additions, intentionally excluded from git: everything mise, everything AI
+
+## Legacy patterns and practices
+
+You might see these in our code base, don't follow these for new code:
+
+- `@DisplayName` annotation for backend tests
