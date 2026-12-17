@@ -1,6 +1,5 @@
 [tools]
 "npm:@playwright/cli" = "0.1.24"
-"npm:openwiki" = "0.9.0"
 "npm:sentry" = "0.49.0"
 acli = "1.3.40-stable"
 jactionlint = { version = "2.6.0", workflow = "release.yaml" }

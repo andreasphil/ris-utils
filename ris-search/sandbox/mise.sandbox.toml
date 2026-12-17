@@ -52,14 +52,6 @@ run = """
     echo "RIS CLI already installed"
   fi
 
-  # Set up OpenWiki integrations
-  cd "${SANDBOX_REPO}"
-  if ! openwiki integrations list | grep "\\sinstalled" >/dev/null 2>&1; then
-    openwiki integrations install claude
-  else
-    echo "OpenWiki integration already configured"
-  fi
-
   # Set up gradle PAT
   mkdir -p ~/.gradle
   echo "global_gh_packages_user=${GH_USERNAME}" > ~/.gradle/gradle.properties
